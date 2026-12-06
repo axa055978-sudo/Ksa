@@ -388,7 +388,7 @@ const APPS = {
 const DATA = {
   restaurants: {
     'بيج ماك': {
-      emoji: '🍔', cat: 'وجبة من ماكدونالدز',
+      emoji: '🍔', cat: 'وجبة بيج ماك من ماكدونالدز',
       prices: [
         { app: 'keeta',   price: 25, delivery: 5, detail: 'توصيل 25 دقيقة' },
         { app: 'jahez',   price: 27, delivery: 7, detail: 'توصيل 30 دقيقة' },
@@ -397,7 +397,7 @@ const DATA = {
       ]
     },
     'وجبة تشيكن ماك': {
-      emoji: '🍗', cat: 'وجبة من ماكدونالدز',
+      emoji: '🍗', cat: 'وجبة تشيكن ماك من ماكدونالدز',
       prices: [
         { app: 'jahez',   price: 22, delivery: 7, detail: 'توصيل 30 دقيقة' },
         { app: 'keeta',   price: 23, delivery: 5, detail: 'توصيل 25 دقيقة' },
@@ -406,7 +406,7 @@ const DATA = {
       ]
     },
     'بروستد': {
-      emoji: '🍗', cat: 'وجبة من البيك',
+      emoji: '🍗', cat: 'وجبة بروستد من البيك',
       prices: [
         { app: 'jahez',   price: 19, delivery: 5, detail: 'توصيل 25 دقيقة' },
         { app: 'keeta',   price: 20, delivery: 5, detail: 'توصيل 20 دقيقة' },
@@ -415,7 +415,7 @@ const DATA = {
       ]
     },
     'شاورما': {
-      emoji: '🌯', cat: 'ساندوتش شاورما',
+      emoji: '🌯', cat: 'ساندوتش شاورما دجاج',
       prices: [
         { app: 'keeta',   price: 12, delivery: 5, detail: 'توصيل 20 دقيقة' },
         { app: 'jahez',   price: 14, delivery: 6, detail: 'توصيل 25 دقيقة' },
@@ -430,6 +430,24 @@ const DATA = {
         { app: 'jahez',   price: 37, delivery: 7, detail: 'توصيل 25 دقيقة' },
         { app: 'keeta',   price: 38, delivery: 5, detail: 'توصيل 20 دقيقة' },
         { app: 'mrsool',  price: 39, delivery: 9, detail: 'توصيل 40 دقيقة' },
+      ]
+    },
+    'كنتاكي': {
+      emoji: '🍗', cat: 'وجبة KFC ماايتي زنجر',
+      prices: [
+        { app: 'keeta',   price: 28, delivery: 5, detail: 'توصيل 20 دقيقة' },
+        { app: 'jahez',   price: 30, delivery: 6, detail: 'توصيل 25 دقيقة' },
+        { app: 'hungerstation', price: 31, delivery: 7, detail: 'توصيل 30 دقيقة' },
+        { app: 'mrsool',  price: 32, delivery: 9, detail: 'توصيل 35 دقيقة' },
+      ]
+    },
+    'برجر كنج': {
+      emoji: '🍔', cat: 'وجبة وابر من برجر كنج',
+      prices: [
+        { app: 'jahez',   price: 30, delivery: 5, detail: 'توصيل 25 دقيقة' },
+        { app: 'keeta',   price: 31, delivery: 5, detail: 'توصيل 20 دقيقة' },
+        { app: 'hungerstation', price: 32, delivery: 7, detail: 'توصيل 30 دقيقة' },
+        { app: 'mrsool',  price: 34, delivery: 9, detail: 'توصيل 40 دقيقة' },
       ]
     },
   },
@@ -490,46 +508,100 @@ const DATA = {
         { app: 'noon_min',price: 11.75, delivery: 0, detail: 'توصيل 20 دقيقة' },
       ]
     },
+    'دجاج': {
+      emoji: '🐔', cat: 'دجاج طازج كامل — كيلو',
+      prices: [
+        { app: 'nana',    price: 16.50, delivery: 0, detail: 'توصيل مجاني فوق 60 ر.س' },
+        { app: 'danube',  price: 17.25, delivery: 5, detail: 'توصيل خلال ساعة' },
+        { app: 'ninja',   price: 17.95, delivery: 0, detail: 'توصيل 15 دقيقة' },
+        { app: 'noon_min',price: 18.50, delivery: 0, detail: 'توصيل 20 دقيقة' },
+      ]
+    },
+    'زيت': {
+      emoji: '🫒', cat: 'زيت عافية 1.5 لتر',
+      prices: [
+        { app: 'danube',  price: 18.95, delivery: 5, detail: 'توصيل خلال ساعة' },
+        { app: 'nana',    price: 19.50, delivery: 0, detail: 'توصيل مجاني فوق 60 ر.س' },
+        { app: 'ninja',   price: 20.25, delivery: 0, detail: 'توصيل 15 دقيقة' },
+        { app: 'noon_min',price: 20.75, delivery: 0, detail: 'توصيل 20 دقيقة' },
+      ]
+    },
   },
   products: {
     'ايفون': {
       emoji: '📱', cat: 'iPhone 16 Pro Max 256GB',
       prices: [
-        { app: 'amazon',  price: 5199, delivery: 0, detail: 'توصيل مجاني — برايم' },
-        { app: 'noon',    price: 5249, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'amazon',  price: 4599, delivery: 0, detail: 'توصيل مجاني — برايم' },
+        { app: 'noon',    price: 4899, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
         { app: 'jarir',   price: 5299, delivery: 0, detail: 'توصيل مجاني' },
         { app: 'extra',   price: 5399, delivery: 0, detail: 'توصيل مجاني' },
       ]
     },
     'ايربودز': {
-      emoji: '🎧', cat: 'AirPods Pro 2',
+      emoji: '🎧', cat: 'AirPods Pro 2 USB-C',
       prices: [
         { app: 'noon',    price: 849, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'jarir',   price: 849, delivery: 0, detail: 'توصيل مجاني' },
         { app: 'amazon',  price: 879, delivery: 0, detail: 'توصيل مجاني — برايم' },
-        { app: 'jarir',   price: 899, delivery: 0, detail: 'توصيل مجاني' },
-        { app: 'extra',   price: 949, delivery: 0, detail: 'توصيل مجاني' },
+        { app: 'extra',   price: 929, delivery: 0, detail: 'توصيل مجاني' },
       ]
     },
     'بلايستيشن': {
-      emoji: '🎮', cat: 'PlayStation 5 Slim',
+      emoji: '🎮', cat: 'PS5 Slim إصدار الأقراص 1TB',
       prices: [
-        { app: 'amazon',  price: 1799, delivery: 0, detail: 'توصيل مجاني — برايم' },
-        { app: 'noon',    price: 1849, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'extra',   price: 1899, delivery: 0, detail: 'توصيل مجاني' },
-        { app: 'jarir',   price: 1899, delivery: 0, detail: 'توصيل مجاني' },
+        { app: 'amazon',  price: 2799, delivery: 0, detail: 'توصيل مجاني — برايم' },
+        { app: 'noon',    price: 2850, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'jarir',   price: 2899, delivery: 0, detail: 'توصيل مجاني' },
+        { app: 'extra',   price: 2949, delivery: 0, detail: 'توصيل مجاني' },
+      ]
+    },
+    'هايبر اكس': {
+      emoji: '🎧', cat: 'HyperX Cloud III سماعة قيمنق سلكية',
+      prices: [
+        { app: 'jarir',   price: 299, delivery: 0, detail: 'توصيل مجاني' },
+        { app: 'amazon',  price: 349, delivery: 0, detail: 'توصيل مجاني — برايم' },
+        { app: 'noon',    price: 369, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'extra',   price: 429, delivery: 0, detail: 'توصيل مجاني' },
+      ]
+    },
+    'سماعة قيمنق': {
+      emoji: '🎧', cat: 'HyperX Cloud III S Wireless لاسلكية',
+      prices: [
+        { app: 'amazon',  price: 549, delivery: 0, detail: 'توصيل مجاني — برايم' },
+        { app: 'noon',    price: 579, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'jarir',   price: 599, delivery: 0, detail: 'توصيل مجاني' },
+        { app: 'extra',   price: 599, delivery: 0, detail: 'توصيل مجاني' },
+      ]
+    },
+    'سامسونج': {
+      emoji: '📱', cat: 'Samsung Galaxy S24 Ultra 256GB',
+      prices: [
+        { app: 'noon',    price: 3449, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'amazon',  price: 3499, delivery: 0, detail: 'توصيل مجاني — برايم' },
+        { app: 'jarir',   price: 3651, delivery: 0, detail: 'توصيل مجاني' },
+        { app: 'extra',   price: 3799, delivery: 0, detail: 'توصيل مجاني' },
+      ]
+    },
+    'ايباد': {
+      emoji: '📱', cat: 'iPad Air M2 11 بوصة 128GB',
+      prices: [
+        { app: 'amazon',  price: 2299, delivery: 0, detail: 'توصيل مجاني — برايم' },
+        { app: 'noon',    price: 2399, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'jarir',   price: 2690, delivery: 0, detail: 'توصيل مجاني' },
+        { app: 'extra',   price: 2790, delivery: 0, detail: 'توصيل مجاني' },
       ]
     },
     'سماعة': {
-      emoji: '🎧', cat: 'سماعة بلوتوث JBL',
+      emoji: '🎧', cat: 'سماعة بلوتوث JBL Tune 520BT',
       prices: [
-        { app: 'noon',    price: 189, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'amazon',  price: 199, delivery: 0, detail: 'توصيل مجاني — برايم' },
-        { app: 'extra',   price: 219, delivery: 0, detail: 'توصيل مجاني' },
-        { app: 'jarir',   price: 229, delivery: 0, detail: 'توصيل مجاني' },
+        { app: 'noon',    price: 149, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'amazon',  price: 159, delivery: 0, detail: 'توصيل مجاني — برايم' },
+        { app: 'extra',   price: 179, delivery: 0, detail: 'توصيل مجاني' },
+        { app: 'jarir',   price: 189, delivery: 0, detail: 'توصيل مجاني' },
       ]
     },
     'شاحن': {
-      emoji: '🔌', cat: 'شاحن أنكر 65W',
+      emoji: '🔌', cat: 'شاحن أنكر 65W USB-C',
       prices: [
         { app: 'amazon',  price: 99, delivery: 0, detail: 'توصيل مجاني — برايم' },
         { app: 'noon',    price: 109, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
@@ -537,13 +609,40 @@ const DATA = {
         { app: 'extra',   price: 129, delivery: 0, detail: 'توصيل مجاني' },
       ]
     },
+    'شاشة': {
+      emoji: '🖥️', cat: 'شاشة Samsung 27 بوصة FHD 75Hz',
+      prices: [
+        { app: 'amazon',  price: 549, delivery: 0, detail: 'توصيل مجاني — برايم' },
+        { app: 'noon',    price: 579, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'jarir',   price: 599, delivery: 0, detail: 'توصيل مجاني' },
+        { app: 'extra',   price: 629, delivery: 0, detail: 'توصيل مجاني' },
+      ]
+    },
+    'ماوس': {
+      emoji: '🖱️', cat: 'ماوس Logitech G502 HERO قيمنق',
+      prices: [
+        { app: 'amazon',  price: 169, delivery: 0, detail: 'توصيل مجاني — برايم' },
+        { app: 'noon',    price: 179, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'jarir',   price: 199, delivery: 0, detail: 'توصيل مجاني' },
+        { app: 'extra',   price: 209, delivery: 0, detail: 'توصيل مجاني' },
+      ]
+    },
+    'كيبورد': {
+      emoji: '⌨️', cat: 'كيبورد HyperX Alloy Origins ميكانيكي',
+      prices: [
+        { app: 'jarir',   price: 249, delivery: 0, detail: 'توصيل مجاني' },
+        { app: 'amazon',  price: 269, delivery: 0, detail: 'توصيل مجاني — برايم' },
+        { app: 'noon',    price: 279, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'extra',   price: 299, delivery: 0, detail: 'توصيل مجاني' },
+      ]
+    },
   }
 };
 
 const SUGGESTIONS = {
-  restaurants: ['بيج ماك', 'بروستد', 'شاورما', 'بيتزا', 'تشيكن ماك'],
-  grocery: ['بصل', 'طماطم', 'حليب', 'بيض', 'أرز', 'ماء'],
-  products: ['ايفون', 'ايربودز', 'بلايستيشن', 'سماعة', 'شاحن'],
+  restaurants: ['بيج ماك', 'بروستد', 'شاورما', 'بيتزا', 'كنتاكي', 'برجر كنج', 'تشيكن ماك'],
+  grocery: ['بصل', 'طماطم', 'حليب', 'بيض', 'أرز', 'ماء', 'دجاج', 'زيت'],
+  products: ['ايفون', 'سامسونج', 'ايباد', 'بلايستيشن', 'هايبر اكس', 'ايربودز', 'سماعة', 'شاحن', 'شاشة', 'ماوس', 'كيبورد'],
 };
 
 let currentTab = 'restaurants';
