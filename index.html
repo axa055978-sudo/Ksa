@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>وفّر - قارن الأسعار</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --surface: #14141f;
+  --surface2: #1e1e2e;
+  --surface3: #282840;
+  --accent: #00d4aa;
+  --accent2: #00b894;
+  --accent-glow: rgba(0, 212, 170, 0.15);
+  --text: #f0f0f5;
+  --text2: #a0a0b8;
+  --text3: #6a6a80;
+  --red: #ff6b6b;
+  --orange: #ffa94d;
+  --green: #51cf66;
+  --border: rgba(255,255,255,0.06);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f5f5fa;
+    --surface: #ffffff;
+    --surface2: #f0f0f8;
+    --surface3: #e8e8f0;
+    --accent: #00b894;
+    --accent2: #00a884;
+    --accent-glow: rgba(0, 184, 148, 0.1);
+    --text: #1a1a2e;
+    --text2: #5a5a70;
+    --text3: #9a9ab0;
+    --border: rgba(0,0,0,0.06);
+  }
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Tajawal', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+</style>
+
+<style>
+.hero {
+  padding: 40px 20px 24px;
+  text-align: center;
+  position: relative;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; left: 50%; transform: translateX(-50%);
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+  pointer-events: none;
+}
+.logo {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 4px;
+  position: relative;
+}
+.logo-sub {
+  font-size: 14px;
+  color: var(--text2);
+  margin-bottom: 24px;
+}
+.search-wrap {
+  position: relative;
+  max-width: 500px;
+  margin: 0 auto;
+}
+.search-input {
+  width: 100%;
+  padding: 16px 52px 16px 20px;
+  border-radius: 50px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 16px;
+  font-family: 'Tajawal', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.search-input::placeholder { color: var(--text3); }
+.search-input:focus { border-color: var(--accent); }
+.search-icon {
+  position: absolute;
+  right: 18px; top: 50%; transform: translateY(-50%);
+  color: var(--text3);
+  pointer-events: none;
+}
+</style>
+
+<style>
+.tabs {
+  display: flex;
+  gap: 8px;
+  padding: 0 20px;
+  max-width: 500px;
+  margin: 0 auto 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex: 1;
+  padding: 10px 16px;
+  border-radius: 50px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text2);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'Tajawal', sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+  text-align: center;
+}
+.tab.active {
+  background: var(--accent);
+  color: #000;
+  border-color: var(--accent);
+}
+.tab:not(.active):hover { border-color: var(--accent); color: var(--text); }
+</style>
+
+<style>
+.results {
+  padding: 0 16px 100px;
+  max-width: 540px;
+  margin: 0 auto;
+}
+.result-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 0 4px;
+}
+.result-product-img {
+  width: 56px; height: 56px;
+  border-radius: var(--radius-sm);
+  background: var(--surface2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+}
+.result-product-name {
+  font-size: 18px;
+  font-weight: 700;
+}
+.result-product-cat {
+  font-size: 13px;
+  color: var(--text3);
+}
+.price-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: border-color 0.2s;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.price-card:hover { border-color: var(--accent); }
+.price-card.cheapest {
+  border-color: var(--accent);
+  background: linear-gradient(135deg, var(--accent-glow), var(--surface));
+}
+.cheapest-badge {
+  position: absolute;
+  top: 0; left: 0;
+  background: var(--accent);
+  color: #000;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 10px 2px 8px;
+  border-radius: 0 0 var(--radius-sm) 0;
+}
+.app-logo {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800;
+  font-size: 11px;
+  color: #fff;
+  flex-shrink: 0;
+  letter-spacing: -0.3px;
+}
+.app-info { flex: 1; min-width: 0; }
+.app-name {
+  font-size: 15px;
+  font-weight: 700;
+}
+.app-detail {
+  font-size: 12px;
+  color: var(--text3);
+  margin-top: 1px;
+}
+.app-price {
+  text-align: left;
+  flex-shrink: 0;
+}
+.price-main {
+  font-size: 20px;
+  font-weight: 800;
+  direction: ltr;
+}
+.price-unit {
+  font-size: 11px;
+  color: var(--text3);
+}
+.price-save {
+  font-size: 11px;
+  color: var(--green);
+  font-weight: 600;
+}
+</style>
+
+<style>
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+}
+.empty-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+.empty-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.empty-sub {
+  font-size: 14px;
+  color: var(--text3);
+  line-height: 1.6;
+}
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 20px;
+}
+.suggestion {
+  padding: 8px 16px;
+  border-radius: 50px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  color: var(--text2);
+  font-size: 13px;
+  font-family: 'Tajawal', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.suggestion:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+.bottom-nav {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  display: flex;
+  padding: 8px 0 max(8px, env(safe-area-inset-bottom));
+  z-index: 100;
+}
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px;
+  color: var(--text3);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: 'Tajawal', sans-serif;
+  transition: color 0.2s;
+}
+.nav-item.active { color: var(--accent); }
+.nav-icon { font-size: 20px; }
+.savings-banner {
+  margin: 0 16px 16px;
+  max-width: 508px;
+  margin-left: auto; margin-right: auto;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, rgba(0,212,170,0.12), rgba(0,184,148,0.05));
+  border: 1.5px solid rgba(0,212,170,0.2);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.savings-icon { font-size: 28px; }
+.savings-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.savings-sub {
+  font-size: 12px;
+  color: var(--text3);
+  margin-top: 2px;
+}
+.loading { display: none; text-align: center; padding: 40px; }
+.loading.show { display: block; }
+.spinner {
+  width: 36px; height: 36px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  margin: 0 auto 12px;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.fade-in { animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="logo">وفّر</div>
+  <div class="logo-sub">قارن الأسعار في كل التطبيقات 🇸🇦</div>
+  <div class="search-wrap">
+    <input class="search-input" id="searchInput" type="text" placeholder="ابحث عن منتج، وجبة، أو صنف..." autocomplete="off">
+    <div class="search-icon">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="7"/><path d="M15 15l4 4"/></svg>
+    </div>
+  </div>
+</div>
+
+<div class="tabs" id="tabs">
+  <button class="tab active" data-tab="restaurants">🍔 مطاعم</button>
+  <button class="tab" data-tab="grocery">🥬 بقالة</button>
+  <button class="tab" data-tab="products">📱 منتجات</button>
+</div>
+
+<div id="content"></div>
+
+<nav class="bottom-nav">
+  <button class="nav-item active"><span class="nav-icon">🔍</span>بحث</button>
+  <button class="nav-item"><span class="nav-icon">🔥</span>عروض</button>
+  <button class="nav-item"><span class="nav-icon">🔔</span>تنبيهات</button>
+  <button class="nav-item"><span class="nav-icon">👤</span>حسابي</button>
+</nav>
+
+<script>
+const APPS = {
+  jahez:        { name: 'جاهز',        color: '#e74c3c', letter: 'ج' },
+  hungerstation:{ name: 'هنقرستيشن',   color: '#f39c12', letter: 'هـ' },
+  mrsool:       { name: 'مرسول',       color: '#8e44ad', letter: 'م' },
+  keeta:        { name: 'كيتا',        color: '#00b894', letter: 'ك' },
+  ninja:        { name: 'نينجا',       color: '#2ecc71', letter: 'ن' },
+  nana:         { name: 'نعناع',       color: '#27ae60', letter: 'نع' },
+  noon:         { name: 'نون',         color: '#f1c40f', letter: 'ن' },
+  amazon:       { name: 'أمازون',      color: '#ff9900', letter: 'أ' },
+  jarir:        { name: 'جرير',        color: '#c0392b', letter: 'ج' },
+  extra:        { name: 'إكسترا',      color: '#2980b9', letter: 'إ' },
+  noon_min:     { name: 'نون مينتس',   color: '#f1c40f', letter: 'نم' },
+  danube:       { name: 'الدانوب',     color: '#e74c3c', letter: 'د' },
+};
+
+const DATA = {
+  restaurants: {
+    'بيج ماك': {
+      emoji: '🍔', cat: 'وجبة من ماكدونالدز',
+      prices: [
+        { app: 'keeta',   price: 25, delivery: 5, detail: 'توصيل 25 دقيقة' },
+        { app: 'jahez',   price: 27, delivery: 7, detail: 'توصيل 30 دقيقة' },
+        { app: 'mrsool',  price: 27, delivery: 9, detail: 'توصيل 35 دقيقة' },
+        { app: 'hungerstation', price: 28, delivery: 8, detail: 'توصيل 30 دقيقة' },
+      ]
+    },
+    'وجبة تشيكن ماك': {
+      emoji: '🍗', cat: 'وجبة من ماكدونالدز',
+      prices: [
+        { app: 'jahez',   price: 22, delivery: 7, detail: 'توصيل 30 دقيقة' },
+        { app: 'keeta',   price: 23, delivery: 5, detail: 'توصيل 25 دقيقة' },
+        { app: 'hungerstation', price: 24, delivery: 8, detail: 'توصيل 30 دقيقة' },
+        { app: 'mrsool',  price: 25, delivery: 9, detail: 'توصيل 40 دقيقة' },
+      ]
+    },
+    'بروستد': {
+      emoji: '🍗', cat: 'وجبة من البيك',
+      prices: [
+        { app: 'jahez',   price: 19, delivery: 5, detail: 'توصيل 25 دقيقة' },
+        { app: 'keeta',   price: 20, delivery: 5, detail: 'توصيل 20 دقيقة' },
+        { app: 'hungerstation', price: 21, delivery: 7, detail: 'توصيل 30 دقيقة' },
+        { app: 'mrsool',  price: 22, delivery: 8, detail: 'توصيل 35 دقيقة' },
+      ]
+    },
+    'شاورما': {
+      emoji: '🌯', cat: 'ساندوتش شاورما',
+      prices: [
+        { app: 'keeta',   price: 12, delivery: 5, detail: 'توصيل 20 دقيقة' },
+        { app: 'jahez',   price: 14, delivery: 6, detail: 'توصيل 25 دقيقة' },
+        { app: 'hungerstation', price: 14, delivery: 7, detail: 'توصيل 30 دقيقة' },
+        { app: 'mrsool',  price: 15, delivery: 8, detail: 'توصيل 35 دقيقة' },
+      ]
+    },
+    'بيتزا': {
+      emoji: '🍕', cat: 'بيتزا بيبروني كبيرة',
+      prices: [
+        { app: 'hungerstation', price: 35, delivery: 5, detail: 'توصيل 30 دقيقة' },
+        { app: 'jahez',   price: 37, delivery: 7, detail: 'توصيل 25 دقيقة' },
+        { app: 'keeta',   price: 38, delivery: 5, detail: 'توصيل 20 دقيقة' },
+        { app: 'mrsool',  price: 39, delivery: 9, detail: 'توصيل 40 دقيقة' },
+      ]
+    },
+  },
+  grocery: {
+    'بصل': {
+      emoji: '🧅', cat: 'بصل أحمر — كيلو',
+      prices: [
+        { app: 'nana',    price: 3.5, delivery: 0, detail: 'توصيل مجاني فوق 60 ر.س' },
+        { app: 'ninja',   price: 3.95, delivery: 0, detail: 'توصيل 15 دقيقة' },
+        { app: 'danube',  price: 4.25, delivery: 5, detail: 'توصيل خلال ساعة' },
+        { app: 'noon_min',price: 4.50, delivery: 0, detail: 'توصيل 20 دقيقة' },
+        { app: 'keeta',   price: 4.75, delivery: 5, detail: 'توصيل 25 دقيقة' },
+      ]
+    },
+    'طماطم': {
+      emoji: '🍅', cat: 'طماطم طازجة — كيلو',
+      prices: [
+        { app: 'ninja',   price: 4.50, delivery: 0, detail: 'توصيل 15 دقيقة' },
+        { app: 'nana',    price: 4.75, delivery: 0, detail: 'توصيل مجاني فوق 60 ر.س' },
+        { app: 'noon_min',price: 5.25, delivery: 0, detail: 'توصيل 20 دقيقة' },
+        { app: 'danube',  price: 5.50, delivery: 5, detail: 'توصيل خلال ساعة' },
+        { app: 'keeta',   price: 5.75, delivery: 5, detail: 'توصيل 25 دقيقة' },
+      ]
+    },
+    'حليب': {
+      emoji: '🥛', cat: 'حليب المراعي 1 لتر',
+      prices: [
+        { app: 'danube',  price: 6.25, delivery: 5, detail: 'توصيل خلال ساعة' },
+        { app: 'nana',    price: 6.50, delivery: 0, detail: 'توصيل مجاني فوق 60 ر.س' },
+        { app: 'ninja',   price: 6.75, delivery: 0, detail: 'توصيل 15 دقيقة' },
+        { app: 'noon_min',price: 6.95, delivery: 0, detail: 'توصيل 20 دقيقة' },
+      ]
+    },
+    'بيض': {
+      emoji: '🥚', cat: 'بيض 30 حبة',
+      prices: [
+        { app: 'nana',    price: 14.50, delivery: 0, detail: 'توصيل مجاني فوق 60 ر.س' },
+        { app: 'danube',  price: 15.25, delivery: 5, detail: 'توصيل خلال ساعة' },
+        { app: 'ninja',   price: 15.75, delivery: 0, detail: 'توصيل 15 دقيقة' },
+        { app: 'noon_min',price: 16.50, delivery: 0, detail: 'توصيل 20 دقيقة' },
+      ]
+    },
+    'أرز': {
+      emoji: '🍚', cat: 'أرز بسمتي 5 كيلو',
+      prices: [
+        { app: 'nana',    price: 32, delivery: 0, detail: 'توصيل مجاني فوق 60 ر.س' },
+        { app: 'danube',  price: 34, delivery: 5, detail: 'توصيل خلال ساعة' },
+        { app: 'noon_min',price: 35, delivery: 0, detail: 'توصيل 20 دقيقة' },
+        { app: 'ninja',   price: 36, delivery: 0, detail: 'توصيل 15 دقيقة' },
+      ]
+    },
+    'ماء': {
+      emoji: '💧', cat: 'ماء نوفا 12 × 1.5 لتر',
+      prices: [
+        { app: 'danube',  price: 10, delivery: 5, detail: 'توصيل خلال ساعة' },
+        { app: 'nana',    price: 10.50, delivery: 0, detail: 'توصيل مجاني فوق 60 ر.س' },
+        { app: 'ninja',   price: 11.25, delivery: 0, detail: 'توصيل 15 دقيقة' },
+        { app: 'noon_min',price: 11.75, delivery: 0, detail: 'توصيل 20 دقيقة' },
+      ]
+    },
+  },
+  products: {
+    'ايفون': {
+      emoji: '📱', cat: 'iPhone 16 Pro Max 256GB',
+      prices: [
+        { app: 'amazon',  price: 5199, delivery: 0, detail: 'توصيل مجاني — برايم' },
+        { app: 'noon',    price: 5249, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'jarir',   price: 5299, delivery: 0, detail: 'توصيل مجاني' },
+        { app: 'extra',   price: 5399, delivery: 0, detail: 'توصيل مجاني' },
+      ]
+    },
+    'ايربودز': {
+      emoji: '🎧', cat: 'AirPods Pro 2',
+      prices: [
+        { app: 'noon',    price: 849, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'amazon',  price: 879, delivery: 0, detail: 'توصيل مجاني — برايم' },
+        { app: 'jarir',   price: 899, delivery: 0, detail: 'توصيل مجاني' },
+        { app: 'extra',   price: 949, delivery: 0, detail: 'توصيل مجاني' },
+      ]
+    },
+    'بلايستيشن': {
+      emoji: '🎮', cat: 'PlayStation 5 Slim',
+      prices: [
+        { app: 'amazon',  price: 1799, delivery: 0, detail: 'توصيل مجاني — برايم' },
+        { app: 'noon',    price: 1849, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'extra',   price: 1899, delivery: 0, detail: 'توصيل مجاني' },
+        { app: 'jarir',   price: 1899, delivery: 0, detail: 'توصيل مجاني' },
+      ]
+    },
+    'سماعة': {
+      emoji: '🎧', cat: 'سماعة بلوتوث JBL',
+      prices: [
+        { app: 'noon',    price: 189, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'amazon',  price: 199, delivery: 0, detail: 'توصيل مجاني — برايم' },
+        { app: 'extra',   price: 219, delivery: 0, detail: 'توصيل مجاني' },
+        { app: 'jarir',   price: 229, delivery: 0, detail: 'توصيل مجاني' },
+      ]
+    },
+    'شاحن': {
+      emoji: '🔌', cat: 'شاحن أنكر 65W',
+      prices: [
+        { app: 'amazon',  price: 99, delivery: 0, detail: 'توصيل مجاني — برايم' },
+        { app: 'noon',    price: 109, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'jarir',   price: 119, delivery: 0, detail: 'توصيل مجاني' },
+        { app: 'extra',   price: 129, delivery: 0, detail: 'توصيل مجاني' },
+      ]
+    },
+  }
+};
+
+const SUGGESTIONS = {
+  restaurants: ['بيج ماك', 'بروستد', 'شاورما', 'بيتزا', 'تشيكن ماك'],
+  grocery: ['بصل', 'طماطم', 'حليب', 'بيض', 'أرز', 'ماء'],
+  products: ['ايفون', 'ايربودز', 'بلايستيشن', 'سماعة', 'شاحن'],
+};
+
+let currentTab = 'restaurants';
+const content = document.getElementById('content');
+const searchInput = document.getElementById('searchInput');
+
+// Tab switching
+document.getElementById('tabs').addEventListener('click', e => {
+  const tab = e.target.closest('.tab');
+  if (!tab) return;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  tab.classList.add('active');
+  currentTab = tab.dataset.tab;
+  searchInput.value = '';
+  renderEmpty();
+});
+
+// Search
+let searchTimer;
+searchInput.addEventListener('input', () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    const q = searchInput.value.trim();
+    if (!q) { renderEmpty(); return; }
+    renderLoading();
+    setTimeout(() => renderResults(q), 400);
+  }, 300);
+});
+
+function renderEmpty() {
+  const sugs = SUGGESTIONS[currentTab];
+  const labels = { restaurants: 'جرّب تبحث عن وجبة', grocery: 'جرّب تبحث عن صنف', products: 'جرّب تبحث عن منتج' };
+  content.innerHTML = `
+    <div class="empty-state fade-in">
+      <div class="empty-icon">💰</div>
+      <div class="empty-title">وفّر فلوسك!</div>
+      <div class="empty-sub">${labels[currentTab]}</div>
+      <div class="suggestions">
+        ${sugs.map(s => `<button class="suggestion" onclick="doSearch('${s}')">${s}</button>`).join('')}
+      </div>
+    </div>`;
+}
+
+function doSearch(q) {
+  searchInput.value = q;
+  renderLoading();
+  setTimeout(() => renderResults(q), 400);
+}
+
+function renderLoading() {
+  content.innerHTML = `<div class="loading show"><div class="spinner"></div><div style="color:var(--text3);font-size:14px">جاري البحث في التطبيقات...</div></div>`;
+}
+
+function renderResults(query) {
+  const data = DATA[currentTab];
+  let match = null, matchName = '';
+
+  for (const [name, item] of Object.entries(data)) {
+    if (name.includes(query) || query.includes(name) || item.cat.includes(query)) {
+      match = item; matchName = name; break;
+    }
+  }
+
+  if (!match) {
+    content.innerHTML = `
+      <div class="empty-state fade-in">
+        <div class="empty-icon">🔍</div>
+        <div class="empty-title">ما لقينا "${query}"</div>
+        <div class="empty-sub">جرّب كلمة ثانية</div>
+        <div class="suggestions">
+          ${SUGGESTIONS[currentTab].map(s => `<button class="suggestion" onclick="doSearch('${s}')">${s}</button>`).join('')}
+        </div>
+      </div>`;
+    return;
+  }
+
+  const sorted = [...match.prices].sort((a, b) => (a.price + a.delivery) - (b.price + b.delivery));
+  const cheapest = sorted[0].price + sorted[0].delivery;
+  const expensive = sorted[sorted.length - 1].price + sorted[sorted.length - 1].delivery;
+  const saving = expensive - cheapest;
+  const isFood = currentTab === 'restaurants';
+  const isGrocery = currentTab === 'grocery';
+
+  let html = `<div class="fade-in">`;
+
+  html += `<div class="result-header">
+    <div class="result-product-img">${match.emoji}</div>
+    <div>
+      <div class="result-product-name">${matchName}</div>
+      <div class="result-product-cat">${match.cat}</div>
+    </div>
+  </div>`;
+
+  if (saving > 0) {
+    html += `<div class="savings-banner">
+      <div class="savings-icon">💸</div>
+      <div>
+        <div class="savings-text">وفّر ${saving.toFixed(saving < 1 ? 2 : 0)} ر.س</div>
+        <div class="savings-sub">الفرق بين الأرخص والأغلى</div>
+      </div>
+    </div>`;
+  }
+
+  html += `<div class="results">`;
+
+  sorted.forEach((item, i) => {
+    const app = APPS[item.app];
+    const total = item.price + item.delivery;
+    const isCheap = i === 0;
+    const diff = total - cheapest;
+
+    html += `<div class="price-card ${isCheap ? 'cheapest' : ''} fade-in" style="animation-delay:${i * 0.08}s">
+      ${isCheap ? '<div class="cheapest-badge">الأرخص ✓</div>' : ''}
+      <div class="app-logo" style="background:${app.color}">${app.letter}</div>
+      <div class="app-info">
+        <div class="app-name">${app.name}</div>
+        <div class="app-detail">${item.detail}${item.delivery > 0 ? ` · توصيل ${item.delivery} ر.س` : ' · توصيل مجاني'}</div>
+      </div>
+      <div class="app-price">
+        <div class="price-main">${total < 10 ? total.toFixed(2) : total} <span class="price-unit">ر.س</span></div>
+        ${isCheap ? '<div class="price-save">أفضل سعر</div>' : diff > 0 ? `<div style="font-size:11px;color:var(--red)">+${diff < 1 ? diff.toFixed(2) : diff} ر.س</div>` : ''}
+      </div>
+    </div>`;
+  });
+
+  html += `</div></div>`;
+  content.innerHTML = html;
+}
+
+// Demo label
+const demoNote = document.createElement('div');
+demoNote.style.cssText = 'text-align:center;padding:8px;font-size:11px;color:var(--text3);';
+demoNote.textContent = 'نموذج أولي — الأسعار تجريبية';
+document.querySelector('.hero').appendChild(demoNote);
+
+renderEmpty();
+</script>
+</body>
+</html>
