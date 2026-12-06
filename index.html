@@ -366,8 +366,26 @@ body {
 .pick-icon { font-size: 32px; margin-bottom: 6px; width: 56px; height: 56px; margin-left: auto; margin-right: auto; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 8px; }
 .pick-icon img { width: 100%; height: 100%; object-fit: contain; }
 .pick-name { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+.pick-restaurant { font-size: 10px; color: var(--accent); font-weight: 600; margin-bottom: 2px; }
 .pick-cat { font-size: 11px; color: var(--text3); line-height: 1.3; }
 .pick-price { font-size: 13px; font-weight: 800; color: var(--accent); margin-top: 6px; direction: ltr; }
+.result-restaurant {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--accent2);
+  margin-bottom: 4px;
+}
+.result-desc {
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.5;
+  margin-top: 4px;
+  padding: 0 16px;
+}
 .multi-title {
   padding: 0 20px;
   max-width: 540px;
@@ -395,6 +413,7 @@ body {
   <button class="tab active" data-tab="restaurants">🍔 مطاعم</button>
   <button class="tab" data-tab="grocery">🥬 بقالة</button>
   <button class="tab" data-tab="products">📱 منتجات</button>
+  <button class="tab" data-tab="shopping">🛍️ تسوق</button>
 </div>
 
 <div id="content"></div>
@@ -420,30 +439,17 @@ const APPS = {
   extra:        { name: 'إكسترا',      color: '#2980b9', letter: 'إ' },
   noon_min:     { name: 'نون مينتس',   color: '#f1c40f', letter: 'نم' },
   danube:       { name: 'الدانوب',     color: '#e74c3c', letter: 'د' },
+  aliexpress:   { name: 'علي إكسبرس', color: '#e43225', letter: 'ع' },
+  shein:        { name: 'شي إن',      color: '#222222', letter: 'ش' },
+  temu:         { name: 'تيمو',       color: '#f56e28', letter: 'ت' },
 };
 
 const DATA = {
   restaurants: {
-    'بيج ماك': {
-      emoji: '🍔', cat: 'وجبة بيج ماك من ماكدونالدز',
-      prices: [
-        { app: 'keeta',   price: 25, delivery: 5, detail: 'توصيل 25 دقيقة' },
-        { app: 'jahez',   price: 27, delivery: 7, detail: 'توصيل 30 دقيقة' },
-        { app: 'mrsool',  price: 27, delivery: 9, detail: 'توصيل 35 دقيقة' },
-        { app: 'hungerstation', price: 28, delivery: 8, detail: 'توصيل 30 دقيقة' },
-      ]
-    },
-    'وجبة تشيكن ماك': {
-      emoji: '🍗', cat: 'وجبة تشيكن ماك من ماكدونالدز',
-      prices: [
-        { app: 'jahez',   price: 22, delivery: 7, detail: 'توصيل 30 دقيقة' },
-        { app: 'keeta',   price: 23, delivery: 5, detail: 'توصيل 25 دقيقة' },
-        { app: 'hungerstation', price: 24, delivery: 8, detail: 'توصيل 30 دقيقة' },
-        { app: 'mrsool',  price: 25, delivery: 9, detail: 'توصيل 40 دقيقة' },
-      ]
-    },
-    'بروستد': {
-      emoji: '🍗', cat: 'وجبة بروستد من البيك',
+    'بروستد البيك': {
+      emoji: '🍗', restaurant: 'البيك',
+      cat: 'وجبة بروستد ٤ قطع',
+      desc: '٤ قطع بروستد دجاج + بطاطس + كولسلو + ثومية + خبز',
       prices: [
         { app: 'jahez',   price: 19, delivery: 5, detail: 'توصيل 25 دقيقة' },
         { app: 'keeta',   price: 20, delivery: 5, detail: 'توصيل 20 دقيقة' },
@@ -451,26 +457,65 @@ const DATA = {
         { app: 'mrsool',  price: 22, delivery: 8, detail: 'توصيل 35 دقيقة' },
       ]
     },
-    'شاورما': {
-      emoji: '🌯', cat: 'ساندوتش شاورما دجاج',
+    'شريمب البيك': {
+      emoji: '🍤', restaurant: 'البيك',
+      cat: 'وجبة شريمب',
+      desc: '١٠ قطع شريمب مقلي + بطاطس + كولسلو + ثومية + خبز',
       prices: [
-        { app: 'keeta',   price: 12, delivery: 5, detail: 'توصيل 20 دقيقة' },
-        { app: 'jahez',   price: 14, delivery: 6, detail: 'توصيل 25 دقيقة' },
-        { app: 'hungerstation', price: 14, delivery: 7, detail: 'توصيل 30 دقيقة' },
-        { app: 'mrsool',  price: 15, delivery: 8, detail: 'توصيل 35 دقيقة' },
+        { app: 'jahez',   price: 22, delivery: 5, detail: 'توصيل 25 دقيقة' },
+        { app: 'keeta',   price: 23, delivery: 5, detail: 'توصيل 20 دقيقة' },
+        { app: 'hungerstation', price: 24, delivery: 7, detail: 'توصيل 30 دقيقة' },
+        { app: 'mrsool',  price: 25, delivery: 8, detail: 'توصيل 35 دقيقة' },
       ]
     },
-    'بيتزا': {
-      emoji: '🍕', cat: 'بيتزا بيبروني كبيرة',
+    'ناجتس البيك': {
+      emoji: '🍗', restaurant: 'البيك',
+      cat: 'ناجتس ١٠ قطع',
+      desc: '١٠ قطع ناجتس دجاج + صوص ثومية',
       prices: [
-        { app: 'hungerstation', price: 35, delivery: 5, detail: 'توصيل 30 دقيقة' },
-        { app: 'jahez',   price: 37, delivery: 7, detail: 'توصيل 25 دقيقة' },
-        { app: 'keeta',   price: 38, delivery: 5, detail: 'توصيل 20 دقيقة' },
-        { app: 'mrsool',  price: 39, delivery: 9, detail: 'توصيل 40 دقيقة' },
+        { app: 'keeta',   price: 15, delivery: 5, detail: 'توصيل 20 دقيقة' },
+        { app: 'jahez',   price: 16, delivery: 5, detail: 'توصيل 25 دقيقة' },
+        { app: 'hungerstation', price: 17, delivery: 7, detail: 'توصيل 30 دقيقة' },
+        { app: 'mrsool',  price: 18, delivery: 8, detail: 'توصيل 35 دقيقة' },
       ]
     },
-    'كنتاكي': {
-      emoji: '🍗', cat: 'وجبة KFC ماايتي زنجر',
+    'بيج ماك': {
+      emoji: '🍔', restaurant: 'ماكدونالدز',
+      cat: 'وجبة بيج ماك',
+      desc: 'ساندوتش بيج ماك (طبقتين لحم + جبن + خس + صوص خاص) + بطاطس وسط + بيبسي وسط',
+      prices: [
+        { app: 'keeta',   price: 25, delivery: 5, detail: 'توصيل 25 دقيقة' },
+        { app: 'jahez',   price: 27, delivery: 7, detail: 'توصيل 30 دقيقة' },
+        { app: 'mrsool',  price: 27, delivery: 9, detail: 'توصيل 35 دقيقة' },
+        { app: 'hungerstation', price: 28, delivery: 8, detail: 'توصيل 30 دقيقة' },
+      ]
+    },
+    'تشيكن ماك': {
+      emoji: '🍗', restaurant: 'ماكدونالدز',
+      cat: 'وجبة تشيكن ماك ٩ قطع',
+      desc: '٩ قطع تشيكن ماك + بطاطس وسط + بيبسي وسط + ٣ صوصات',
+      prices: [
+        { app: 'jahez',   price: 22, delivery: 7, detail: 'توصيل 30 دقيقة' },
+        { app: 'keeta',   price: 23, delivery: 5, detail: 'توصيل 25 دقيقة' },
+        { app: 'hungerstation', price: 24, delivery: 8, detail: 'توصيل 30 دقيقة' },
+        { app: 'mrsool',  price: 25, delivery: 9, detail: 'توصيل 40 دقيقة' },
+      ]
+    },
+    'ماك تشيكن': {
+      emoji: '🍔', restaurant: 'ماكدونالدز',
+      cat: 'وجبة ماك تشيكن',
+      desc: 'ساندوتش ماك تشيكن (فيليه دجاج + خس + مايونيز) + بطاطس وسط + بيبسي وسط',
+      prices: [
+        { app: 'keeta',   price: 18, delivery: 5, detail: 'توصيل 20 دقيقة' },
+        { app: 'jahez',   price: 19, delivery: 6, detail: 'توصيل 25 دقيقة' },
+        { app: 'hungerstation', price: 20, delivery: 7, detail: 'توصيل 30 دقيقة' },
+        { app: 'mrsool',  price: 21, delivery: 9, detail: 'توصيل 35 دقيقة' },
+      ]
+    },
+    'ماايتي زنجر': {
+      emoji: '🍗', restaurant: 'كنتاكي KFC',
+      cat: 'وجبة ماايتي زنجر',
+      desc: 'ساندوتش ماايتي زنجر (فيليه دجاج حار + خس + مايونيز) + بطاطس + بيبسي + بسكويت',
       prices: [
         { app: 'keeta',   price: 28, delivery: 5, detail: 'توصيل 20 دقيقة' },
         { app: 'jahez',   price: 30, delivery: 6, detail: 'توصيل 25 دقيقة' },
@@ -478,8 +523,21 @@ const DATA = {
         { app: 'mrsool',  price: 32, delivery: 9, detail: 'توصيل 35 دقيقة' },
       ]
     },
-    'برجر كنج': {
-      emoji: '🍔', cat: 'وجبة وابر من برجر كنج',
+    'تويستر كنتاكي': {
+      emoji: '🌯', restaurant: 'كنتاكي KFC',
+      cat: 'وجبة تويستر',
+      desc: 'ساندوتش تويستر (دجاج كرسبي + خس + مايونيز ملفوف بالتورتيلا) + بطاطس + بيبسي',
+      prices: [
+        { app: 'jahez',   price: 22, delivery: 5, detail: 'توصيل 25 دقيقة' },
+        { app: 'keeta',   price: 23, delivery: 5, detail: 'توصيل 20 دقيقة' },
+        { app: 'hungerstation', price: 24, delivery: 7, detail: 'توصيل 30 دقيقة' },
+        { app: 'mrsool',  price: 26, delivery: 9, detail: 'توصيل 40 دقيقة' },
+      ]
+    },
+    'وابر': {
+      emoji: '🍔', restaurant: 'برجر كنج',
+      cat: 'وجبة وابر',
+      desc: 'ساندوتش وابر (لحم مشوي + طماطم + خس + بصل + مخلل + مايونيز) + بطاطس وسط + بيبسي وسط',
       prices: [
         { app: 'jahez',   price: 30, delivery: 5, detail: 'توصيل 25 دقيقة' },
         { app: 'keeta',   price: 31, delivery: 5, detail: 'توصيل 20 دقيقة' },
@@ -487,8 +545,54 @@ const DATA = {
         { app: 'mrsool',  price: 34, delivery: 9, detail: 'توصيل 40 دقيقة' },
       ]
     },
+    'بيتزا بيبروني': {
+      emoji: '🍕', restaurant: 'بيتزا هت',
+      cat: 'بيتزا بيبروني كبيرة',
+      desc: 'بيتزا حجم كبير — عجينة كلاسيك + جبن موزاريلا + شرائح بيبروني',
+      prices: [
+        { app: 'hungerstation', price: 35, delivery: 5, detail: 'توصيل 30 دقيقة' },
+        { app: 'jahez',   price: 37, delivery: 7, detail: 'توصيل 25 دقيقة' },
+        { app: 'keeta',   price: 38, delivery: 5, detail: 'توصيل 20 دقيقة' },
+        { app: 'mrsool',  price: 39, delivery: 9, detail: 'توصيل 40 دقيقة' },
+      ]
+    },
+    'برجر هرفي': {
+      emoji: '🍔', restaurant: 'هرفي',
+      cat: 'وجبة هرفي سوبر',
+      desc: 'برجر لحم كبير + جبن شيدر + خس + طماطم + بصل + بطاطس + بيبسي',
+      prices: [
+        { app: 'jahez',   price: 26, delivery: 5, detail: 'توصيل 25 دقيقة' },
+        { app: 'keeta',   price: 27, delivery: 5, detail: 'توصيل 20 دقيقة' },
+        { app: 'hungerstation', price: 28, delivery: 7, detail: 'توصيل 30 دقيقة' },
+        { app: 'mrsool',  price: 30, delivery: 8, detail: 'توصيل 35 دقيقة' },
+      ]
+    },
+    'ساندوتش كودو': {
+      emoji: '🥖', restaurant: 'كودو',
+      cat: 'ساندوتش دجاج كودو',
+      desc: 'ساندوتش دجاج مشوي + خس + صوص كودو الخاص + بطاطس + بيبسي',
+      prices: [
+        { app: 'keeta',   price: 20, delivery: 5, detail: 'توصيل 20 دقيقة' },
+        { app: 'jahez',   price: 21, delivery: 6, detail: 'توصيل 25 دقيقة' },
+        { app: 'hungerstation', price: 22, delivery: 7, detail: 'توصيل 30 دقيقة' },
+        { app: 'mrsool',  price: 24, delivery: 8, detail: 'توصيل 35 دقيقة' },
+      ]
+    },
+    'شاورما دجاج': {
+      emoji: '🌯', restaurant: 'شاورمر',
+      cat: 'ساندوتش شاورما دجاج',
+      desc: 'شاورما دجاج عربي + ثومية + مخلل + بطاطس',
+      prices: [
+        { app: 'keeta',   price: 14, delivery: 5, detail: 'توصيل 20 دقيقة' },
+        { app: 'jahez',   price: 15, delivery: 6, detail: 'توصيل 25 دقيقة' },
+        { app: 'hungerstation', price: 16, delivery: 7, detail: 'توصيل 30 دقيقة' },
+        { app: 'mrsool',  price: 17, delivery: 8, detail: 'توصيل 35 دقيقة' },
+      ]
+    },
     'فلافل': {
-      emoji: '🧆', cat: 'ساندوتش فلافل',
+      emoji: '🧆', restaurant: 'مطاعم متنوعة',
+      cat: 'ساندوتش فلافل',
+      desc: 'ساندوتش فلافل (٤ أقراص) + طحينة + سلطة + مخلل + خبز عربي',
       prices: [
         { app: 'keeta',   price: 8, delivery: 5, detail: 'توصيل 20 دقيقة' },
         { app: 'jahez',   price: 9, delivery: 5, detail: 'توصيل 25 دقيقة' },
@@ -496,8 +600,10 @@ const DATA = {
         { app: 'mrsool',  price: 10, delivery: 8, detail: 'توصيل 35 دقيقة' },
       ]
     },
-    'مشاوي': {
-      emoji: '🥩', cat: 'وجبة مشاوي مشكّلة',
+    'مشاوي مشكلة': {
+      emoji: '🥩', restaurant: 'مطاعم متنوعة',
+      cat: 'وجبة مشاوي مشكلة',
+      desc: 'كباب لحم + تكة دجاج + ريش غنم + أرز بخاري + سلطة + خبز + حمص',
       prices: [
         { app: 'jahez',   price: 55, delivery: 5, detail: 'توصيل 30 دقيقة' },
         { app: 'hungerstation', price: 58, delivery: 7, detail: 'توصيل 35 دقيقة' },
@@ -505,8 +611,10 @@ const DATA = {
         { app: 'mrsool',  price: 62, delivery: 9, detail: 'توصيل 40 دقيقة' },
       ]
     },
-    'كريب': {
-      emoji: '🫓', cat: 'كريب دجاج مع جبن',
+    'كريب دجاج': {
+      emoji: '🫓', restaurant: 'مطاعم متنوعة',
+      cat: 'كريب دجاج مع جبن',
+      desc: 'كريب محشي دجاج مشوي + جبن شيدر + خس + صوص رانش',
       prices: [
         { app: 'keeta',   price: 18, delivery: 5, detail: 'توصيل 20 دقيقة' },
         { app: 'jahez',   price: 19, delivery: 6, detail: 'توصيل 25 دقيقة' },
@@ -871,13 +979,119 @@ const DATA = {
         { app: 'extra',   price: 299, delivery: 0, detail: 'توصيل مجاني' },
       ]
     },
+  },
+  shopping: {
+    'كفر ايفون': {
+      emoji: '📱', cat: 'كفر ايفون 16 / 15 شفاف',
+      desc: 'كفر حماية شفاف ضد الصدمات — متوافق مع ايفون 16 و 15',
+      prices: [
+        { app: 'temu',       price: 9, delivery: 0, detail: 'توصيل مجاني — 5-12 يوم' },
+        { app: 'aliexpress', price: 12, delivery: 0, detail: 'توصيل مجاني — 7-15 يوم' },
+        { app: 'shein',      price: 15, delivery: 0, detail: 'توصيل مجاني فوق 79 ر.س — 7-14 يوم' },
+        { app: 'noon',       price: 25, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'amazon',     price: 29, delivery: 0, detail: 'توصيل مجاني — برايم' },
+      ]
+    },
+    'سماعة بلوتوث رخيصة': {
+      emoji: '🎧', cat: 'سماعة بلوتوث لاسلكية TWS',
+      desc: 'سماعة أذن لاسلكية بلوتوث 5.3 — مع علبة شحن — عزل ضوضاء',
+      prices: [
+        { app: 'temu',       price: 18, delivery: 0, detail: 'توصيل مجاني — 5-12 يوم' },
+        { app: 'aliexpress', price: 22, delivery: 0, detail: 'توصيل مجاني — 7-15 يوم' },
+        { app: 'noon',       price: 39, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'amazon',     price: 49, delivery: 0, detail: 'توصيل مجاني — برايم' },
+      ]
+    },
+    'كيبل شحن USB-C': {
+      emoji: '🔌', cat: 'كيبل شحن سريع USB-C 1 متر',
+      desc: 'كيبل USB-C شحن سريع 60W — نايلون مضفر — 1 متر',
+      prices: [
+        { app: 'temu',       price: 5, delivery: 0, detail: 'توصيل مجاني — 5-12 يوم' },
+        { app: 'aliexpress', price: 7, delivery: 0, detail: 'توصيل مجاني — 7-15 يوم' },
+        { app: 'noon',       price: 15, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'amazon',     price: 19, delivery: 0, detail: 'توصيل مجاني — برايم' },
+      ]
+    },
+    'ساعة ذكية': {
+      emoji: '⌚', cat: 'ساعة ذكية رياضية',
+      desc: 'ساعة ذكية — شاشة ملونة — قياس نبض ونوم — مقاومة للماء — بلوتوث',
+      prices: [
+        { app: 'temu',       price: 45, delivery: 0, detail: 'توصيل مجاني — 5-12 يوم' },
+        { app: 'aliexpress', price: 55, delivery: 0, detail: 'توصيل مجاني — 7-15 يوم' },
+        { app: 'noon',       price: 79, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'amazon',     price: 95, delivery: 0, detail: 'توصيل مجاني — برايم' },
+      ]
+    },
+    'حقيبة ظهر': {
+      emoji: '🎒', cat: 'حقيبة ظهر لابتوب 15.6 بوصة',
+      desc: 'حقيبة ظهر مقاومة للماء — جيب لابتوب 15.6 بوصة — منفذ USB — مبطنة',
+      prices: [
+        { app: 'temu',       price: 35, delivery: 0, detail: 'توصيل مجاني — 5-12 يوم' },
+        { app: 'aliexpress', price: 42, delivery: 0, detail: 'توصيل مجاني — 7-15 يوم' },
+        { app: 'shein',      price: 55, delivery: 0, detail: 'توصيل مجاني فوق 79 ر.س — 7-14 يوم' },
+        { app: 'noon',       price: 69, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'amazon',     price: 85, delivery: 0, detail: 'توصيل مجاني — برايم' },
+      ]
+    },
+    'نظارة شمسية': {
+      emoji: '🕶️', cat: 'نظارة شمسية بولارايزد',
+      desc: 'نظارة شمسية عدسات بولارايزد — حماية UV400 — إطار خفيف',
+      prices: [
+        { app: 'temu',       price: 10, delivery: 0, detail: 'توصيل مجاني — 5-12 يوم' },
+        { app: 'aliexpress', price: 14, delivery: 0, detail: 'توصيل مجاني — 7-15 يوم' },
+        { app: 'shein',      price: 18, delivery: 0, detail: 'توصيل مجاني فوق 79 ر.س — 7-14 يوم' },
+        { app: 'noon',       price: 35, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+      ]
+    },
+    'جراب لابتوب': {
+      emoji: '💼', cat: 'جراب لابتوب 14-15 بوصة',
+      desc: 'جراب حماية لابتوب — مبطن ضد الصدمات — مقاوم للماء — 14 إلى 15.6 بوصة',
+      prices: [
+        { app: 'temu',       price: 15, delivery: 0, detail: 'توصيل مجاني — 5-12 يوم' },
+        { app: 'aliexpress', price: 20, delivery: 0, detail: 'توصيل مجاني — 7-15 يوم' },
+        { app: 'shein',      price: 25, delivery: 0, detail: 'توصيل مجاني فوق 79 ر.س — 7-14 يوم' },
+        { app: 'noon',       price: 39, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'amazon',     price: 45, delivery: 0, detail: 'توصيل مجاني — برايم' },
+      ]
+    },
+    'رينق لايت': {
+      emoji: '💡', cat: 'رينق لايت 10 بوصة مع حامل',
+      desc: 'إضاءة حلقية LED 10 بوصة — حامل ثلاثي — ريموت — 3 درجات إضاءة',
+      prices: [
+        { app: 'temu',       price: 28, delivery: 0, detail: 'توصيل مجاني — 5-12 يوم' },
+        { app: 'aliexpress', price: 35, delivery: 0, detail: 'توصيل مجاني — 7-15 يوم' },
+        { app: 'noon',       price: 49, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'amazon',     price: 59, delivery: 0, detail: 'توصيل مجاني — برايم' },
+      ]
+    },
+    'ستكرات لابتوب': {
+      emoji: '🏷️', cat: 'ستكرات مقاومة للماء 50 قطعة',
+      desc: '50 ستيكر مقاوم للماء — أنمي / قيمنق / كول — للابتوب والأجهزة',
+      prices: [
+        { app: 'temu',       price: 5, delivery: 0, detail: 'توصيل مجاني — 5-12 يوم' },
+        { app: 'aliexpress', price: 7, delivery: 0, detail: 'توصيل مجاني — 7-15 يوم' },
+        { app: 'shein',      price: 9, delivery: 0, detail: 'توصيل مجاني فوق 79 ر.س — 7-14 يوم' },
+        { app: 'noon',       price: 19, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+      ]
+    },
+    'ماوس باد قيمنق': {
+      emoji: '🖱️', cat: 'ماوس باد كبير RGB',
+      desc: 'ماوس باد قيمنق كبير — إضاءة RGB — سطح ناعم — قاعدة مطاطية — 80×30 سم',
+      prices: [
+        { app: 'temu',       price: 20, delivery: 0, detail: 'توصيل مجاني — 5-12 يوم' },
+        { app: 'aliexpress', price: 25, delivery: 0, detail: 'توصيل مجاني — 7-15 يوم' },
+        { app: 'noon',       price: 45, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'amazon',     price: 55, delivery: 0, detail: 'توصيل مجاني — برايم' },
+      ]
+    },
   }
 };
 
 const SUGGESTIONS = {
-  restaurants: ['بيج ماك', 'بروستد', 'شاورما', 'بيتزا', 'كنتاكي', 'برجر كنج', 'تشيكن ماك', 'فلافل', 'مشاوي', 'كريب'],
+  restaurants: ['بروستد البيك', 'بيج ماك', 'ماايتي زنجر', 'وابر', 'شاورما دجاج', 'بيتزا بيبروني', 'برجر هرفي', 'ساندوتش كودو', 'فلافل', 'مشاوي مشكلة', 'كريب دجاج', 'شريمب البيك'],
   grocery: ['بصل', 'طماطم', 'حليب', 'بيض', 'أرز', 'ماء', 'دجاج', 'زيت', 'سكر', 'تونة', 'جبن'],
   products: ['ايفون 16 برو ماكس', 'ايفون 16', 'سامسونج S24 الترا', 'ايباد اير', 'ماك بوك اير', 'بلايستيشن 5', 'اكس بوكس', 'نينتندو سويتش', 'ايربودز برو', 'ابل واتش الترا', 'جلاكسي بودز', 'تلفزيون سامسونج', 'شاشة قيمنق', 'ماوس قيمنق', 'كيبورد ميكانيكي', 'باور بانك', 'هايبر اكس سلكية'],
+  shopping: ['كفر ايفون', 'سماعة بلوتوث رخيصة', 'كيبل شحن USB-C', 'ساعة ذكية', 'حقيبة ظهر', 'نظارة شمسية', 'جراب لابتوب', 'رينق لايت', 'ستكرات لابتوب', 'ماوس باد قيمنق'],
 };
 
 let currentTab = 'restaurants';
@@ -907,7 +1121,7 @@ searchInput.addEventListener('input', () => {
 
 function renderEmpty() {
   const sugs = SUGGESTIONS[currentTab];
-  const labels = { restaurants: 'جرّب تبحث عن وجبة', grocery: 'جرّب تبحث عن صنف', products: 'جرّب تبحث عن منتج' };
+  const labels = { restaurants: 'جرّب تبحث عن وجبة', grocery: 'جرّب تبحث عن صنف', products: 'جرّب تبحث عن منتج', shopping: 'جرّب تبحث عن منتج' };
   content.innerHTML = `
     <div class="empty-state fade-in">
       <div class="empty-icon">💰</div>
@@ -938,7 +1152,10 @@ function findMatches(query) {
   if (data[q]) return [{ matchName: q, ...data[q] }];
 
   for (const [name, item] of Object.entries(data)) {
-    if (name.includes(q) || q.includes(name) || item.cat.toLowerCase().includes(q.toLowerCase())) {
+    const ql = q.toLowerCase();
+    if (name.includes(q) || q.includes(name) || item.cat.toLowerCase().includes(ql)
+        || (item.restaurant && item.restaurant.includes(q))
+        || (item.desc && item.desc.includes(q))) {
       matches.push({ matchName: name, ...item });
     }
   }
@@ -976,6 +1193,7 @@ function renderResults(query) {
       : m.emoji;
     html += `<div class="product-pick" onclick="doSearch('${m.matchName}')">
       <div class="pick-icon">${pickImg}</div>
+      ${m.restaurant ? `<div class="pick-restaurant">${m.restaurant}</div>` : ''}
       <div class="pick-name">${m.matchName}</div>
       <div class="pick-cat">${m.cat}</div>
       <div class="pick-price">من ${cheapest < 10 ? cheapest.toFixed(2) : cheapest} ر.س</div>
@@ -1000,10 +1218,15 @@ function renderSingle(match) {
   html += `<div class="result-header" style="padding:0 16px;">
     <div class="result-product-img">${imgHtml}</div>
     <div>
+      ${match.restaurant ? `<div class="result-restaurant">${match.restaurant}</div>` : ''}
       <div class="result-product-name">${match.matchName}</div>
       <div class="result-product-cat">${match.cat}</div>
     </div>
   </div>`;
+
+  if (match.desc) {
+    html += `<div class="result-desc">📋 ${match.desc}</div>`;
+  }
 
   if (saving > 0) {
     html += `<div class="savings-banner">
