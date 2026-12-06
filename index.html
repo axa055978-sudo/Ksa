@@ -157,6 +157,11 @@ body {
   display: flex; align-items: center; justify-content: center;
   font-size: 28px;
   flex-shrink: 0;
+  overflow: hidden;
+}
+.result-product-img img {
+  width: 100%; height: 100%;
+  object-fit: contain;
 }
 .result-product-name {
   font-size: 18px;
@@ -339,6 +344,37 @@ body {
 @keyframes spin { to { transform: rotate(360deg); } }
 .fade-in { animation: fadeIn 0.3s ease; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  padding: 0 16px;
+  max-width: 540px;
+  margin: 0 auto;
+}
+.product-pick {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.product-pick:active { transform: scale(0.97); }
+.product-pick:hover { border-color: var(--accent); }
+.pick-icon { font-size: 32px; margin-bottom: 6px; }
+.pick-name { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+.pick-cat { font-size: 11px; color: var(--text3); line-height: 1.3; }
+.pick-price { font-size: 13px; font-weight: 800; color: var(--accent); margin-top: 6px; direction: ltr; }
+.multi-title {
+  padding: 0 20px;
+  max-width: 540px;
+  margin: 0 auto 12px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text2);
+}
 </style>
 </head>
 <body>
@@ -450,6 +486,33 @@ const DATA = {
         { app: 'mrsool',  price: 34, delivery: 9, detail: 'توصيل 40 دقيقة' },
       ]
     },
+    'فلافل': {
+      emoji: '🧆', cat: 'ساندوتش فلافل',
+      prices: [
+        { app: 'keeta',   price: 8, delivery: 5, detail: 'توصيل 20 دقيقة' },
+        { app: 'jahez',   price: 9, delivery: 5, detail: 'توصيل 25 دقيقة' },
+        { app: 'hungerstation', price: 10, delivery: 7, detail: 'توصيل 30 دقيقة' },
+        { app: 'mrsool',  price: 10, delivery: 8, detail: 'توصيل 35 دقيقة' },
+      ]
+    },
+    'مشاوي': {
+      emoji: '🥩', cat: 'وجبة مشاوي مشكّلة',
+      prices: [
+        { app: 'jahez',   price: 55, delivery: 5, detail: 'توصيل 30 دقيقة' },
+        { app: 'hungerstation', price: 58, delivery: 7, detail: 'توصيل 35 دقيقة' },
+        { app: 'keeta',   price: 59, delivery: 5, detail: 'توصيل 25 دقيقة' },
+        { app: 'mrsool',  price: 62, delivery: 9, detail: 'توصيل 40 دقيقة' },
+      ]
+    },
+    'كريب': {
+      emoji: '🫓', cat: 'كريب دجاج مع جبن',
+      prices: [
+        { app: 'keeta',   price: 18, delivery: 5, detail: 'توصيل 20 دقيقة' },
+        { app: 'jahez',   price: 19, delivery: 6, detail: 'توصيل 25 دقيقة' },
+        { app: 'hungerstation', price: 20, delivery: 7, detail: 'توصيل 30 دقيقة' },
+        { app: 'mrsool',  price: 21, delivery: 8, detail: 'توصيل 35 دقيقة' },
+      ]
+    },
   },
   grocery: {
     'بصل': {
@@ -526,9 +589,36 @@ const DATA = {
         { app: 'noon_min',price: 20.75, delivery: 0, detail: 'توصيل 20 دقيقة' },
       ]
     },
+    'سكر': {
+      emoji: '🍬', cat: 'سكر أبيض 5 كيلو',
+      prices: [
+        { app: 'danube',  price: 15.75, delivery: 5, detail: 'توصيل خلال ساعة' },
+        { app: 'nana',    price: 16.25, delivery: 0, detail: 'توصيل مجاني فوق 60 ر.س' },
+        { app: 'ninja',   price: 16.95, delivery: 0, detail: 'توصيل 15 دقيقة' },
+        { app: 'noon_min',price: 17.50, delivery: 0, detail: 'توصيل 20 دقيقة' },
+      ]
+    },
+    'تونة': {
+      emoji: '🐟', cat: 'تونة قودي 3 علب',
+      prices: [
+        { app: 'nana',    price: 11.50, delivery: 0, detail: 'توصيل مجاني فوق 60 ر.س' },
+        { app: 'danube',  price: 12.25, delivery: 5, detail: 'توصيل خلال ساعة' },
+        { app: 'ninja',   price: 12.75, delivery: 0, detail: 'توصيل 15 دقيقة' },
+        { app: 'noon_min',price: 13.25, delivery: 0, detail: 'توصيل 20 دقيقة' },
+      ]
+    },
+    'جبن': {
+      emoji: '🧀', cat: 'جبنة بوك 500 جرام',
+      prices: [
+        { app: 'danube',  price: 13.50, delivery: 5, detail: 'توصيل خلال ساعة' },
+        { app: 'nana',    price: 13.95, delivery: 0, detail: 'توصيل مجاني فوق 60 ر.س' },
+        { app: 'ninja',   price: 14.50, delivery: 0, detail: 'توصيل 15 دقيقة' },
+        { app: 'noon_min',price: 14.95, delivery: 0, detail: 'توصيل 20 دقيقة' },
+      ]
+    },
   },
   products: {
-    'ايفون': {
+    'ايفون 16 برو ماكس': {
       emoji: '📱', cat: 'iPhone 16 Pro Max 256GB',
       prices: [
         { app: 'amazon',  price: 4599, delivery: 0, detail: 'توصيل مجاني — برايم' },
@@ -537,43 +627,25 @@ const DATA = {
         { app: 'extra',   price: 5399, delivery: 0, detail: 'توصيل مجاني' },
       ]
     },
-    'ايربودز': {
-      emoji: '🎧', cat: 'AirPods Pro 2 USB-C',
+    'ايفون 16': {
+      emoji: '📱', cat: 'iPhone 16 128GB',
       prices: [
-        { app: 'noon',    price: 849, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'jarir',   price: 849, delivery: 0, detail: 'توصيل مجاني' },
-        { app: 'amazon',  price: 879, delivery: 0, detail: 'توصيل مجاني — برايم' },
-        { app: 'extra',   price: 929, delivery: 0, detail: 'توصيل مجاني' },
+        { app: 'amazon',  price: 3099, delivery: 0, detail: 'توصيل مجاني — برايم' },
+        { app: 'noon',    price: 3199, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'jarir',   price: 3399, delivery: 0, detail: 'توصيل مجاني' },
+        { app: 'extra',   price: 3499, delivery: 0, detail: 'توصيل مجاني' },
       ]
     },
-    'بلايستيشن': {
-      emoji: '🎮', cat: 'PS5 Slim إصدار الأقراص 1TB',
+    'ايفون 15': {
+      emoji: '📱', cat: 'iPhone 15 128GB',
       prices: [
-        { app: 'amazon',  price: 2799, delivery: 0, detail: 'توصيل مجاني — برايم' },
-        { app: 'noon',    price: 2850, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'jarir',   price: 2899, delivery: 0, detail: 'توصيل مجاني' },
-        { app: 'extra',   price: 2949, delivery: 0, detail: 'توصيل مجاني' },
+        { app: 'amazon',  price: 2699, delivery: 0, detail: 'توصيل مجاني — برايم' },
+        { app: 'noon',    price: 2799, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'jarir',   price: 2999, delivery: 0, detail: 'توصيل مجاني' },
+        { app: 'extra',   price: 3099, delivery: 0, detail: 'توصيل مجاني' },
       ]
     },
-    'هايبر اكس': {
-      emoji: '🎧', cat: 'HyperX Cloud III سماعة قيمنق سلكية',
-      prices: [
-        { app: 'jarir',   price: 299, delivery: 0, detail: 'توصيل مجاني' },
-        { app: 'amazon',  price: 349, delivery: 0, detail: 'توصيل مجاني — برايم' },
-        { app: 'noon',    price: 369, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'extra',   price: 429, delivery: 0, detail: 'توصيل مجاني' },
-      ]
-    },
-    'سماعة قيمنق': {
-      emoji: '🎧', cat: 'HyperX Cloud III S Wireless لاسلكية',
-      prices: [
-        { app: 'amazon',  price: 549, delivery: 0, detail: 'توصيل مجاني — برايم' },
-        { app: 'noon',    price: 579, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'jarir',   price: 599, delivery: 0, detail: 'توصيل مجاني' },
-        { app: 'extra',   price: 599, delivery: 0, detail: 'توصيل مجاني' },
-      ]
-    },
-    'سامسونج': {
+    'سامسونج S24 الترا': {
       emoji: '📱', cat: 'Samsung Galaxy S24 Ultra 256GB',
       prices: [
         { app: 'noon',    price: 3449, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
@@ -582,7 +654,16 @@ const DATA = {
         { app: 'extra',   price: 3799, delivery: 0, detail: 'توصيل مجاني' },
       ]
     },
-    'ايباد': {
+    'سامسونج S24': {
+      emoji: '📱', cat: 'Samsung Galaxy S24 256GB',
+      prices: [
+        { app: 'noon',    price: 2599, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'amazon',  price: 2699, delivery: 0, detail: 'توصيل مجاني — برايم' },
+        { app: 'jarir',   price: 2899, delivery: 0, detail: 'توصيل مجاني' },
+        { app: 'extra',   price: 2999, delivery: 0, detail: 'توصيل مجاني' },
+      ]
+    },
+    'ايباد اير': {
       emoji: '📱', cat: 'iPad Air M2 11 بوصة 128GB',
       prices: [
         { app: 'amazon',  price: 2299, delivery: 0, detail: 'توصيل مجاني — برايم' },
@@ -591,7 +672,124 @@ const DATA = {
         { app: 'extra',   price: 2790, delivery: 0, detail: 'توصيل مجاني' },
       ]
     },
-    'سماعة': {
+    'ايباد برو': {
+      emoji: '📱', cat: 'iPad Pro M4 11 بوصة 256GB',
+      prices: [
+        { app: 'amazon',  price: 4199, delivery: 0, detail: 'توصيل مجاني — برايم' },
+        { app: 'noon',    price: 4399, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'jarir',   price: 4599, delivery: 0, detail: 'توصيل مجاني' },
+        { app: 'extra',   price: 4799, delivery: 0, detail: 'توصيل مجاني' },
+      ]
+    },
+    'ماك بوك اير': {
+      emoji: '💻', cat: 'MacBook Air M3 13 بوصة 256GB',
+      prices: [
+        { app: 'amazon',  price: 4699, delivery: 0, detail: 'توصيل مجاني — برايم' },
+        { app: 'noon',    price: 4999, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'jarir',   price: 5299, delivery: 0, detail: 'توصيل مجاني' },
+        { app: 'extra',   price: 5499, delivery: 0, detail: 'توصيل مجاني' },
+      ]
+    },
+    'ايربودز برو': {
+      emoji: '🎧', cat: 'AirPods Pro 2 USB-C',
+      prices: [
+        { app: 'noon',    price: 849, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'jarir',   price: 849, delivery: 0, detail: 'توصيل مجاني' },
+        { app: 'amazon',  price: 879, delivery: 0, detail: 'توصيل مجاني — برايم' },
+        { app: 'extra',   price: 929, delivery: 0, detail: 'توصيل مجاني' },
+      ]
+    },
+    'ايربودز ماكس': {
+      emoji: '🎧', cat: 'AirPods Max USB-C',
+      prices: [
+        { app: 'amazon',  price: 1999, delivery: 0, detail: 'توصيل مجاني — برايم' },
+        { app: 'noon',    price: 2099, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'jarir',   price: 2199, delivery: 0, detail: 'توصيل مجاني' },
+        { app: 'extra',   price: 2299, delivery: 0, detail: 'توصيل مجاني' },
+      ]
+    },
+    'ابل واتش الترا': {
+      emoji: '⌚', cat: 'Apple Watch Ultra 2 49mm',
+      prices: [
+        { app: 'noon',    price: 2899, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'amazon',  price: 2999, delivery: 0, detail: 'توصيل مجاني — برايم' },
+        { app: 'jarir',   price: 3199, delivery: 0, detail: 'توصيل مجاني' },
+        { app: 'extra',   price: 3399, delivery: 0, detail: 'توصيل مجاني' },
+      ]
+    },
+    'ابل واتش SE': {
+      emoji: '⌚', cat: 'Apple Watch SE 2nd Gen 44mm',
+      prices: [
+        { app: 'amazon',  price: 899, delivery: 0, detail: 'توصيل مجاني — برايم' },
+        { app: 'noon',    price: 949, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'jarir',   price: 999, delivery: 0, detail: 'توصيل مجاني' },
+        { app: 'extra',   price: 1049, delivery: 0, detail: 'توصيل مجاني' },
+      ]
+    },
+    'بلايستيشن 5': {
+      emoji: '🎮', cat: 'PS5 Slim إصدار الأقراص 1TB',
+      prices: [
+        { app: 'amazon',  price: 2799, delivery: 0, detail: 'توصيل مجاني — برايم' },
+        { app: 'noon',    price: 2850, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'jarir',   price: 2899, delivery: 0, detail: 'توصيل مجاني' },
+        { app: 'extra',   price: 2949, delivery: 0, detail: 'توصيل مجاني' },
+      ]
+    },
+    'اكس بوكس': {
+      emoji: '🎮', cat: 'Xbox Series X 1TB',
+      prices: [
+        { app: 'noon',    price: 2180, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'amazon',  price: 2299, delivery: 0, detail: 'توصيل مجاني — برايم' },
+        { app: 'jarir',   price: 2399, delivery: 0, detail: 'توصيل مجاني' },
+        { app: 'extra',   price: 2499, delivery: 0, detail: 'توصيل مجاني' },
+      ]
+    },
+    'نينتندو سويتش': {
+      emoji: '🎮', cat: 'Nintendo Switch OLED',
+      prices: [
+        { app: 'noon',    price: 1249, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'amazon',  price: 1399, delivery: 0, detail: 'توصيل مجاني — برايم' },
+        { app: 'jarir',   price: 1499, delivery: 0, detail: 'توصيل مجاني' },
+        { app: 'extra',   price: 1549, delivery: 0, detail: 'توصيل مجاني' },
+      ]
+    },
+    'جلاكسي بودز': {
+      emoji: '🎧', cat: 'Samsung Galaxy Buds 3 Pro',
+      prices: [
+        { app: 'noon',    price: 799, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'amazon',  price: 849, delivery: 0, detail: 'توصيل مجاني — برايم' },
+        { app: 'jarir',   price: 899, delivery: 0, detail: 'توصيل مجاني' },
+        { app: 'extra',   price: 949, delivery: 0, detail: 'توصيل مجاني' },
+      ]
+    },
+    'ساعة سامسونج': {
+      emoji: '⌚', cat: 'Galaxy Watch 6 44mm',
+      prices: [
+        { app: 'noon',    price: 849, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'amazon',  price: 899, delivery: 0, detail: 'توصيل مجاني — برايم' },
+        { app: 'jarir',   price: 999, delivery: 0, detail: 'توصيل مجاني' },
+        { app: 'extra',   price: 1049, delivery: 0, detail: 'توصيل مجاني' },
+      ]
+    },
+    'هايبر اكس سلكية': {
+      emoji: '🎧', cat: 'HyperX Cloud III سماعة قيمنق سلكية',
+      prices: [
+        { app: 'jarir',   price: 299, delivery: 0, detail: 'توصيل مجاني' },
+        { app: 'amazon',  price: 349, delivery: 0, detail: 'توصيل مجاني — برايم' },
+        { app: 'noon',    price: 369, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'extra',   price: 429, delivery: 0, detail: 'توصيل مجاني' },
+      ]
+    },
+    'هايبر اكس لاسلكية': {
+      emoji: '🎧', cat: 'HyperX Cloud III S Wireless لاسلكية',
+      prices: [
+        { app: 'amazon',  price: 549, delivery: 0, detail: 'توصيل مجاني — برايم' },
+        { app: 'noon',    price: 579, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'jarir',   price: 599, delivery: 0, detail: 'توصيل مجاني' },
+        { app: 'extra',   price: 599, delivery: 0, detail: 'توصيل مجاني' },
+      ]
+    },
+    'سماعة JBL': {
       emoji: '🎧', cat: 'سماعة بلوتوث JBL Tune 520BT',
       prices: [
         { app: 'noon',    price: 149, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
@@ -600,7 +798,7 @@ const DATA = {
         { app: 'jarir',   price: 189, delivery: 0, detail: 'توصيل مجاني' },
       ]
     },
-    'شاحن': {
+    'شاحن انكر': {
       emoji: '🔌', cat: 'شاحن أنكر 65W USB-C',
       prices: [
         { app: 'amazon',  price: 99, delivery: 0, detail: 'توصيل مجاني — برايم' },
@@ -609,7 +807,16 @@ const DATA = {
         { app: 'extra',   price: 129, delivery: 0, detail: 'توصيل مجاني' },
       ]
     },
-    'شاشة': {
+    'باور بانك': {
+      emoji: '🔋', cat: 'باور بانك أنكر 20000mAh',
+      prices: [
+        { app: 'amazon',  price: 129, delivery: 0, detail: 'توصيل مجاني — برايم' },
+        { app: 'noon',    price: 139, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'jarir',   price: 159, delivery: 0, detail: 'توصيل مجاني' },
+        { app: 'extra',   price: 169, delivery: 0, detail: 'توصيل مجاني' },
+      ]
+    },
+    'شاشة سامسونج': {
       emoji: '🖥️', cat: 'شاشة Samsung 27 بوصة FHD 75Hz',
       prices: [
         { app: 'amazon',  price: 549, delivery: 0, detail: 'توصيل مجاني — برايم' },
@@ -618,7 +825,25 @@ const DATA = {
         { app: 'extra',   price: 629, delivery: 0, detail: 'توصيل مجاني' },
       ]
     },
-    'ماوس': {
+    'شاشة قيمنق': {
+      emoji: '🖥️', cat: 'Samsung Odyssey G5 27 بوصة 165Hz',
+      prices: [
+        { app: 'amazon',  price: 849, delivery: 0, detail: 'توصيل مجاني — برايم' },
+        { app: 'noon',    price: 899, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'jarir',   price: 949, delivery: 0, detail: 'توصيل مجاني' },
+        { app: 'extra',   price: 999, delivery: 0, detail: 'توصيل مجاني' },
+      ]
+    },
+    'تلفزيون سامسونج': {
+      emoji: '📺', cat: 'Samsung 55 بوصة 4K DU8000',
+      prices: [
+        { app: 'amazon',  price: 2263, delivery: 0, detail: 'توصيل مجاني — برايم' },
+        { app: 'noon',    price: 2399, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'jarir',   price: 2599, delivery: 0, detail: 'توصيل مجاني' },
+        { app: 'extra',   price: 2699, delivery: 0, detail: 'توصيل مجاني' },
+      ]
+    },
+    'ماوس قيمنق': {
       emoji: '🖱️', cat: 'ماوس Logitech G502 HERO قيمنق',
       prices: [
         { app: 'amazon',  price: 169, delivery: 0, detail: 'توصيل مجاني — برايم' },
@@ -627,7 +852,16 @@ const DATA = {
         { app: 'extra',   price: 209, delivery: 0, detail: 'توصيل مجاني' },
       ]
     },
-    'كيبورد': {
+    'ماوس لاسلكي': {
+      emoji: '🖱️', cat: 'Logitech G Pro X Superlight 2',
+      prices: [
+        { app: 'amazon',  price: 449, delivery: 0, detail: 'توصيل مجاني — برايم' },
+        { app: 'noon',    price: 479, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
+        { app: 'jarir',   price: 549, delivery: 0, detail: 'توصيل مجاني' },
+        { app: 'extra',   price: 579, delivery: 0, detail: 'توصيل مجاني' },
+      ]
+    },
+    'كيبورد ميكانيكي': {
       emoji: '⌨️', cat: 'كيبورد HyperX Alloy Origins ميكانيكي',
       prices: [
         { app: 'jarir',   price: 249, delivery: 0, detail: 'توصيل مجاني' },
@@ -640,16 +874,15 @@ const DATA = {
 };
 
 const SUGGESTIONS = {
-  restaurants: ['بيج ماك', 'بروستد', 'شاورما', 'بيتزا', 'كنتاكي', 'برجر كنج', 'تشيكن ماك'],
-  grocery: ['بصل', 'طماطم', 'حليب', 'بيض', 'أرز', 'ماء', 'دجاج', 'زيت'],
-  products: ['ايفون', 'سامسونج', 'ايباد', 'بلايستيشن', 'هايبر اكس', 'ايربودز', 'سماعة', 'شاحن', 'شاشة', 'ماوس', 'كيبورد'],
+  restaurants: ['بيج ماك', 'بروستد', 'شاورما', 'بيتزا', 'كنتاكي', 'برجر كنج', 'تشيكن ماك', 'فلافل', 'مشاوي', 'كريب'],
+  grocery: ['بصل', 'طماطم', 'حليب', 'بيض', 'أرز', 'ماء', 'دجاج', 'زيت', 'سكر', 'تونة', 'جبن'],
+  products: ['ايفون 16 برو ماكس', 'ايفون 16', 'سامسونج S24 الترا', 'ايباد اير', 'ماك بوك اير', 'بلايستيشن 5', 'اكس بوكس', 'نينتندو سويتش', 'ايربودز برو', 'ابل واتش الترا', 'جلاكسي بودز', 'تلفزيون سامسونج', 'شاشة قيمنق', 'ماوس قيمنق', 'كيبورد ميكانيكي', 'باور بانك', 'هايبر اكس سلكية'],
 };
 
 let currentTab = 'restaurants';
 const content = document.getElementById('content');
 const searchInput = document.getElementById('searchInput');
 
-// Tab switching
 document.getElementById('tabs').addEventListener('click', e => {
   const tab = e.target.closest('.tab');
   if (!tab) return;
@@ -660,7 +893,6 @@ document.getElementById('tabs').addEventListener('click', e => {
   renderEmpty();
 });
 
-// Search
 let searchTimer;
 searchInput.addEventListener('input', () => {
   clearTimeout(searchTimer);
@@ -696,17 +928,26 @@ function renderLoading() {
   content.innerHTML = `<div class="loading show"><div class="spinner"></div><div style="color:var(--text3);font-size:14px">جاري البحث في التطبيقات...</div></div>`;
 }
 
-function renderResults(query) {
+function findMatches(query) {
   const data = DATA[currentTab];
-  let match = null, matchName = '';
+  const q = query.trim();
+  const matches = [];
+
+  // exact match first
+  if (data[q]) return [{ matchName: q, ...data[q] }];
 
   for (const [name, item] of Object.entries(data)) {
-    if (name.includes(query) || query.includes(name) || item.cat.includes(query)) {
-      match = item; matchName = name; break;
+    if (name.includes(q) || q.includes(name) || item.cat.toLowerCase().includes(q.toLowerCase())) {
+      matches.push({ matchName: name, ...item });
     }
   }
+  return matches;
+}
 
-  if (!match) {
+function renderResults(query) {
+  const matches = findMatches(query);
+
+  if (matches.length === 0) {
     content.innerHTML = `
       <div class="empty-state fade-in">
         <div class="empty-icon">🔍</div>
@@ -719,19 +960,43 @@ function renderResults(query) {
     return;
   }
 
+  if (matches.length === 1) {
+    renderSingle(matches[0]);
+    return;
+  }
+
+  // Multiple matches — product grid
+  let html = `<div class="fade-in"><div class="multi-title">🔎 ${matches.length} نتيجة لـ "${query}"</div>`;
+  html += `<div class="product-grid">`;
+  matches.forEach(m => {
+    const cheapest = Math.min(...m.prices.map(p => p.price + p.delivery));
+    html += `<div class="product-pick" onclick="doSearch('${m.matchName}')">
+      <div class="pick-icon">${m.emoji}</div>
+      <div class="pick-name">${m.matchName}</div>
+      <div class="pick-cat">${m.cat}</div>
+      <div class="pick-price">من ${cheapest < 10 ? cheapest.toFixed(2) : cheapest} ر.س</div>
+    </div>`;
+  });
+  html += `</div></div>`;
+  content.innerHTML = html;
+}
+
+function renderSingle(match) {
   const sorted = [...match.prices].sort((a, b) => (a.price + a.delivery) - (b.price + b.delivery));
   const cheapest = sorted[0].price + sorted[0].delivery;
   const expensive = sorted[sorted.length - 1].price + sorted[sorted.length - 1].delivery;
   const saving = expensive - cheapest;
-  const isFood = currentTab === 'restaurants';
-  const isGrocery = currentTab === 'grocery';
 
   let html = `<div class="fade-in">`;
 
-  html += `<div class="result-header">
-    <div class="result-product-img">${match.emoji}</div>
+  const imgHtml = match.img
+    ? `<img src="${match.img}" alt="${match.matchName}" onerror="this.style.display='none';this.parentElement.textContent='${match.emoji}'">`
+    : match.emoji;
+
+  html += `<div class="result-header" style="padding:0 16px;">
+    <div class="result-product-img">${imgHtml}</div>
     <div>
-      <div class="result-product-name">${matchName}</div>
+      <div class="result-product-name">${match.matchName}</div>
       <div class="result-product-cat">${match.cat}</div>
     </div>
   </div>`;
@@ -740,7 +1005,7 @@ function renderResults(query) {
     html += `<div class="savings-banner">
       <div class="savings-icon">💸</div>
       <div>
-        <div class="savings-text">وفّر ${saving.toFixed(saving < 1 ? 2 : 0)} ر.س</div>
+        <div class="savings-text">وفّر ${saving < 1 ? saving.toFixed(2) : saving} ر.س</div>
         <div class="savings-sub">الفرق بين الأرخص والأغلى</div>
       </div>
     </div>`;
@@ -772,10 +1037,9 @@ function renderResults(query) {
   content.innerHTML = html;
 }
 
-// Demo label
 const demoNote = document.createElement('div');
 demoNote.style.cssText = 'text-align:center;padding:8px;font-size:11px;color:var(--text3);';
-demoNote.textContent = 'نموذج أولي — الأسعار تجريبية';
+demoNote.textContent = 'نموذج أولي — الأسعار تقريبية';
 document.querySelector('.hero').appendChild(demoNote);
 
 renderEmpty();
