@@ -2,1101 +2,790 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>وفّر - قارن الأسعار</title>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>وفّر — قارن الأسعار</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg: #0a0a0f;
-  --surface: #14141f;
-  --surface2: #1e1e2e;
-  --surface3: #282840;
-  --accent: #00d4aa;
-  --accent2: #00b894;
-  --accent-glow: rgba(0, 212, 170, 0.15);
-  --text: #f0f0f5;
-  --text2: #a0a0b8;
-  --text3: #6a6a80;
-  --red: #ff6b6b;
-  --orange: #ffa94d;
-  --green: #51cf66;
-  --border: rgba(255,255,255,0.06);
-  --radius: 16px;
-  --radius-sm: 10px;
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#06060e;--surface:rgba(18,18,35,0.85);--surface2:rgba(28,28,50,0.9);--surface3:rgba(38,38,65,0.8);
+  --accent:#00e5a0;--accent2:#00c896;--accent-glow:rgba(0,229,160,0.12);--accent-glow2:rgba(0,229,160,0.06);
+  --text:#f2f2f8;--text2:#9a9ab8;--text3:#5a5a78;
+  --red:#ff5c5c;--orange:#ffad42;--green:#4ecf6b;--yellow:#ffd43b;
+  --border:rgba(255,255,255,0.05);--glass:rgba(255,255,255,0.03);
+  --radius:18px;--radius-sm:12px;--radius-xs:8px;
+  --shadow:0 8px 32px rgba(0,0,0,0.4);--shadow-sm:0 4px 16px rgba(0,0,0,0.3);
 }
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #f5f5fa;
-    --surface: #ffffff;
-    --surface2: #f0f0f8;
-    --surface3: #e8e8f0;
-    --accent: #00b894;
-    --accent2: #00a884;
-    --accent-glow: rgba(0, 184, 148, 0.1);
-    --text: #1a1a2e;
-    --text2: #5a5a70;
-    --text3: #9a9ab0;
-    --border: rgba(0,0,0,0.06);
-  }
-}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body {
-  font-family: 'Tajawal', sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-  overflow-x: hidden;
-}
-</style>
+@media(prefers-color-scheme:light){:root{
+  --bg:#f0f2f8;--surface:rgba(255,255,255,0.85);--surface2:rgba(245,245,252,0.9);--surface3:rgba(235,235,248,0.8);
+  --accent:#00b882;--accent2:#00a070;--accent-glow:rgba(0,184,130,0.1);--accent-glow2:rgba(0,184,130,0.05);
+  --text:#1a1a2e;--text2:#6a6a88;--text3:#9a9ab0;
+  --red:#e74c3c;--orange:#f39c12;--green:#27ae60;--yellow:#f1c40f;
+  --border:rgba(0,0,0,0.06);--glass:rgba(0,0,0,0.02);
+  --shadow:0 8px 32px rgba(0,0,0,0.08);--shadow-sm:0 4px 16px rgba(0,0,0,0.05);
+}}
+body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;padding-bottom:80px}
+body::before{content:'';position:fixed;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 20%,rgba(0,229,160,0.04) 0%,transparent 50%),radial-gradient(circle at 70% 80%,rgba(100,100,255,0.03) 0%,transparent 50%);pointer-events:none;z-index:0}
 
-<style>
-.hero {
-  padding: 40px 20px 24px;
-  text-align: center;
-  position: relative;
-}
-.hero::before {
-  content: '';
-  position: absolute;
-  top: -60px; left: 50%; transform: translateX(-50%);
-  width: 400px; height: 400px;
-  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
-  pointer-events: none;
-}
-.logo {
-  font-size: 36px;
-  font-weight: 800;
-  color: var(--accent);
-  margin-bottom: 4px;
-  position: relative;
-}
-.logo-sub {
-  font-size: 14px;
-  color: var(--text2);
-  margin-bottom: 24px;
-}
-.search-wrap {
-  position: relative;
-  max-width: 500px;
-  margin: 0 auto;
-}
-.search-input {
-  width: 100%;
-  padding: 16px 52px 16px 20px;
-  border-radius: 50px;
-  border: 2px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
-  font-size: 16px;
-  font-family: 'Tajawal', sans-serif;
-  outline: none;
-  transition: border-color 0.2s;
-}
-.search-input::placeholder { color: var(--text3); }
-.search-input:focus { border-color: var(--accent); }
-.search-icon {
-  position: absolute;
-  right: 18px; top: 50%; transform: translateY(-50%);
-  color: var(--text3);
-  pointer-events: none;
-}
-</style>
+/* HERO */
+.hero{position:relative;padding:48px 20px 20px;text-align:center;z-index:1}
+.logo{font-size:42px;font-weight:900;background:linear-gradient(135deg,var(--accent),#00ff88,#00d4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-1px;margin-bottom:4px;filter:drop-shadow(0 0 20px var(--accent-glow))}
+.logo-sub{font-size:13px;color:var(--text2);font-weight:500;margin-bottom:20px}
+.search-wrap{position:relative;max-width:500px;margin:0 auto}
+.search-input{width:100%;padding:16px 20px 16px 48px;border-radius:50px;border:1.5px solid var(--border);background:var(--surface);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);font-size:15px;font-family:inherit;color:var(--text);outline:none;transition:all .3s ease}
+.search-input::placeholder{color:var(--text3)}
+.search-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow),var(--shadow)}
+.search-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--text3);pointer-events:none}
 
-<style>
-.tabs {
-  display: flex;
-  gap: 8px;
-  padding: 0 20px;
-  max-width: 500px;
-  margin: 0 auto 20px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.tabs::-webkit-scrollbar { display: none; }
-.tab {
-  flex: 1;
-  padding: 10px 16px;
-  border-radius: 50px;
-  border: 1.5px solid var(--border);
-  background: var(--surface);
-  color: var(--text2);
-  font-size: 14px;
-  font-weight: 600;
-  font-family: 'Tajawal', sans-serif;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all 0.2s;
-  text-align: center;
-}
-.tab.active {
-  background: var(--accent);
-  color: #000;
-  border-color: var(--accent);
-}
-.tab:not(.active):hover { border-color: var(--accent); color: var(--text); }
-</style>
+/* TABS */
+.tabs{display:flex;gap:6px;padding:4px 16px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;position:sticky;top:0;z-index:10;background:var(--bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding-top:10px;padding-bottom:10px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;padding:10px 18px;border-radius:50px;border:1.5px solid var(--border);background:var(--glass);color:var(--text2);font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;transition:all .3s ease;white-space:nowrap}
+.tab.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent;box-shadow:0 4px 20px var(--accent-glow)}
+.tab:not(.active):hover{background:var(--surface2);color:var(--text)}
 
-<style>
-.results {
-  padding: 0 16px 100px;
-  max-width: 540px;
-  margin: 0 auto;
-}
-.result-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
-  padding: 0 4px;
-}
-.result-product-img {
-  width: 56px; height: 56px;
-  border-radius: var(--radius-sm);
-  background: var(--surface2);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 28px;
-  flex-shrink: 0;
-  overflow: hidden;
-}
-.result-product-img img {
-  width: 100%; height: 100%;
-  object-fit: contain;
-}
-.result-product-name {
-  font-size: 18px;
-  font-weight: 700;
-}
-.result-product-cat {
-  font-size: 13px;
-  color: var(--text3);
-}
-.price-card {
-  background: var(--surface);
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius);
-  padding: 14px 16px;
-  margin-bottom: 10px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  transition: border-color 0.2s;
-  cursor: pointer;
-  position: relative;
-  overflow: hidden;
-}
-.price-card:hover { border-color: var(--accent); }
-.price-card.cheapest {
-  border-color: var(--accent);
-  background: linear-gradient(135deg, var(--accent-glow), var(--surface));
-}
-.cheapest-badge {
-  position: absolute;
-  top: 0; left: 0;
-  background: var(--accent);
-  color: #000;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 2px 10px 2px 8px;
-  border-radius: 0 0 var(--radius-sm) 0;
-}
-.app-logo {
-  width: 44px; height: 44px;
-  border-radius: 10px;
-  display: flex; align-items: center; justify-content: center;
-  font-weight: 800;
-  font-size: 11px;
-  color: #fff;
-  flex-shrink: 0;
-  letter-spacing: -0.3px;
-}
-.app-info { flex: 1; min-width: 0; }
-.app-name {
-  font-size: 15px;
-  font-weight: 700;
-}
-.app-detail {
-  font-size: 12px;
-  color: var(--text3);
-  margin-top: 1px;
-}
-.app-price {
-  text-align: left;
-  flex-shrink: 0;
-}
-.price-main {
-  font-size: 20px;
-  font-weight: 800;
-  direction: ltr;
-}
-.price-unit {
-  font-size: 11px;
-  color: var(--text3);
-}
-.price-save {
-  font-size: 11px;
-  color: var(--green);
-  font-weight: 600;
-}
-</style>
+/* CONTENT */
+#content{padding:0 16px;position:relative;z-index:1;min-height:60vh}
 
-<style>
-.empty-state {
-  text-align: center;
-  padding: 60px 20px;
-}
-.empty-icon {
-  font-size: 48px;
-  margin-bottom: 12px;
-}
-.empty-title {
-  font-size: 18px;
-  font-weight: 700;
-  margin-bottom: 6px;
-}
-.empty-sub {
-  font-size: 14px;
-  color: var(--text3);
-  line-height: 1.6;
-}
-.suggestions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  justify-content: center;
-  margin-top: 20px;
-}
-.suggestion {
-  padding: 8px 16px;
-  border-radius: 50px;
-  background: var(--surface);
-  border: 1.5px solid var(--border);
-  color: var(--text2);
-  font-size: 13px;
-  font-family: 'Tajawal', sans-serif;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-.suggestion:hover {
-  border-color: var(--accent);
-  color: var(--text);
-}
-.bottom-nav {
-  position: fixed;
-  bottom: 0; left: 0; right: 0;
-  background: var(--surface);
-  border-top: 1px solid var(--border);
-  display: flex;
-  padding: 8px 0 max(8px, env(safe-area-inset-bottom));
-  z-index: 100;
-}
-.nav-item {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-  padding: 6px;
-  color: var(--text3);
-  font-size: 11px;
-  font-weight: 600;
-  cursor: pointer;
-  border: none;
-  background: none;
-  font-family: 'Tajawal', sans-serif;
-  transition: color 0.2s;
-}
-.nav-item.active { color: var(--accent); }
-.nav-icon { font-size: 20px; }
-.savings-banner {
-  margin: 0 16px 16px;
-  max-width: 508px;
-  margin-left: auto; margin-right: auto;
-  padding: 14px 16px;
-  border-radius: var(--radius);
-  background: linear-gradient(135deg, rgba(0,212,170,0.12), rgba(0,184,148,0.05));
-  border: 1.5px solid rgba(0,212,170,0.2);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.savings-icon { font-size: 28px; }
-.savings-text {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--accent);
-}
-.savings-sub {
-  font-size: 12px;
-  color: var(--text3);
-  margin-top: 2px;
-}
-.loading { display: none; text-align: center; padding: 40px; }
-.loading.show { display: block; }
-.spinner {
-  width: 36px; height: 36px;
-  border: 3px solid var(--border);
-  border-top-color: var(--accent);
-  border-radius: 50%;
-  margin: 0 auto 12px;
-  animation: spin 0.8s linear infinite;
-}
-@keyframes spin { to { transform: rotate(360deg); } }
-.fade-in { animation: fadeIn 0.3s ease; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-.product-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  padding: 0 16px;
-  max-width: 540px;
-  margin: 0 auto;
-}
-.product-pick {
-  background: var(--surface);
-  border: 1.5px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px 10px;
-  text-align: center;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-.product-pick:active { transform: scale(0.97); }
-.product-pick:hover { border-color: var(--accent); }
-.pick-icon { font-size: 32px; margin-bottom: 6px; width: 56px; height: 56px; margin-left: auto; margin-right: auto; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 8px; }
-.pick-icon img { width: 100%; height: 100%; object-fit: contain; }
-.pick-name { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
-.pick-restaurant { font-size: 10px; color: var(--accent); font-weight: 600; margin-bottom: 2px; }
-.pick-cat { font-size: 11px; color: var(--text3); line-height: 1.3; }
-.pick-price { font-size: 13px; font-weight: 800; color: var(--accent); margin-top: 6px; direction: ltr; }
-.result-restaurant {
-  display: inline-block;
-  padding: 2px 10px;
-  border-radius: 6px;
-  font-size: 11px;
-  font-weight: 700;
-  color: #fff;
-  background: var(--accent2);
-  margin-bottom: 4px;
-}
-.result-desc {
-  font-size: 12px;
-  color: var(--text2);
-  line-height: 1.5;
-  margin-top: 4px;
-  padding: 0 16px;
-}
-.multi-title {
-  padding: 0 20px;
-  max-width: 540px;
-  margin: 0 auto 12px;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--text2);
-}
+/* RESULTS */
+.results{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.result-header{display:flex;align-items:center;gap:14px;padding:16px 0;margin-bottom:4px}
+.result-product-img{width:72px;height:72px;border-radius:var(--radius);background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:36px;overflow:hidden;border:1px solid var(--border);flex-shrink:0}
+.result-product-img img{width:100%;height:100%;object-fit:cover}
+.result-product-name{font-size:18px;font-weight:800;line-height:1.3}
+.result-product-cat{font-size:12px;color:var(--text2);margin-top:2px}
+.result-restaurant{font-size:11px;color:var(--accent);font-weight:700;margin-bottom:2px;display:flex;align-items:center;gap:4px}
+.result-desc{font-size:12px;color:var(--text2);padding:10px 16px;background:var(--surface);border-radius:var(--radius-sm);margin:0 0 8px;line-height:1.6;border:1px solid var(--border)}
+
+/* PRICE CARDS */
+.price-card{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--surface);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:var(--radius);border:1px solid var(--border);transition:all .3s ease;position:relative;overflow:hidden}
+.price-card::before{content:'';position:absolute;inset:0;border-radius:var(--radius);opacity:0;transition:opacity .3s;background:linear-gradient(135deg,var(--accent-glow),transparent)}
+.price-card.cheapest{border-color:rgba(0,229,160,0.25);background:linear-gradient(135deg,rgba(0,229,160,0.08),var(--surface))}
+.price-card.cheapest::before{opacity:1}
+.cheapest-badge{position:absolute;top:0;left:0;background:var(--accent);color:#000;font-size:10px;font-weight:800;padding:3px 10px;border-radius:0 0 var(--radius-xs) 0}
+.app-logo{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:#fff;flex-shrink:0;position:relative;z-index:1}
+.app-info{flex:1;min-width:0;position:relative;z-index:1}
+.app-name{font-size:14px;font-weight:700}
+.app-detail{font-size:11px;color:var(--text3);margin-top:2px}
+.app-price{text-align:left;position:relative;z-index:1}
+.price-main{font-size:18px;font-weight:800;white-space:nowrap}
+.price-unit{font-size:11px;font-weight:600;color:var(--text2)}
+.price-save{font-size:10px;color:var(--accent);font-weight:700}
+
+/* SAVINGS BANNER */
+.savings-banner{display:flex;align-items:center;gap:12px;padding:14px 18px;background:linear-gradient(135deg,rgba(0,229,160,0.12),rgba(0,212,255,0.06));border-radius:var(--radius);margin:0 0 10px;border:1px solid rgba(0,229,160,0.15)}
+.savings-icon{font-size:28px;flex-shrink:0}
+.savings-text{font-size:16px;font-weight:800;color:var(--accent)}
+.savings-sub{font-size:11px;color:var(--text2)}
+
+/* EMPTY STATE */
+.empty-state{text-align:center;padding:48px 20px}
+.empty-icon{font-size:56px;margin-bottom:12px}
+.empty-title{font-size:22px;font-weight:800;margin-bottom:6px}
+.empty-sub{font-size:13px;color:var(--text2);margin-bottom:24px}
+.suggestions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:460px;margin:0 auto}
+.suggestion{padding:8px 16px;border-radius:50px;border:1px solid var(--border);background:var(--surface);color:var(--text2);font-size:12px;font-family:inherit;font-weight:500;cursor:pointer;transition:all .3s ease}
+.suggestion:hover,.suggestion:active{background:var(--accent);color:#000;border-color:var(--accent);transform:scale(1.05)}
+
+/* PRODUCT GRID */
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;margin-top:12px}
+.product-pick{background:var(--surface);backdrop-filter:blur(10px);border-radius:var(--radius);padding:16px 12px;text-align:center;cursor:pointer;border:1px solid var(--border);transition:all .3s ease}
+.product-pick:hover,.product-pick:active{transform:translateY(-2px);border-color:rgba(0,229,160,0.2);box-shadow:var(--shadow-sm)}
+.pick-icon{font-size:40px;margin-bottom:8px;height:56px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:var(--radius-sm)}
+.pick-icon img{width:56px;height:56px;object-fit:cover;border-radius:var(--radius-sm)}
+.pick-name{font-size:13px;font-weight:700;line-height:1.4;margin-bottom:2px}
+.pick-restaurant{font-size:10px;color:var(--accent);font-weight:700;margin-bottom:2px}
+.pick-cat{font-size:10px;color:var(--text3);margin-bottom:6px;line-height:1.3}
+.pick-price{font-size:13px;font-weight:800;color:var(--accent)}
+.multi-title{font-size:15px;font-weight:700;color:var(--text2);margin-bottom:4px;padding:0 4px}
+
+/* BOTTOM NAV */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;align-items:center;padding:8px 0 max(8px,env(safe-area-inset-bottom));background:var(--surface);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border-top:1px solid var(--border);z-index:100}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 16px;border:none;background:transparent;color:var(--text3);font-size:10px;font-weight:600;font-family:inherit;cursor:pointer;transition:all .3s ease;position:relative}
+.nav-item.active{color:var(--accent)}
+.nav-item.active .nav-icon{transform:scale(1.15)}
+.nav-item.active::after{content:'';position:absolute;top:-1px;left:50%;transform:translateX(-50%);width:24px;height:2px;background:var(--accent);border-radius:2px}
+.nav-icon{font-size:20px;transition:transform .3s ease}
+
+/* PAGES */
+.page{display:none}
+.page.active{display:block}
+
+/* DEALS PAGE */
+.deals-header{padding:16px 4px;text-align:center;margin-bottom:8px}
+.deals-title{font-size:24px;font-weight:900;margin-bottom:4px}
+.deals-sub{font-size:12px;color:var(--text2)}
+.deal-card{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);margin-bottom:10px;cursor:pointer;transition:all .3s ease}
+.deal-card:active{transform:scale(0.98)}
+.deal-img{width:56px;height:56px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:28px;overflow:hidden;background:var(--surface2);flex-shrink:0}
+.deal-img img{width:100%;height:100%;object-fit:cover}
+.deal-info{flex:1;min-width:0}
+.deal-name{font-size:14px;font-weight:700;line-height:1.3}
+.deal-cat{font-size:11px;color:var(--text3);margin-top:1px}
+.deal-prices{text-align:left;flex-shrink:0}
+.deal-cheap{font-size:16px;font-weight:800;color:var(--accent)}
+.deal-save{font-size:11px;color:var(--red);font-weight:600;text-decoration:line-through;margin-top:1px}
+.deal-pct{display:inline-block;padding:2px 8px;border-radius:50px;background:rgba(255,92,92,0.12);color:var(--red);font-size:10px;font-weight:800;margin-top:3px}
+.deal-section{font-size:14px;font-weight:700;color:var(--text2);padding:12px 4px 6px;display:flex;align-items:center;gap:6px}
+
+/* ALERTS PAGE */
+.alerts-page{text-align:center;padding:60px 20px}
+.alerts-icon{font-size:72px;margin-bottom:16px;animation:bell 2s ease infinite}
+@keyframes bell{0%,100%{transform:rotate(0)}10%{transform:rotate(12deg)}20%{transform:rotate(-10deg)}30%{transform:rotate(8deg)}40%{transform:rotate(-6deg)}50%{transform:rotate(0)}}
+.alerts-title{font-size:20px;font-weight:800;margin-bottom:8px}
+.alerts-desc{font-size:13px;color:var(--text2);line-height:1.7;max-width:300px;margin:0 auto 24px}
+.alerts-features{display:flex;flex-direction:column;gap:12px;max-width:300px;margin:0 auto}
+.alert-feat{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);text-align:right}
+.alert-feat-icon{font-size:24px;flex-shrink:0}
+.alert-feat-text{font-size:13px;font-weight:600}
+.alert-feat-sub{font-size:11px;color:var(--text3);margin-top:2px}
+
+/* ACCOUNT PAGE */
+.account-page{text-align:center;padding:40px 20px}
+.account-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#00d4ff);display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 16px;box-shadow:0 0 30px var(--accent-glow)}
+.account-name{font-size:20px;font-weight:800;margin-bottom:4px}
+.account-badge{display:inline-block;padding:4px 14px;border-radius:50px;background:var(--surface2);color:var(--text2);font-size:11px;font-weight:700;border:1px solid var(--border);margin-bottom:24px}
+.account-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:24px}
+.stat-box{padding:16px 8px;background:var(--surface);border-radius:var(--radius);border:1px solid var(--border)}
+.stat-num{font-size:22px;font-weight:900;color:var(--accent)}
+.stat-label{font-size:10px;color:var(--text3);margin-top:4px}
+.account-menu{display:flex;flex-direction:column;gap:8px}
+.menu-item{display:flex;align-items:center;gap:14px;padding:16px 18px;background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);text-align:right;cursor:pointer;transition:all .3s ease}
+.menu-item:active{background:var(--surface2)}
+.menu-icon{font-size:22px;flex-shrink:0}
+.menu-text{flex:1}
+.menu-title{font-size:14px;font-weight:700}
+.menu-desc{font-size:11px;color:var(--text3);margin-top:2px}
+.menu-arrow{color:var(--text3);font-size:14px}
+.pro-banner{padding:20px;background:linear-gradient(135deg,rgba(255,212,59,0.1),rgba(255,169,66,0.08));border-radius:var(--radius);border:1px solid rgba(255,212,59,0.2);margin-bottom:16px;text-align:center}
+.pro-title{font-size:16px;font-weight:800;color:var(--yellow);margin-bottom:4px}
+.pro-desc{font-size:12px;color:var(--text2);margin-bottom:12px}
+.pro-btn{display:inline-block;padding:10px 28px;border-radius:50px;background:linear-gradient(135deg,var(--yellow),var(--orange));color:#000;font-weight:800;font-size:13px;border:none;cursor:pointer}
+
+/* LOADING */
+.loading{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 0;gap:16px;opacity:0}
+.loading.show{opacity:1}
+.spinner{width:36px;height:36px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ANIMATIONS */
+.fade-in{animation:fadeIn .4s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.slide-in{animation:slideIn .3s ease both}
+@keyframes slideIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+
+/* SCROLL */
+html{scroll-behavior:smooth}
+::-webkit-scrollbar{width:0;height:0}
+
+/* DEMO NOTE */
+.demo-note{text-align:center;padding:8px;font-size:10px;color:var(--text3);opacity:0.6}
 </style>
 </head>
 <body>
 
+<!-- HERO -->
 <div class="hero">
   <div class="logo">وفّر</div>
   <div class="logo-sub">قارن الأسعار في كل التطبيقات 🇸🇦</div>
   <div class="search-wrap">
     <input class="search-input" id="searchInput" type="text" placeholder="ابحث عن منتج، وجبة، أو صنف..." autocomplete="off">
-    <div class="search-icon">
-      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="7"/><path d="M15 15l4 4"/></svg>
+    <div class="search-icon">🔍</div>
+  </div>
+</div>
+
+<!-- SEARCH PAGE -->
+<div class="page active" id="page-search">
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-tab="restaurants">🍔 مطاعم</button>
+    <button class="tab" data-tab="grocery">🥬 بقالة</button>
+    <button class="tab" data-tab="products">📱 منتجات</button>
+    <button class="tab" data-tab="shopping">🛍️ تسوق</button>
+  </div>
+  <div id="content"></div>
+</div>
+
+<!-- DEALS PAGE -->
+<div class="page" id="page-deals">
+  <div class="deals-header">
+    <div class="deals-title">🔥 أقوى العروض</div>
+    <div class="deals-sub">أكبر فرق سعر بين التطبيقات — وفّر أكثر</div>
+  </div>
+  <div id="deals-content"></div>
+</div>
+
+<!-- ALERTS PAGE -->
+<div class="page" id="page-alerts">
+  <div class="alerts-page">
+    <div class="alerts-icon">🔔</div>
+    <div class="alerts-title">تنبيهات الأسعار</div>
+    <div class="alerts-desc">قريباً — راح نرسلك تنبيه لما ينزل سعر أي منتج تبيه!</div>
+    <div class="alerts-features">
+      <div class="alert-feat fade-in">
+        <div class="alert-feat-icon">📉</div>
+        <div>
+          <div class="alert-feat-text">تنبيه نزول السعر</div>
+          <div class="alert-feat-sub">نعلمك لما ينزل سعر منتج تراقبه</div>
+        </div>
+      </div>
+      <div class="alert-feat fade-in" style="animation-delay:.1s">
+        <div class="alert-feat-icon">🏷️</div>
+        <div>
+          <div class="alert-feat-text">عروض حصرية</div>
+          <div class="alert-feat-sub">كوبونات وتخفيضات خاصة فيك</div>
+        </div>
+      </div>
+      <div class="alert-feat fade-in" style="animation-delay:.2s">
+        <div class="alert-feat-icon">⚡</div>
+        <div>
+          <div class="alert-feat-text">فلاش سيل</div>
+          <div class="alert-feat-sub">تنبيهات فورية للعروض المحدودة</div>
+        </div>
+      </div>
+      <div class="alert-feat fade-in" style="animation-delay:.3s">
+        <div class="alert-feat-icon">📊</div>
+        <div>
+          <div class="alert-feat-text">تاريخ الأسعار</div>
+          <div class="alert-feat-sub">تابع تغير سعر أي منتج مع الوقت</div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
 
-<div class="tabs" id="tabs">
-  <button class="tab active" data-tab="restaurants">🍔 مطاعم</button>
-  <button class="tab" data-tab="grocery">🥬 بقالة</button>
-  <button class="tab" data-tab="products">📱 منتجات</button>
-  <button class="tab" data-tab="shopping">🛍️ تسوق</button>
+<!-- ACCOUNT PAGE -->
+<div class="page" id="page-account">
+  <div class="account-page">
+    <div class="account-avatar">👤</div>
+    <div class="account-name">زائر</div>
+    <div class="account-badge">مجاني</div>
+    <div class="pro-banner fade-in">
+      <div class="pro-title">⭐ وفّر Pro</div>
+      <div class="pro-desc">تنبيهات فورية · مقارنة غير محدودة · بدون إعلانات</div>
+      <button class="pro-btn">اشترك الحين — 9.99 ر.س/شهر</button>
+    </div>
+    <div class="account-stats fade-in">
+      <div class="stat-box"><div class="stat-num">0</div><div class="stat-label">عمليات بحث</div></div>
+      <div class="stat-box"><div class="stat-num">0</div><div class="stat-label">ر.س وفّرت</div></div>
+      <div class="stat-box"><div class="stat-num">0</div><div class="stat-label">منتجات مفضلة</div></div>
+    </div>
+    <div class="account-menu fade-in">
+      <div class="menu-item"><div class="menu-icon">❤️</div><div class="menu-text"><div class="menu-title">المفضلة</div><div class="menu-desc">المنتجات المحفوظة عندك</div></div><div class="menu-arrow">‹</div></div>
+      <div class="menu-item"><div class="menu-icon">🕐</div><div class="menu-text"><div class="menu-title">سجل البحث</div><div class="menu-desc">آخر المنتجات اللي بحثت عنها</div></div><div class="menu-arrow">‹</div></div>
+      <div class="menu-item"><div class="menu-icon">⚙️</div><div class="menu-text"><div class="menu-title">الإعدادات</div><div class="menu-desc">المدينة، الإشعارات، المظهر</div></div><div class="menu-arrow">‹</div></div>
+      <div class="menu-item"><div class="menu-icon">💬</div><div class="menu-text"><div class="menu-title">تواصل معنا</div><div class="menu-desc">ملاحظات، اقتراحات، مشاكل</div></div><div class="menu-arrow">‹</div></div>
+      <div class="menu-item"><div class="menu-icon">📱</div><div class="menu-text"><div class="menu-title">شارك التطبيق</div><div class="menu-desc">خل أصحابك يوفرون معك</div></div><div class="menu-arrow">‹</div></div>
+    </div>
+  </div>
 </div>
 
-<div id="content"></div>
-
+<!-- BOTTOM NAV -->
 <nav class="bottom-nav">
-  <button class="nav-item active"><span class="nav-icon">🔍</span>بحث</button>
-  <button class="nav-item"><span class="nav-icon">🔥</span>عروض</button>
-  <button class="nav-item"><span class="nav-icon">🔔</span>تنبيهات</button>
-  <button class="nav-item"><span class="nav-icon">👤</span>حسابي</button>
+  <button class="nav-item active" data-page="search"><span class="nav-icon">🔍</span>بحث</button>
+  <button class="nav-item" data-page="deals"><span class="nav-icon">🔥</span>عروض</button>
+  <button class="nav-item" data-page="alerts"><span class="nav-icon">🔔</span>تنبيهات</button>
+  <button class="nav-item" data-page="account"><span class="nav-icon">👤</span>حسابي</button>
 </nav>
 
 <script>
 const APPS = {
-  jahez:        { name: 'جاهز',        color: '#e74c3c', letter: 'ج' },
-  hungerstation:{ name: 'هنقرستيشن',   color: '#f39c12', letter: 'هـ' },
-  mrsool:       { name: 'مرسول',       color: '#8e44ad', letter: 'م' },
-  keeta:        { name: 'كيتا',        color: '#00b894', letter: 'ك' },
-  ninja:        { name: 'نينجا',       color: '#2ecc71', letter: 'ن' },
-  nana:         { name: 'نعناع',       color: '#27ae60', letter: 'نع' },
-  noon:         { name: 'نون',         color: '#f1c40f', letter: 'ن' },
-  amazon:       { name: 'أمازون',      color: '#ff9900', letter: 'أ' },
-  jarir:        { name: 'جرير',        color: '#c0392b', letter: 'ج' },
-  extra:        { name: 'إكسترا',      color: '#2980b9', letter: 'إ' },
-  noon_min:     { name: 'نون مينتس',   color: '#f1c40f', letter: 'نم' },
-  danube:       { name: 'الدانوب',     color: '#e74c3c', letter: 'د' },
+  jahez:        { name: 'جاهز',       color: '#e74c3c', letter: 'ج' },
+  hungerstation:{ name: 'هنقرستيشن',  color: '#f39c12', letter: 'هـ' },
+  mrsool:       { name: 'مرسول',      color: '#8e44ad', letter: 'م' },
+  keeta:        { name: 'كيتا',       color: '#00b894', letter: 'ك' },
+  ninja:        { name: 'نينجا',      color: '#2ecc71', letter: 'ن' },
+  nana:         { name: 'نعناع',      color: '#27ae60', letter: 'نع' },
+  noon:         { name: 'نون',        color: '#f1c40f', letter: 'ن' },
+  amazon:       { name: 'أمازون',     color: '#ff9900', letter: 'أ' },
+  jarir:        { name: 'جرير',       color: '#c0392b', letter: 'ج' },
+  extra:        { name: 'إكسترا',     color: '#2980b9', letter: 'إ' },
+  noon_min:     { name: 'نون مينتس',  color: '#f1c40f', letter: 'نم' },
+  danube:       { name: 'الدانوب',    color: '#e74c3c', letter: 'د' },
   aliexpress:   { name: 'علي إكسبرس', color: '#e43225', letter: 'ع' },
   shein:        { name: 'شي إن',      color: '#222222', letter: 'ش' },
   temu:         { name: 'تيمو',       color: '#f56e28', letter: 'ت' },
+  carrefour:    { name: 'كارفور',     color: '#1a4b8c', letter: 'كر' },
+  panda:        { name: 'بنده',       color: '#00843d', letter: 'ب' },
+  tamimi:       { name: 'التميمي',    color: '#d4001a', letter: 'تم' },
 };
 
 const DATA = {
   restaurants: {
     'بروستد البيك': {
-      emoji: '🍗', restaurant: 'البيك',
-      cat: 'وجبة بروستد ٤ قطع',
-      desc: '٤ قطع بروستد دجاج + بطاطس + كولسلو + ثومية + خبز',
+      emoji: '🍗', restaurant: 'البيك', cat: 'وجبة بروستد 3 قطع مع بطاطس وكول سلو',
       prices: [
-        { app: 'jahez',   price: 19, delivery: 5, detail: 'توصيل 25 دقيقة' },
-        { app: 'keeta',   price: 20, delivery: 5, detail: 'توصيل 20 دقيقة' },
-        { app: 'hungerstation', price: 21, delivery: 7, detail: 'توصيل 30 دقيقة' },
-        { app: 'mrsool',  price: 22, delivery: 8, detail: 'توصيل 35 دقيقة' },
+        { app: 'jahez', price: 19, delivery: 0, detail: 'توصيل 7-9 ر.س حسب المسافة' },
+        { app: 'keeta', price: 19, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
+        { app: 'hungerstation', price: 20, delivery: 0, detail: 'توصيل 5-10 ر.س' },
+        { app: 'mrsool', price: 21, delivery: 0, detail: 'توصيل حسب المسافة' },
       ]
     },
     'شريمب البيك': {
-      emoji: '🍤', restaurant: 'البيك',
-      cat: 'وجبة شريمب',
-      desc: '١٠ قطع شريمب مقلي + بطاطس + كولسلو + ثومية + خبز',
+      emoji: '🍤', restaurant: 'البيك', cat: 'وجبة شريمب 7 قطع مع بطاطس',
       prices: [
-        { app: 'jahez',   price: 22, delivery: 5, detail: 'توصيل 25 دقيقة' },
-        { app: 'keeta',   price: 23, delivery: 5, detail: 'توصيل 20 دقيقة' },
-        { app: 'hungerstation', price: 24, delivery: 7, detail: 'توصيل 30 دقيقة' },
-        { app: 'mrsool',  price: 25, delivery: 8, detail: 'توصيل 35 دقيقة' },
+        { app: 'jahez', price: 24, delivery: 0, detail: 'توصيل 7-9 ر.س' },
+        { app: 'keeta', price: 24, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
+        { app: 'hungerstation', price: 25, delivery: 0, detail: 'توصيل 5-10 ر.س' },
+        { app: 'mrsool', price: 26, delivery: 0, detail: 'توصيل حسب المسافة' },
       ]
     },
     'ناجتس البيك': {
-      emoji: '🍗', restaurant: 'البيك',
-      cat: 'ناجتس ١٠ قطع',
-      desc: '١٠ قطع ناجتس دجاج + صوص ثومية',
+      emoji: '🍗', restaurant: 'البيك', cat: 'وجبة ناجتس 10 قطع مع بطاطس',
       prices: [
-        { app: 'keeta',   price: 15, delivery: 5, detail: 'توصيل 20 دقيقة' },
-        { app: 'jahez',   price: 16, delivery: 5, detail: 'توصيل 25 دقيقة' },
-        { app: 'hungerstation', price: 17, delivery: 7, detail: 'توصيل 30 دقيقة' },
-        { app: 'mrsool',  price: 18, delivery: 8, detail: 'توصيل 35 دقيقة' },
+        { app: 'jahez', price: 17, delivery: 0, detail: 'توصيل 7-9 ر.س' },
+        { app: 'keeta', price: 17, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
+        { app: 'hungerstation', price: 18, delivery: 0, detail: 'توصيل 5-10 ر.س' },
+        { app: 'mrsool', price: 19, delivery: 0, detail: 'توصيل حسب المسافة' },
+      ]
+    },
+    'فيليه دجاج البيك': {
+      emoji: '🍔', restaurant: 'البيك', cat: 'ساندوتش فيليه دجاج مع بطاطس',
+      prices: [
+        { app: 'jahez', price: 21, delivery: 0, detail: 'توصيل 7-9 ر.س' },
+        { app: 'keeta', price: 21, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
+        { app: 'hungerstation', price: 22, delivery: 0, detail: 'توصيل 5-10 ر.س' },
+        { app: 'mrsool', price: 23, delivery: 0, detail: 'توصيل حسب المسافة' },
+      ]
+    },
+    'وجبة عائلية البيك': {
+      emoji: '🍗', restaurant: 'البيك', cat: 'عائلية 12 قطعة بروستد + بطاطس كبير',
+      prices: [
+        { app: 'jahez', price: 69, delivery: 0, detail: 'توصيل 7-9 ر.س' },
+        { app: 'keeta', price: 69, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
+        { app: 'hungerstation', price: 72, delivery: 0, detail: 'توصيل 5-10 ر.س' },
+        { app: 'mrsool', price: 75, delivery: 0, detail: 'توصيل حسب المسافة' },
       ]
     },
     'بيج ماك': {
-      emoji: '🍔', restaurant: 'ماكدونالدز',
-      cat: 'وجبة بيج ماك',
-      desc: 'ساندوتش بيج ماك (طبقتين لحم + جبن + خس + صوص خاص) + بطاطس وسط + بيبسي وسط',
+      emoji: '🍔', restaurant: 'ماكدونالدز', cat: 'وجبة بيج ماك مع بطاطس ومشروب',
       prices: [
-        { app: 'keeta',   price: 25, delivery: 5, detail: 'توصيل 25 دقيقة' },
-        { app: 'jahez',   price: 27, delivery: 7, detail: 'توصيل 30 دقيقة' },
-        { app: 'mrsool',  price: 27, delivery: 9, detail: 'توصيل 35 دقيقة' },
-        { app: 'hungerstation', price: 28, delivery: 8, detail: 'توصيل 30 دقيقة' },
+        { app: 'jahez', price: 27, delivery: 0, detail: 'توصيل 7-9 ر.س' },
+        { app: 'keeta', price: 27, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
+        { app: 'hungerstation', price: 28, delivery: 0, detail: 'توصيل 5-10 ر.س' },
+        { app: 'mrsool', price: 29, delivery: 0, detail: 'توصيل حسب المسافة' },
       ]
     },
     'تشيكن ماك': {
-      emoji: '🍗', restaurant: 'ماكدونالدز',
-      cat: 'وجبة تشيكن ماك ٩ قطع',
-      desc: '٩ قطع تشيكن ماك + بطاطس وسط + بيبسي وسط + ٣ صوصات',
+      emoji: '🍔', restaurant: 'ماكدونالدز', cat: 'وجبة تشيكن ماك ديلوكس مع بطاطس',
       prices: [
-        { app: 'jahez',   price: 22, delivery: 7, detail: 'توصيل 30 دقيقة' },
-        { app: 'keeta',   price: 23, delivery: 5, detail: 'توصيل 25 دقيقة' },
-        { app: 'hungerstation', price: 24, delivery: 8, detail: 'توصيل 30 دقيقة' },
-        { app: 'mrsool',  price: 25, delivery: 9, detail: 'توصيل 40 دقيقة' },
+        { app: 'jahez', price: 25, delivery: 0, detail: 'توصيل 7-9 ر.س' },
+        { app: 'keeta', price: 25, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
+        { app: 'hungerstation', price: 26, delivery: 0, detail: 'توصيل 5-10 ر.س' },
+        { app: 'mrsool', price: 27, delivery: 0, detail: 'توصيل حسب المسافة' },
       ]
     },
     'ماك تشيكن': {
-      emoji: '🍔', restaurant: 'ماكدونالدز',
-      cat: 'وجبة ماك تشيكن',
-      desc: 'ساندوتش ماك تشيكن (فيليه دجاج + خس + مايونيز) + بطاطس وسط + بيبسي وسط',
+      emoji: '🍔', restaurant: 'ماكدونالدز', cat: 'ساندوتش ماك تشيكن',
       prices: [
-        { app: 'keeta',   price: 18, delivery: 5, detail: 'توصيل 20 دقيقة' },
-        { app: 'jahez',   price: 19, delivery: 6, detail: 'توصيل 25 دقيقة' },
-        { app: 'hungerstation', price: 20, delivery: 7, detail: 'توصيل 30 دقيقة' },
-        { app: 'mrsool',  price: 21, delivery: 9, detail: 'توصيل 35 دقيقة' },
+        { app: 'jahez', price: 15, delivery: 0, detail: 'توصيل 7-9 ر.س' },
+        { app: 'keeta', price: 15, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
+        { app: 'hungerstation', price: 16, delivery: 0, detail: 'توصيل 5-10 ر.س' },
+        { app: 'mrsool', price: 17, delivery: 0, detail: 'توصيل حسب المسافة' },
+      ]
+    },
+    'ماك ناجتس': {
+      emoji: '🍗', restaurant: 'ماكدونالدز', cat: 'وجبة ماك ناجتس 10 قطع',
+      prices: [
+        { app: 'jahez', price: 22, delivery: 0, detail: 'توصيل 7-9 ر.س' },
+        { app: 'keeta', price: 22, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
+        { app: 'hungerstation', price: 23, delivery: 0, detail: 'توصيل 5-10 ر.س' },
+        { app: 'mrsool', price: 24, delivery: 0, detail: 'توصيل حسب المسافة' },
+      ]
+    },
+    'كوارتر باوندر': {
+      emoji: '🍔', restaurant: 'ماكدونالدز', cat: 'وجبة كوارتر باوندر بالجبن مع بطاطس',
+      prices: [
+        { app: 'jahez', price: 29, delivery: 0, detail: 'توصيل 7-9 ر.س' },
+        { app: 'keeta', price: 29, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
+        { app: 'hungerstation', price: 30, delivery: 0, detail: 'توصيل 5-10 ر.س' },
+        { app: 'mrsool', price: 31, delivery: 0, detail: 'توصيل حسب المسافة' },
+      ]
+    },
+    'هابي ميل': {
+      emoji: '🎁', restaurant: 'ماكدونالدز', cat: 'وجبة هابي ميل للأطفال مع لعبة',
+      prices: [
+        { app: 'jahez', price: 18, delivery: 0, detail: 'توصيل 7-9 ر.س' },
+        { app: 'keeta', price: 18, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
+        { app: 'hungerstation', price: 19, delivery: 0, detail: 'توصيل 5-10 ر.س' },
+        { app: 'mrsool', price: 20, delivery: 0, detail: 'توصيل حسب المسافة' },
+      ]
+    },
+    'ماك فلوري': {
+      emoji: '🍦', restaurant: 'ماكدونالدز', cat: 'ماك فلوري أوريو',
+      prices: [
+        { app: 'jahez', price: 10, delivery: 0, detail: 'توصيل 7-9 ر.س' },
+        { app: 'keeta', price: 10, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
+        { app: 'hungerstation', price: 11, delivery: 0, detail: 'توصيل 5-10 ر.س' },
+        { app: 'mrsool', price: 12, delivery: 0, detail: 'توصيل حسب المسافة' },
+      ]
+    },
+    'فيليه فش': {
+      emoji: '🐟', restaurant: 'ماكدونالدز', cat: 'وجبة فيليه أو فش مع بطاطس',
+      prices: [
+        { app: 'jahez', price: 23, delivery: 0, detail: 'توصيل 7-9 ر.س' },
+        { app: 'keeta', price: 23, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
+        { app: 'hungerstation', price: 24, delivery: 0, detail: 'توصيل 5-10 ر.س' },
+        { app: 'mrsool', price: 25, delivery: 0, detail: 'توصيل حسب المسافة' },
       ]
     },
     'ماايتي زنجر': {
-      emoji: '🍗', restaurant: 'كنتاكي KFC',
-      cat: 'وجبة ماايتي زنجر',
-      desc: 'ساندوتش ماايتي زنجر (فيليه دجاج حار + خس + مايونيز) + بطاطس + بيبسي + بسكويت',
+      emoji: '🍔', restaurant: 'كنتاكي', cat: 'وجبة ماايتي زنجر مع بطاطس ومشروب',
       prices: [
-        { app: 'keeta',   price: 28, delivery: 5, detail: 'توصيل 20 دقيقة' },
-        { app: 'jahez',   price: 30, delivery: 6, detail: 'توصيل 25 دقيقة' },
-        { app: 'hungerstation', price: 31, delivery: 7, detail: 'توصيل 30 دقيقة' },
-        { app: 'mrsool',  price: 32, delivery: 9, detail: 'توصيل 35 دقيقة' },
+        { app: 'jahez', price: 25, delivery: 0, detail: 'توصيل 7-9 ر.س' },
+        { app: 'keeta', price: 25, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
+        { app: 'hungerstation', price: 26, delivery: 0, detail: 'توصيل 5-10 ر.س' },
+        { app: 'mrsool', price: 27, delivery: 0, detail: 'توصيل حسب المسافة' },
       ]
     },
     'تويستر كنتاكي': {
-      emoji: '🌯', restaurant: 'كنتاكي KFC',
-      cat: 'وجبة تويستر',
-      desc: 'ساندوتش تويستر (دجاج كرسبي + خس + مايونيز ملفوف بالتورتيلا) + بطاطس + بيبسي',
+      emoji: '🌯', restaurant: 'كنتاكي', cat: 'وجبة تويستر دجاج مع بطاطس',
       prices: [
-        { app: 'jahez',   price: 22, delivery: 5, detail: 'توصيل 25 دقيقة' },
-        { app: 'keeta',   price: 23, delivery: 5, detail: 'توصيل 20 دقيقة' },
-        { app: 'hungerstation', price: 24, delivery: 7, detail: 'توصيل 30 دقيقة' },
-        { app: 'mrsool',  price: 26, delivery: 9, detail: 'توصيل 40 دقيقة' },
+        { app: 'jahez', price: 17, delivery: 0, detail: 'توصيل 7-9 ر.س' },
+        { app: 'keeta', price: 17, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
+        { app: 'hungerstation', price: 18, delivery: 0, detail: 'توصيل 5-10 ر.س' },
+        { app: 'mrsool', price: 19, delivery: 0, detail: 'توصيل حسب المسافة' },
+      ]
+    },
+    'ستربس كنتاكي': {
+      emoji: '🍗', restaurant: 'كنتاكي', cat: 'وجبة 5 قطع ستربس مع بطاطس',
+      prices: [
+        { app: 'jahez', price: 22, delivery: 0, detail: 'توصيل 7-9 ر.س' },
+        { app: 'keeta', price: 22, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
+        { app: 'hungerstation', price: 23, delivery: 0, detail: 'توصيل 5-10 ر.س' },
+        { app: 'mrsool', price: 24, delivery: 0, detail: 'توصيل حسب المسافة' },
+      ]
+    },
+    'بوكيت كنتاكي': {
+      emoji: '🪣', restaurant: 'كنتاكي', cat: 'بوكيت 8 قطع دجاج عائلية',
+      prices: [
+        { app: 'jahez', price: 59, delivery: 0, detail: 'توصيل 7-9 ر.س' },
+        { app: 'keeta', price: 59, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
+        { app: 'hungerstation', price: 62, delivery: 0, detail: 'توصيل 5-10 ر.س' },
+        { app: 'mrsool', price: 65, delivery: 0, detail: 'توصيل حسب المسافة' },
       ]
     },
     'وابر': {
-      emoji: '🍔', restaurant: 'برجر كنج',
-      cat: 'وجبة وابر',
-      desc: 'ساندوتش وابر (لحم مشوي + طماطم + خس + بصل + مخلل + مايونيز) + بطاطس وسط + بيبسي وسط',
+      emoji: '🍔', restaurant: 'برجر كنج', cat: 'وجبة وابر لحم مع بطاطس ومشروب',
       prices: [
-        { app: 'jahez',   price: 30, delivery: 5, detail: 'توصيل 25 دقيقة' },
-        { app: 'keeta',   price: 31, delivery: 5, detail: 'توصيل 20 دقيقة' },
-        { app: 'hungerstation', price: 32, delivery: 7, detail: 'توصيل 30 دقيقة' },
-        { app: 'mrsool',  price: 34, delivery: 9, detail: 'توصيل 40 دقيقة' },
+        { app: 'jahez', price: 28, delivery: 0, detail: 'توصيل 7-9 ر.س' },
+        { app: 'keeta', price: 28, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
+        { app: 'hungerstation', price: 29, delivery: 0, detail: 'توصيل 5-10 ر.س' },
+        { app: 'mrsool', price: 30, delivery: 0, detail: 'توصيل حسب المسافة' },
       ]
     },
-    'بيتزا بيبروني': {
-      emoji: '🍕', restaurant: 'بيتزا هت',
-      cat: 'بيتزا بيبروني كبيرة',
-      desc: 'بيتزا حجم كبير — عجينة كلاسيك + جبن موزاريلا + شرائح بيبروني',
+    'تشيكن فرايز': {
+      emoji: '🍟', restaurant: 'برجر كنج', cat: 'وجبة تشيكن فرايز مع مشروب',
       prices: [
-        { app: 'hungerstation', price: 35, delivery: 5, detail: 'توصيل 30 دقيقة' },
-        { app: 'jahez',   price: 37, delivery: 7, detail: 'توصيل 25 دقيقة' },
-        { app: 'keeta',   price: 38, delivery: 5, detail: 'توصيل 20 دقيقة' },
-        { app: 'mrsool',  price: 39, delivery: 9, detail: 'توصيل 40 دقيقة' },
+        { app: 'jahez', price: 20, delivery: 0, detail: 'توصيل 7-9 ر.س' },
+        { app: 'keeta', price: 20, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
+        { app: 'hungerstation', price: 21, delivery: 0, detail: 'توصيل 5-10 ر.س' },
+        { app: 'mrsool', price: 22, delivery: 0, detail: 'توصيل حسب المسافة' },
       ]
     },
     'برجر هرفي': {
-      emoji: '🍔', restaurant: 'هرفي',
-      cat: 'وجبة هرفي سوبر',
-      desc: 'برجر لحم كبير + جبن شيدر + خس + طماطم + بصل + بطاطس + بيبسي',
+      emoji: '🍔', restaurant: 'هرفي', cat: 'وجبة برجر هرفي الكلاسيك',
       prices: [
-        { app: 'jahez',   price: 26, delivery: 5, detail: 'توصيل 25 دقيقة' },
-        { app: 'keeta',   price: 27, delivery: 5, detail: 'توصيل 20 دقيقة' },
-        { app: 'hungerstation', price: 28, delivery: 7, detail: 'توصيل 30 دقيقة' },
-        { app: 'mrsool',  price: 30, delivery: 8, detail: 'توصيل 35 دقيقة' },
+        { app: 'jahez', price: 23, delivery: 0, detail: 'توصيل 7-9 ر.س' },
+        { app: 'keeta', price: 23, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
+        { app: 'hungerstation', price: 24, delivery: 0, detail: 'توصيل 5-10 ر.س' },
+        { app: 'mrsool', price: 25, delivery: 0, detail: 'توصيل حسب المسافة' },
+      ]
+    },
+    'وجبة هرفي عائلية': {
+      emoji: '🍔', restaurant: 'هرفي', cat: 'عائلية 4 برجر مع بطاطس ومشروبات',
+      prices: [
+        { app: 'jahez', price: 65, delivery: 0, detail: 'توصيل 7-9 ر.س' },
+        { app: 'keeta', price: 65, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
+        { app: 'hungerstation', price: 68, delivery: 0, detail: 'توصيل 5-10 ر.س' },
+        { app: 'mrsool', price: 70, delivery: 0, detail: 'توصيل حسب المسافة' },
       ]
     },
     'ساندوتش كودو': {
-      emoji: '🥖', restaurant: 'كودو',
-      cat: 'ساندوتش دجاج كودو',
-      desc: 'ساندوتش دجاج مشوي + خس + صوص كودو الخاص + بطاطس + بيبسي',
+      emoji: '🌯', restaurant: 'كودو', cat: 'ساندوتش دجاج مشوي كودو',
       prices: [
-        { app: 'keeta',   price: 20, delivery: 5, detail: 'توصيل 20 دقيقة' },
-        { app: 'jahez',   price: 21, delivery: 6, detail: 'توصيل 25 دقيقة' },
-        { app: 'hungerstation', price: 22, delivery: 7, detail: 'توصيل 30 دقيقة' },
-        { app: 'mrsool',  price: 24, delivery: 8, detail: 'توصيل 35 دقيقة' },
+        { app: 'jahez', price: 22, delivery: 0, detail: 'توصيل 7-9 ر.س' },
+        { app: 'keeta', price: 22, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
+        { app: 'hungerstation', price: 23, delivery: 0, detail: 'توصيل 5-10 ر.س' },
+        { app: 'mrsool', price: 24, delivery: 0, detail: 'توصيل حسب المسافة' },
+      ]
+    },
+    'وجبة كودو': {
+      emoji: '🌯', restaurant: 'كودو', cat: 'وجبة ساندوتش كودو مع بطاطس ومشروب',
+      prices: [
+        { app: 'jahez', price: 32, delivery: 0, detail: 'توصيل 7-9 ر.س' },
+        { app: 'keeta', price: 32, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
+        { app: 'hungerstation', price: 33, delivery: 0, detail: 'توصيل 5-10 ر.س' },
+        { app: 'mrsool', price: 34, delivery: 0, detail: 'توصيل حسب المسافة' },
+      ]
+    },
+    'بيتزا بيبروني': {
+      emoji: '🍕', restaurant: 'دومينوز', cat: 'بيتزا بيبروني وسط',
+      prices: [
+        { app: 'jahez', price: 35, delivery: 0, detail: 'توصيل 7-9 ر.س' },
+        { app: 'keeta', price: 35, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
+        { app: 'hungerstation', price: 37, delivery: 0, detail: 'توصيل 5-10 ر.س' },
+        { app: 'mrsool', price: 39, delivery: 0, detail: 'توصيل حسب المسافة' },
+      ]
+    },
+    'بيتزا مارغريتا': {
+      emoji: '🍕', restaurant: 'دومينوز', cat: 'بيتزا مارغريتا وسط',
+      prices: [
+        { app: 'jahez', price: 29, delivery: 0, detail: 'توصيل 7-9 ر.س' },
+        { app: 'keeta', price: 29, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
+        { app: 'hungerstation', price: 31, delivery: 0, detail: 'توصيل 5-10 ر.س' },
+        { app: 'mrsool', price: 33, delivery: 0, detail: 'توصيل حسب المسافة' },
+      ]
+    },
+    'بيتزا دجاج باربكيو': {
+      emoji: '🍕', restaurant: 'دومينوز', cat: 'بيتزا دجاج باربكيو وسط',
+      prices: [
+        { app: 'jahez', price: 39, delivery: 0, detail: 'توصيل 7-9 ر.س' },
+        { app: 'keeta', price: 39, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
+        { app: 'hungerstation', price: 41, delivery: 0, detail: 'توصيل 5-10 ر.س' },
+        { app: 'mrsool', price: 43, delivery: 0, detail: 'توصيل حسب المسافة' },
       ]
     },
     'شاورما دجاج': {
-      emoji: '🌯', restaurant: 'شاورمر',
-      cat: 'ساندوتش شاورما دجاج',
-      desc: 'شاورما دجاج عربي + ثومية + مخلل + بطاطس',
+      emoji: '🌯', restaurant: 'شاورمر', cat: 'ساندوتش شاورما دجاج عربي',
       prices: [
-        { app: 'keeta',   price: 14, delivery: 5, detail: 'توصيل 20 دقيقة' },
-        { app: 'jahez',   price: 15, delivery: 6, detail: 'توصيل 25 دقيقة' },
-        { app: 'hungerstation', price: 16, delivery: 7, detail: 'توصيل 30 دقيقة' },
-        { app: 'mrsool',  price: 17, delivery: 8, detail: 'توصيل 35 دقيقة' },
+        { app: 'jahez', price: 12, delivery: 0, detail: 'توصيل 7-9 ر.س' },
+        { app: 'keeta', price: 12, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
+        { app: 'hungerstation', price: 13, delivery: 0, detail: 'توصيل 5-10 ر.س' },
+        { app: 'mrsool', price: 14, delivery: 0, detail: 'توصيل حسب المسافة' },
+      ]
+    },
+    'شاورما لحم': {
+      emoji: '🌯', restaurant: 'شاورمر', cat: 'ساندوتش شاورما لحم عربي',
+      prices: [
+        { app: 'jahez', price: 15, delivery: 0, detail: 'توصيل 7-9 ر.س' },
+        { app: 'keeta', price: 15, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
+        { app: 'hungerstation', price: 16, delivery: 0, detail: 'توصيل 5-10 ر.س' },
+        { app: 'mrsool', price: 17, delivery: 0, detail: 'توصيل حسب المسافة' },
+      ]
+    },
+    'بليت شاورما': {
+      emoji: '🍖', restaurant: 'شاورمر', cat: 'بليت شاورما مشكل دجاج ولحم مع أرز',
+      prices: [
+        { app: 'jahez', price: 25, delivery: 0, detail: 'توصيل 7-9 ر.س' },
+        { app: 'keeta', price: 25, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
+        { app: 'hungerstation', price: 27, delivery: 0, detail: 'توصيل 5-10 ر.س' },
+        { app: 'mrsool', price: 28, delivery: 0, detail: 'توصيل حسب المسافة' },
       ]
     },
     'فلافل': {
-      emoji: '🧆', restaurant: 'مطاعم متنوعة',
-      cat: 'ساندوتش فلافل',
-      desc: 'ساندوتش فلافل (٤ أقراص) + طحينة + سلطة + مخلل + خبز عربي',
+      emoji: '🧆', restaurant: 'متنوع', cat: 'ساندوتش فلافل مع طحينة وسلطة',
       prices: [
-        { app: 'keeta',   price: 8, delivery: 5, detail: 'توصيل 20 دقيقة' },
-        { app: 'jahez',   price: 9, delivery: 5, detail: 'توصيل 25 دقيقة' },
-        { app: 'hungerstation', price: 10, delivery: 7, detail: 'توصيل 30 دقيقة' },
-        { app: 'mrsool',  price: 10, delivery: 8, detail: 'توصيل 35 دقيقة' },
+        { app: 'jahez', price: 10, delivery: 0, detail: 'توصيل 7-9 ر.س' },
+        { app: 'keeta', price: 10, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
+        { app: 'hungerstation', price: 11, delivery: 0, detail: 'توصيل 5-10 ر.س' },
+        { app: 'mrsool', price: 12, delivery: 0, detail: 'توصيل حسب المسافة' },
+      ]
+    },
+    'كبسة دجاج': {
+      emoji: '🍚', restaurant: 'مطاعم بخاري', cat: 'كبسة دجاج ربع حبة مع أرز',
+      prices: [
+        { app: 'jahez', price: 35, delivery: 0, detail: 'توصيل 7-9 ر.س' },
+        { app: 'keeta', price: 35, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
+        { app: 'hungerstation', price: 37, delivery: 0, detail: 'توصيل 5-10 ر.س' },
+        { app: 'mrsool', price: 39, delivery: 0, detail: 'توصيل حسب المسافة' },
+      ]
+    },
+    'مندي لحم': {
+      emoji: '🍖', restaurant: 'مطاعم يمنية', cat: 'مندي لحم مع أرز بسمتي',
+      prices: [
+        { app: 'jahez', price: 55, delivery: 0, detail: 'توصيل 7-9 ر.س' },
+        { app: 'keeta', price: 55, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
+        { app: 'hungerstation', price: 58, delivery: 0, detail: 'توصيل 5-10 ر.س' },
+        { app: 'mrsool', price: 60, delivery: 0, detail: 'توصيل حسب المسافة' },
       ]
     },
     'مشاوي مشكلة': {
-      emoji: '🥩', restaurant: 'مطاعم متنوعة',
-      cat: 'وجبة مشاوي مشكلة',
-      desc: 'كباب لحم + تكة دجاج + ريش غنم + أرز بخاري + سلطة + خبز + حمص',
+      emoji: '🥩', restaurant: 'متنوع', cat: 'طبق مشاوي مشكلة لحم ودجاج مع أرز',
       prices: [
-        { app: 'jahez',   price: 55, delivery: 5, detail: 'توصيل 30 دقيقة' },
-        { app: 'hungerstation', price: 58, delivery: 7, detail: 'توصيل 35 دقيقة' },
-        { app: 'keeta',   price: 59, delivery: 5, detail: 'توصيل 25 دقيقة' },
-        { app: 'mrsool',  price: 62, delivery: 9, detail: 'توصيل 40 دقيقة' },
+        { app: 'jahez', price: 45, delivery: 0, detail: 'توصيل 7-9 ر.س' },
+        { app: 'keeta', price: 45, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
+        { app: 'hungerstation', price: 48, delivery: 0, detail: 'توصيل 5-10 ر.س' },
+        { app: 'mrsool', price: 50, delivery: 0, detail: 'توصيل حسب المسافة' },
       ]
     },
     'كريب دجاج': {
-      emoji: '🫓', restaurant: 'مطاعم متنوعة',
-      cat: 'كريب دجاج مع جبن',
-      desc: 'كريب محشي دجاج مشوي + جبن شيدر + خس + صوص رانش',
+      emoji: '🌮', restaurant: 'متنوع', cat: 'كريب دجاج مع خضار وجبن',
       prices: [
-        { app: 'keeta',   price: 18, delivery: 5, detail: 'توصيل 20 دقيقة' },
-        { app: 'jahez',   price: 19, delivery: 6, detail: 'توصيل 25 دقيقة' },
-        { app: 'hungerstation', price: 20, delivery: 7, detail: 'توصيل 30 دقيقة' },
-        { app: 'mrsool',  price: 21, delivery: 8, detail: 'توصيل 35 دقيقة' },
+        { app: 'jahez', price: 18, delivery: 0, detail: 'توصيل 7-9 ر.س' },
+        { app: 'keeta', price: 18, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
+        { app: 'hungerstation', price: 19, delivery: 0, detail: 'توصيل 5-10 ر.س' },
+        { app: 'mrsool', price: 20, delivery: 0, detail: 'توصيل حسب المسافة' },
+      ]
+    },
+    'مقلقل لحم': {
+      emoji: '🍖', restaurant: 'مطاعم شعبية', cat: 'مقلقل لحم حجازي مع خبز',
+      prices: [
+        { app: 'jahez', price: 40, delivery: 0, detail: 'توصيل 7-9 ر.س' },
+        { app: 'keeta', price: 40, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
+        { app: 'hungerstation', price: 42, delivery: 0, detail: 'توصيل 5-10 ر.س' },
+        { app: 'mrsool', price: 44, delivery: 0, detail: 'توصيل حسب المسافة' },
+      ]
+    },
+    'حنيذ لحم': {
+      emoji: '🍖', restaurant: 'مطاعم جنوبية', cat: 'حنيذ لحم مع أرز ومرق',
+      prices: [
+        { app: 'jahez', price: 65, delivery: 0, detail: 'توصيل 7-9 ر.س' },
+        { app: 'keeta', price: 65, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
+        { app: 'hungerstation', price: 68, delivery: 0, detail: 'توصيل 5-10 ر.س' },
+        { app: 'mrsool', price: 70, delivery: 0, detail: 'توصيل حسب المسافة' },
+      ]
+    },
+    'صب واي فوت لونج': {
+      emoji: '🥖', restaurant: 'صب واي', cat: 'ساندوتش فوت لونج دجاج ترياكي',
+      prices: [
+        { app: 'jahez', price: 22, delivery: 0, detail: 'توصيل 7-9 ر.س' },
+        { app: 'keeta', price: 22, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
+        { app: 'hungerstation', price: 23, delivery: 0, detail: 'توصيل 5-10 ر.س' },
+        { app: 'mrsool', price: 24, delivery: 0, detail: 'توصيل حسب المسافة' },
+      ]
+    },
+    'سلطة سيزر': {
+      emoji: '🥗', restaurant: 'متنوع', cat: 'سلطة سيزر دجاج مشوي',
+      prices: [
+        { app: 'jahez', price: 18, delivery: 0, detail: 'توصيل 7-9 ر.س' },
+        { app: 'keeta', price: 18, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
+        { app: 'hungerstation', price: 19, delivery: 0, detail: 'توصيل 5-10 ر.س' },
+        { app: 'mrsool', price: 20, delivery: 0, detail: 'توصيل حسب المسافة' },
+      ]
+    },
+    'آيس كريم باسكن روبنز': {
+      emoji: '🍦', restaurant: 'باسكن روبنز', cat: 'سكوب واحد آيس كريم',
+      prices: [
+        { app: 'jahez', price: 15, delivery: 0, detail: 'توصيل 7-9 ر.س' },
+        { app: 'keeta', price: 15, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
+        { app: 'hungerstation', price: 16, delivery: 0, detail: 'توصيل 5-10 ر.س' },
+        { app: 'mrsool', price: 17, delivery: 0, detail: 'توصيل حسب المسافة' },
       ]
     },
   },
   grocery: {
-    'بصل': {
-      emoji: '🧅', cat: 'بصل أحمر — كيلو',
-      prices: [
-        { app: 'nana',    price: 3.5, delivery: 0, detail: 'توصيل مجاني فوق 60 ر.س' },
-        { app: 'ninja',   price: 3.95, delivery: 0, detail: 'توصيل 15 دقيقة' },
-        { app: 'danube',  price: 4.25, delivery: 5, detail: 'توصيل خلال ساعة' },
-        { app: 'noon_min',price: 4.50, delivery: 0, detail: 'توصيل 20 دقيقة' },
-        { app: 'keeta',   price: 4.75, delivery: 5, detail: 'توصيل 25 دقيقة' },
-      ]
-    },
-    'طماطم': {
-      emoji: '🍅', cat: 'طماطم طازجة — كيلو',
-      prices: [
-        { app: 'ninja',   price: 4.50, delivery: 0, detail: 'توصيل 15 دقيقة' },
-        { app: 'nana',    price: 4.75, delivery: 0, detail: 'توصيل مجاني فوق 60 ر.س' },
-        { app: 'noon_min',price: 5.25, delivery: 0, detail: 'توصيل 20 دقيقة' },
-        { app: 'danube',  price: 5.50, delivery: 5, detail: 'توصيل خلال ساعة' },
-        { app: 'keeta',   price: 5.75, delivery: 5, detail: 'توصيل 25 دقيقة' },
-      ]
-    },
-    'حليب': {
-      emoji: '🥛', cat: 'حليب المراعي 1 لتر',
-      prices: [
-        { app: 'danube',  price: 6.25, delivery: 5, detail: 'توصيل خلال ساعة' },
-        { app: 'nana',    price: 6.50, delivery: 0, detail: 'توصيل مجاني فوق 60 ر.س' },
-        { app: 'ninja',   price: 6.75, delivery: 0, detail: 'توصيل 15 دقيقة' },
-        { app: 'noon_min',price: 6.95, delivery: 0, detail: 'توصيل 20 دقيقة' },
-      ]
-    },
-    'بيض': {
-      emoji: '🥚', cat: 'بيض 30 حبة',
-      prices: [
-        { app: 'nana',    price: 14.50, delivery: 0, detail: 'توصيل مجاني فوق 60 ر.س' },
-        { app: 'danube',  price: 15.25, delivery: 5, detail: 'توصيل خلال ساعة' },
-        { app: 'ninja',   price: 15.75, delivery: 0, detail: 'توصيل 15 دقيقة' },
-        { app: 'noon_min',price: 16.50, delivery: 0, detail: 'توصيل 20 دقيقة' },
-      ]
-    },
-    'أرز': {
-      emoji: '🍚', cat: 'أرز بسمتي 5 كيلو',
-      prices: [
-        { app: 'nana',    price: 32, delivery: 0, detail: 'توصيل مجاني فوق 60 ر.س' },
-        { app: 'danube',  price: 34, delivery: 5, detail: 'توصيل خلال ساعة' },
-        { app: 'noon_min',price: 35, delivery: 0, detail: 'توصيل 20 دقيقة' },
-        { app: 'ninja',   price: 36, delivery: 0, detail: 'توصيل 15 دقيقة' },
-      ]
-    },
-    'ماء': {
-      emoji: '💧', cat: 'ماء نوفا 12 × 1.5 لتر',
-      prices: [
-        { app: 'danube',  price: 10, delivery: 5, detail: 'توصيل خلال ساعة' },
-        { app: 'nana',    price: 10.50, delivery: 0, detail: 'توصيل مجاني فوق 60 ر.س' },
-        { app: 'ninja',   price: 11.25, delivery: 0, detail: 'توصيل 15 دقيقة' },
-        { app: 'noon_min',price: 11.75, delivery: 0, detail: 'توصيل 20 دقيقة' },
-      ]
-    },
-    'دجاج': {
-      emoji: '🐔', cat: 'دجاج طازج كامل — كيلو',
-      prices: [
-        { app: 'nana',    price: 16.50, delivery: 0, detail: 'توصيل مجاني فوق 60 ر.س' },
-        { app: 'danube',  price: 17.25, delivery: 5, detail: 'توصيل خلال ساعة' },
-        { app: 'ninja',   price: 17.95, delivery: 0, detail: 'توصيل 15 دقيقة' },
-        { app: 'noon_min',price: 18.50, delivery: 0, detail: 'توصيل 20 دقيقة' },
-      ]
-    },
-    'زيت': {
-      emoji: '🫒', cat: 'زيت عافية 1.5 لتر',
-      prices: [
-        { app: 'danube',  price: 18.95, delivery: 5, detail: 'توصيل خلال ساعة' },
-        { app: 'nana',    price: 19.50, delivery: 0, detail: 'توصيل مجاني فوق 60 ر.س' },
-        { app: 'ninja',   price: 20.25, delivery: 0, detail: 'توصيل 15 دقيقة' },
-        { app: 'noon_min',price: 20.75, delivery: 0, detail: 'توصيل 20 دقيقة' },
-      ]
-    },
-    'سكر': {
-      emoji: '🍬', cat: 'سكر أبيض 5 كيلو',
-      prices: [
-        { app: 'danube',  price: 15.75, delivery: 5, detail: 'توصيل خلال ساعة' },
-        { app: 'nana',    price: 16.25, delivery: 0, detail: 'توصيل مجاني فوق 60 ر.س' },
-        { app: 'ninja',   price: 16.95, delivery: 0, detail: 'توصيل 15 دقيقة' },
-        { app: 'noon_min',price: 17.50, delivery: 0, detail: 'توصيل 20 دقيقة' },
-      ]
-    },
-    'تونة': {
-      emoji: '🐟', cat: 'تونة قودي 3 علب',
-      prices: [
-        { app: 'nana',    price: 11.50, delivery: 0, detail: 'توصيل مجاني فوق 60 ر.س' },
-        { app: 'danube',  price: 12.25, delivery: 5, detail: 'توصيل خلال ساعة' },
-        { app: 'ninja',   price: 12.75, delivery: 0, detail: 'توصيل 15 دقيقة' },
-        { app: 'noon_min',price: 13.25, delivery: 0, detail: 'توصيل 20 دقيقة' },
-      ]
-    },
-    'جبن': {
-      emoji: '🧀', cat: 'جبنة بوك 500 جرام',
-      prices: [
-        { app: 'danube',  price: 13.50, delivery: 5, detail: 'توصيل خلال ساعة' },
-        { app: 'nana',    price: 13.95, delivery: 0, detail: 'توصيل مجاني فوق 60 ر.س' },
-        { app: 'ninja',   price: 14.50, delivery: 0, detail: 'توصيل 15 دقيقة' },
-        { app: 'noon_min',price: 14.95, delivery: 0, detail: 'توصيل 20 دقيقة' },
-      ]
-    },
+    'بصل': { emoji:'🧅', cat:'كيلو بصل أحمر طازج', prices:[{app:'nana',price:3.5,delivery:0,detail:'توصيل 15 ر.س أو مجاني فوق 75'},{app:'danube',price:3.95,delivery:0,detail:'توصيل 20 ر.س أو مجاني فوق 100'},{app:'noon_min',price:4.25,delivery:0,detail:'توصيل سريع 30 دقيقة'},{app:'carrefour',price:3.75,delivery:0,detail:'توصيل 15 ر.س'},{app:'panda',price:3.95,delivery:0,detail:'توصيل 15 ر.س'}]},
+    'طماطم': { emoji:'🍅', cat:'كيلو طماطم طازج', prices:[{app:'nana',price:4.5,delivery:0,detail:'توصيل 15 ر.س أو مجاني فوق 75'},{app:'danube',price:4.95,delivery:0,detail:'توصيل 20 ر.س'},{app:'noon_min',price:5.25,delivery:0,detail:'توصيل سريع'},{app:'carrefour',price:4.75,delivery:0,detail:'توصيل 15 ر.س'},{app:'panda',price:4.95,delivery:0,detail:'توصيل 15 ر.س'}]},
+    'بطاطس': { emoji:'🥔', cat:'كيلو بطاطس طازج', prices:[{app:'nana',price:3.95,delivery:0,detail:'توصيل 15 ر.س أو مجاني فوق 75'},{app:'danube',price:4.25,delivery:0,detail:'توصيل 20 ر.س'},{app:'noon_min',price:4.5,delivery:0,detail:'توصيل سريع'},{app:'carrefour',price:3.95,delivery:0,detail:'توصيل 15 ر.س'},{app:'panda',price:4.25,delivery:0,detail:'توصيل 15 ر.س'}]},
+    'خيار': { emoji:'🥒', cat:'كيلو خيار طازج', prices:[{app:'nana',price:4.95,delivery:0,detail:'توصيل 15 ر.س أو مجاني فوق 75'},{app:'danube',price:5.25,delivery:0,detail:'توصيل 20 ر.س'},{app:'noon_min',price:5.5,delivery:0,detail:'توصيل سريع'},{app:'carrefour',price:4.95,delivery:0,detail:'توصيل 15 ر.س'}]},
+    'جزر': { emoji:'🥕', cat:'كيلو جزر طازج', prices:[{app:'nana',price:4.25,delivery:0,detail:'توصيل 15 ر.س أو مجاني فوق 75'},{app:'danube',price:4.5,delivery:0,detail:'توصيل 20 ر.س'},{app:'noon_min',price:4.95,delivery:0,detail:'توصيل سريع'},{app:'carrefour',price:4.25,delivery:0,detail:'توصيل 15 ر.س'}]},
+    'ليمون': { emoji:'🍋', cat:'كيلو ليمون طازج', prices:[{app:'nana',price:5.95,delivery:0,detail:'توصيل 15 ر.س أو مجاني فوق 75'},{app:'danube',price:6.25,delivery:0,detail:'توصيل 20 ر.س'},{app:'noon_min',price:6.5,delivery:0,detail:'توصيل سريع'},{app:'carrefour',price:5.95,delivery:0,detail:'توصيل 15 ر.س'}]},
+    'فلفل': { emoji:'🫑', cat:'كيلو فلفل أخضر', prices:[{app:'nana',price:6.95,delivery:0,detail:'توصيل 15 ر.س أو مجاني فوق 75'},{app:'danube',price:7.25,delivery:0,detail:'توصيل 20 ر.س'},{app:'noon_min',price:7.5,delivery:0,detail:'توصيل سريع'},{app:'carrefour',price:6.95,delivery:0,detail:'توصيل 15 ر.س'}]},
+    'موز': { emoji:'🍌', cat:'كيلو موز طازج', prices:[{app:'nana',price:5.5,delivery:0,detail:'توصيل 15 ر.س أو مجاني فوق 75'},{app:'danube',price:5.95,delivery:0,detail:'توصيل 20 ر.س'},{app:'noon_min',price:6.25,delivery:0,detail:'توصيل سريع'},{app:'carrefour',price:5.5,delivery:0,detail:'توصيل 15 ر.س'}]},
+    'تفاح': { emoji:'🍎', cat:'كيلو تفاح أحمر', prices:[{app:'nana',price:9.95,delivery:0,detail:'توصيل 15 ر.س أو مجاني فوق 75'},{app:'danube',price:10.5,delivery:0,detail:'توصيل 20 ر.س'},{app:'noon_min',price:10.95,delivery:0,detail:'توصيل سريع'},{app:'carrefour',price:9.95,delivery:0,detail:'توصيل 15 ر.س'}]},
+    'برتقال': { emoji:'🍊', cat:'كيلو برتقال طازج', prices:[{app:'nana',price:6.95,delivery:0,detail:'توصيل 15 ر.س أو مجاني فوق 75'},{app:'danube',price:7.5,delivery:0,detail:'توصيل 20 ر.س'},{app:'noon_min',price:7.95,delivery:0,detail:'توصيل سريع'},{app:'carrefour',price:6.95,delivery:0,detail:'توصيل 15 ر.س'}]},
+    'عنب': { emoji:'🍇', cat:'كيلو عنب أحمر', prices:[{app:'nana',price:14.95,delivery:0,detail:'توصيل 15 ر.س أو مجاني فوق 75'},{app:'danube',price:15.5,delivery:0,detail:'توصيل 20 ر.س'},{app:'noon_min',price:15.95,delivery:0,detail:'توصيل سريع'},{app:'carrefour',price:14.95,delivery:0,detail:'توصيل 15 ر.س'}]},
+    'حليب': { emoji:'🥛', cat:'حليب المراعي طازج كامل الدسم 2 لتر', prices:[{app:'nana',price:10.5,delivery:0,detail:'توصيل 15 ر.س أو مجاني فوق 75'},{app:'danube',price:10.95,delivery:0,detail:'توصيل 20 ر.س'},{app:'noon_min',price:11.5,delivery:0,detail:'توصيل سريع'},{app:'carrefour',price:10.5,delivery:0,detail:'توصيل 15 ر.س'},{app:'panda',price:10.95,delivery:0,detail:'توصيل 15 ر.س'}]},
+    'بيض': { emoji:'🥚', cat:'بيض طازج 30 حبة كبير', prices:[{app:'nana',price:14.95,delivery:0,detail:'توصيل 15 ر.س أو مجاني فوق 75'},{app:'danube',price:15.5,delivery:0,detail:'توصيل 20 ر.س'},{app:'noon_min',price:15.95,delivery:0,detail:'توصيل سريع'},{app:'carrefour',price:14.75,delivery:0,detail:'توصيل 15 ر.س'},{app:'panda',price:15.25,delivery:0,detail:'توصيل 15 ر.س'}]},
+    'جبن': { emoji:'🧀', cat:'جبن كرافت شيدر شرائح 400 جرام', prices:[{app:'nana',price:17.95,delivery:0,detail:'توصيل 15 ر.س أو مجاني فوق 75'},{app:'danube',price:18.5,delivery:0,detail:'توصيل 20 ر.س'},{app:'noon_min',price:19.25,delivery:0,detail:'توصيل سريع'},{app:'carrefour',price:17.75,delivery:0,detail:'توصيل 15 ر.س'}]},
+    'لبن': { emoji:'🥛', cat:'لبن المراعي طازج 2 لتر', prices:[{app:'nana',price:8.95,delivery:0,detail:'توصيل 15 ر.س أو مجاني فوق 75'},{app:'danube',price:9.25,delivery:0,detail:'توصيل 20 ر.س'},{app:'noon_min',price:9.5,delivery:0,detail:'توصيل سريع'},{app:'carrefour',price:8.75,delivery:0,detail:'توصيل 15 ر.س'}]},
+    'زبادي': { emoji:'🥣', cat:'زبادي نادك 170 جرام × 6', prices:[{app:'nana',price:6.95,delivery:0,detail:'توصيل 15 ر.س أو مجاني فوق 75'},{app:'danube',price:7.25,delivery:0,detail:'توصيل 20 ر.س'},{app:'noon_min',price:7.5,delivery:0,detail:'توصيل سريع'},{app:'carrefour',price:6.75,delivery:0,detail:'توصيل 15 ر.س'}]},
+    'أرز': { emoji:'🍚', cat:'أرز بسمتي أبو كاس 5 كيلو', prices:[{app:'nana',price:34.95,delivery:0,detail:'توصيل 15 ر.س أو مجاني فوق 75'},{app:'danube',price:36.5,delivery:0,detail:'توصيل 20 ر.س'},{app:'noon_min',price:37.95,delivery:0,detail:'توصيل سريع'},{app:'carrefour',price:34.75,delivery:0,detail:'توصيل 15 ر.س'},{app:'panda',price:35.95,delivery:0,detail:'توصيل 15 ر.س'}]},
+    'سكر': { emoji:'🍬', cat:'سكر العربية 5 كيلو', prices:[{app:'nana',price:16.95,delivery:0,detail:'توصيل 15 ر.س أو مجاني فوق 75'},{app:'danube',price:17.5,delivery:0,detail:'توصيل 20 ر.س'},{app:'noon_min',price:17.95,delivery:0,detail:'توصيل سريع'},{app:'carrefour',price:16.5,delivery:0,detail:'توصيل 15 ر.س'}]},
+    'زيت': { emoji:'🫒', cat:'زيت عافية نباتي 1.5 لتر', prices:[{app:'nana',price:14.95,delivery:0,detail:'توصيل 15 ر.س أو مجاني فوق 75'},{app:'danube',price:15.5,delivery:0,detail:'توصيل 20 ر.س'},{app:'noon_min',price:15.95,delivery:0,detail:'توصيل سريع'},{app:'carrefour',price:14.75,delivery:0,detail:'توصيل 15 ر.س'}]},
+    'طحين': { emoji:'🌾', cat:'طحين كويتي 2 كيلو', prices:[{app:'nana',price:5.95,delivery:0,detail:'توصيل 15 ر.س أو مجاني فوق 75'},{app:'danube',price:6.25,delivery:0,detail:'توصيل 20 ر.س'},{app:'noon_min',price:6.5,delivery:0,detail:'توصيل سريع'},{app:'carrefour',price:5.75,delivery:0,detail:'توصيل 15 ر.س'}]},
+    'ماء': { emoji:'💧', cat:'ماء نوفا 12 × 1.5 لتر', prices:[{app:'nana',price:11.5,delivery:0,detail:'توصيل 15 ر.س أو مجاني فوق 75'},{app:'danube',price:11.95,delivery:0,detail:'توصيل 20 ر.س'},{app:'noon_min',price:12.5,delivery:0,detail:'توصيل سريع'},{app:'carrefour',price:11.25,delivery:0,detail:'توصيل 15 ر.س'},{app:'panda',price:11.75,delivery:0,detail:'توصيل 15 ر.س'}]},
+    'معكرونة': { emoji:'🍝', cat:'معكرونة قودي سباغيتي 500 جرام', prices:[{app:'nana',price:4.5,delivery:0,detail:'توصيل 15 ر.س أو مجاني فوق 75'},{app:'danube',price:4.75,delivery:0,detail:'توصيل 20 ر.س'},{app:'noon_min',price:4.95,delivery:0,detail:'توصيل سريع'},{app:'carrefour',price:4.25,delivery:0,detail:'توصيل 15 ر.س'}]},
+    'دجاج': { emoji:'🍗', cat:'دجاج طازج كامل ساديا 1200 جرام', prices:[{app:'nana',price:22.95,delivery:0,detail:'توصيل 15 ر.س أو مجاني فوق 75'},{app:'danube',price:23.5,delivery:0,detail:'توصيل 20 ر.س'},{app:'noon_min',price:24.5,delivery:0,detail:'توصيل سريع'},{app:'carrefour',price:22.5,delivery:0,detail:'توصيل 15 ر.س'},{app:'panda',price:23.25,delivery:0,detail:'توصيل 15 ر.س'}]},
+    'لحم مفروم': { emoji:'🥩', cat:'لحم بقري مفروم 500 جرام', prices:[{app:'nana',price:24.95,delivery:0,detail:'توصيل 15 ر.س أو مجاني فوق 75'},{app:'danube',price:26.5,delivery:0,detail:'توصيل 20 ر.س'},{app:'noon_min',price:27.5,delivery:0,detail:'توصيل سريع'},{app:'carrefour',price:24.5,delivery:0,detail:'توصيل 15 ر.س'}]},
+    'تونة': { emoji:'🐟', cat:'تونة قودي خفيفة 185 جرام × 4', prices:[{app:'nana',price:17.95,delivery:0,detail:'توصيل 15 ر.س أو مجاني فوق 75'},{app:'danube',price:18.5,delivery:0,detail:'توصيل 20 ر.س'},{app:'noon_min',price:19.25,delivery:0,detail:'توصيل سريع'},{app:'carrefour',price:17.5,delivery:0,detail:'توصيل 15 ر.س'}]},
+    'فول': { emoji:'🫘', cat:'فول الشريف مدمس 400 جرام × 4', prices:[{app:'nana',price:9.95,delivery:0,detail:'توصيل 15 ر.س أو مجاني فوق 75'},{app:'danube',price:10.5,delivery:0,detail:'توصيل 20 ر.س'},{app:'noon_min',price:10.95,delivery:0,detail:'توصيل سريع'},{app:'carrefour',price:9.75,delivery:0,detail:'توصيل 15 ر.س'}]},
+    'خبز': { emoji:'🍞', cat:'خبز أبيض لوزين كبير', prices:[{app:'nana',price:4.5,delivery:0,detail:'توصيل 15 ر.س أو مجاني فوق 75'},{app:'danube',price:4.75,delivery:0,detail:'توصيل 20 ر.س'},{app:'noon_min',price:4.95,delivery:0,detail:'توصيل سريع'},{app:'carrefour',price:4.25,delivery:0,detail:'توصيل 15 ر.س'}]},
+    'عصير': { emoji:'🧃', cat:'عصير المراعي فواكه مشكلة 1 لتر × 4', prices:[{app:'nana',price:14.95,delivery:0,detail:'توصيل 15 ر.س أو مجاني فوق 75'},{app:'danube',price:15.5,delivery:0,detail:'توصيل 20 ر.س'},{app:'noon_min',price:15.95,delivery:0,detail:'توصيل سريع'},{app:'carrefour',price:14.5,delivery:0,detail:'توصيل 15 ر.س'}]},
+    'بيبسي': { emoji:'🥤', cat:'بيبسي 330 مل × 12 علبة', prices:[{app:'nana',price:16.95,delivery:0,detail:'توصيل 15 ر.س أو مجاني فوق 75'},{app:'danube',price:17.5,delivery:0,detail:'توصيل 20 ر.س'},{app:'noon_min',price:17.95,delivery:0,detail:'توصيل سريع'},{app:'carrefour',price:16.5,delivery:0,detail:'توصيل 15 ر.س'},{app:'panda',price:17.25,delivery:0,detail:'توصيل 15 ر.س'}]},
+    'نودلز': { emoji:'🍜', cat:'إندومي نودلز خضار 5 × 75 جرام', prices:[{app:'nana',price:5.95,delivery:0,detail:'توصيل 15 ر.س أو مجاني فوق 75'},{app:'danube',price:6.25,delivery:0,detail:'توصيل 20 ر.س'},{app:'noon_min',price:6.5,delivery:0,detail:'توصيل سريع'},{app:'carrefour',price:5.75,delivery:0,detail:'توصيل 15 ر.س'}]},
+    'مناديل': { emoji:'🧻', cat:'مناديل فاين 200 منديل × 5 علب', prices:[{app:'nana',price:19.95,delivery:0,detail:'توصيل 15 ر.س أو مجاني فوق 75'},{app:'danube',price:20.5,delivery:0,detail:'توصيل 20 ر.س'},{app:'noon_min',price:21.5,delivery:0,detail:'توصيل سريع'},{app:'carrefour',price:19.5,delivery:0,detail:'توصيل 15 ر.س'}]},
+    'صابون غسيل': { emoji:'🧴', cat:'برسيل باور جل 3 لتر', prices:[{app:'nana',price:39.95,delivery:0,detail:'توصيل 15 ر.س أو مجاني فوق 75'},{app:'danube',price:41.5,delivery:0,detail:'توصيل 20 ر.س'},{app:'noon_min',price:42.95,delivery:0,detail:'توصيل سريع'},{app:'carrefour',price:38.95,delivery:0,detail:'توصيل 15 ر.س'}]},
+    'فيري': { emoji:'🫧', cat:'فيري سائل غسيل الأطباق 1 لتر', prices:[{app:'nana',price:12.95,delivery:0,detail:'توصيل 15 ر.س أو مجاني فوق 75'},{app:'danube',price:13.5,delivery:0,detail:'توصيل 20 ر.س'},{app:'noon_min',price:13.95,delivery:0,detail:'توصيل سريع'},{app:'carrefour',price:12.5,delivery:0,detail:'توصيل 15 ر.س'}]},
   },
   products: {
-    'ايفون 16 برو ماكس': {
-      emoji: '📱', img: 'https://m.media-amazon.com/images/I/71fj7myyDkL.jpg', cat: 'iPhone 16 Pro Max 256GB',
-      prices: [
-        { app: 'amazon',  price: 4599, delivery: 0, detail: 'توصيل مجاني — برايم' },
-        { app: 'noon',    price: 4899, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'jarir',   price: 5299, delivery: 0, detail: 'توصيل مجاني' },
-        { app: 'extra',   price: 5399, delivery: 0, detail: 'توصيل مجاني' },
-      ]
-    },
-    'ايفون 16': {
-      emoji: '📱', img: 'https://m.media-amazon.com/images/I/61-251PVEZL.jpg', cat: 'iPhone 16 128GB',
-      prices: [
-        { app: 'amazon',  price: 3099, delivery: 0, detail: 'توصيل مجاني — برايم' },
-        { app: 'noon',    price: 3199, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'jarir',   price: 3399, delivery: 0, detail: 'توصيل مجاني' },
-        { app: 'extra',   price: 3499, delivery: 0, detail: 'توصيل مجاني' },
-      ]
-    },
-    'ايفون 15': {
-      emoji: '📱', img: 'https://m.media-amazon.com/images/I/61qQCRAQ3sL.jpg', cat: 'iPhone 15 128GB',
-      prices: [
-        { app: 'amazon',  price: 2699, delivery: 0, detail: 'توصيل مجاني — برايم' },
-        { app: 'noon',    price: 2799, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'jarir',   price: 2999, delivery: 0, detail: 'توصيل مجاني' },
-        { app: 'extra',   price: 3099, delivery: 0, detail: 'توصيل مجاني' },
-      ]
-    },
-    'سامسونج S24 الترا': {
-      emoji: '📱', img: 'https://m.media-amazon.com/images/I/71WkqFssobL.jpg', cat: 'Samsung Galaxy S24 Ultra 256GB',
-      prices: [
-        { app: 'noon',    price: 3449, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'amazon',  price: 3499, delivery: 0, detail: 'توصيل مجاني — برايم' },
-        { app: 'jarir',   price: 3651, delivery: 0, detail: 'توصيل مجاني' },
-        { app: 'extra',   price: 3799, delivery: 0, detail: 'توصيل مجاني' },
-      ]
-    },
-    'سامسونج S24': {
-      emoji: '📱', img: 'https://m.media-amazon.com/images/I/71WkqFssobL.jpg', cat: 'Samsung Galaxy S24 256GB',
-      prices: [
-        { app: 'noon',    price: 2599, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'amazon',  price: 2699, delivery: 0, detail: 'توصيل مجاني — برايم' },
-        { app: 'jarir',   price: 2899, delivery: 0, detail: 'توصيل مجاني' },
-        { app: 'extra',   price: 2999, delivery: 0, detail: 'توصيل مجاني' },
-      ]
-    },
-    'ايباد اير': {
-      emoji: '📱', img: 'https://m.media-amazon.com/images/I/717HgAwhBrL.jpg', cat: 'iPad Air M2 11 بوصة 128GB',
-      prices: [
-        { app: 'amazon',  price: 2299, delivery: 0, detail: 'توصيل مجاني — برايم' },
-        { app: 'noon',    price: 2399, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'jarir',   price: 2690, delivery: 0, detail: 'توصيل مجاني' },
-        { app: 'extra',   price: 2790, delivery: 0, detail: 'توصيل مجاني' },
-      ]
-    },
-    'ايباد برو': {
-      emoji: '📱', img: 'https://m.media-amazon.com/images/I/61IsQRFoxJL.jpg', cat: 'iPad Pro M4 11 بوصة 256GB',
-      prices: [
-        { app: 'amazon',  price: 4199, delivery: 0, detail: 'توصيل مجاني — برايم' },
-        { app: 'noon',    price: 4399, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'jarir',   price: 4599, delivery: 0, detail: 'توصيل مجاني' },
-        { app: 'extra',   price: 4799, delivery: 0, detail: 'توصيل مجاني' },
-      ]
-    },
-    'ماك بوك اير': {
-      emoji: '💻', img: 'https://m.media-amazon.com/images/I/71tvcLXujtL.jpg', cat: 'MacBook Air M3 13 بوصة 256GB',
-      prices: [
-        { app: 'amazon',  price: 4699, delivery: 0, detail: 'توصيل مجاني — برايم' },
-        { app: 'noon',    price: 4999, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'jarir',   price: 5299, delivery: 0, detail: 'توصيل مجاني' },
-        { app: 'extra',   price: 5499, delivery: 0, detail: 'توصيل مجاني' },
-      ]
-    },
-    'ايربودز برو': {
-      emoji: '🎧', img: 'https://m.media-amazon.com/images/I/71llQwico7L.jpg', cat: 'AirPods Pro 2 USB-C',
-      prices: [
-        { app: 'noon',    price: 849, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'jarir',   price: 849, delivery: 0, detail: 'توصيل مجاني' },
-        { app: 'amazon',  price: 879, delivery: 0, detail: 'توصيل مجاني — برايم' },
-        { app: 'extra',   price: 929, delivery: 0, detail: 'توصيل مجاني' },
-      ]
-    },
-    'ايربودز ماكس': {
-      emoji: '🎧', img: 'https://m.media-amazon.com/images/I/71zZxxoRxoL.jpg', cat: 'AirPods Max USB-C',
-      prices: [
-        { app: 'amazon',  price: 1999, delivery: 0, detail: 'توصيل مجاني — برايم' },
-        { app: 'noon',    price: 2099, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'jarir',   price: 2199, delivery: 0, detail: 'توصيل مجاني' },
-        { app: 'extra',   price: 2299, delivery: 0, detail: 'توصيل مجاني' },
-      ]
-    },
-    'ابل واتش الترا': {
-      emoji: '⌚', img: 'https://m.media-amazon.com/images/I/81zioALMaAL.jpg', cat: 'Apple Watch Ultra 2 49mm',
-      prices: [
-        { app: 'noon',    price: 2899, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'amazon',  price: 2999, delivery: 0, detail: 'توصيل مجاني — برايم' },
-        { app: 'jarir',   price: 3199, delivery: 0, detail: 'توصيل مجاني' },
-        { app: 'extra',   price: 3399, delivery: 0, detail: 'توصيل مجاني' },
-      ]
-    },
-    'ابل واتش SE': {
-      emoji: '⌚', img: 'https://m.media-amazon.com/images/I/81DL86TQ2gL.jpg', cat: 'Apple Watch SE 2nd Gen 44mm',
-      prices: [
-        { app: 'amazon',  price: 899, delivery: 0, detail: 'توصيل مجاني — برايم' },
-        { app: 'noon',    price: 949, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'jarir',   price: 999, delivery: 0, detail: 'توصيل مجاني' },
-        { app: 'extra',   price: 1049, delivery: 0, detail: 'توصيل مجاني' },
-      ]
-    },
-    'بلايستيشن 5': {
-      emoji: '🎮', img: 'https://m.media-amazon.com/images/I/61OFeihbEZL.jpg', cat: 'PS5 Slim إصدار الأقراص 1TB',
-      prices: [
-        { app: 'amazon',  price: 2799, delivery: 0, detail: 'توصيل مجاني — برايم' },
-        { app: 'noon',    price: 2850, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'jarir',   price: 2899, delivery: 0, detail: 'توصيل مجاني' },
-        { app: 'extra',   price: 2949, delivery: 0, detail: 'توصيل مجاني' },
-      ]
-    },
-    'اكس بوكس': {
-      emoji: '🎮', img: 'https://m.media-amazon.com/images/I/61WV2vIMfFL.jpg', cat: 'Xbox Series X 1TB',
-      prices: [
-        { app: 'noon',    price: 2180, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'amazon',  price: 2299, delivery: 0, detail: 'توصيل مجاني — برايم' },
-        { app: 'jarir',   price: 2399, delivery: 0, detail: 'توصيل مجاني' },
-        { app: 'extra',   price: 2499, delivery: 0, detail: 'توصيل مجاني' },
-      ]
-    },
-    'نينتندو سويتش': {
-      emoji: '🎮', img: 'https://m.media-amazon.com/images/I/61nqNujSF2L.jpg', cat: 'Nintendo Switch OLED',
-      prices: [
-        { app: 'noon',    price: 1249, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'amazon',  price: 1399, delivery: 0, detail: 'توصيل مجاني — برايم' },
-        { app: 'jarir',   price: 1499, delivery: 0, detail: 'توصيل مجاني' },
-        { app: 'extra',   price: 1549, delivery: 0, detail: 'توصيل مجاني' },
-      ]
-    },
-    'جلاكسي بودز': {
-      emoji: '🎧', img: 'https://m.media-amazon.com/images/I/61VwGQqDg-L.jpg', cat: 'Samsung Galaxy Buds 3 Pro',
-      prices: [
-        { app: 'noon',    price: 799, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'amazon',  price: 849, delivery: 0, detail: 'توصيل مجاني — برايم' },
-        { app: 'jarir',   price: 899, delivery: 0, detail: 'توصيل مجاني' },
-        { app: 'extra',   price: 949, delivery: 0, detail: 'توصيل مجاني' },
-      ]
-    },
-    'ساعة سامسونج': {
-      emoji: '⌚', img: 'https://m.media-amazon.com/images/I/41MwOH0C01L.jpg', cat: 'Galaxy Watch 6 44mm',
-      prices: [
-        { app: 'noon',    price: 849, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'amazon',  price: 899, delivery: 0, detail: 'توصيل مجاني — برايم' },
-        { app: 'jarir',   price: 999, delivery: 0, detail: 'توصيل مجاني' },
-        { app: 'extra',   price: 1049, delivery: 0, detail: 'توصيل مجاني' },
-      ]
-    },
-    'هايبر اكس سلكية': {
-      emoji: '🎧', img: 'https://m.media-amazon.com/images/I/71AMEEP3HLL.jpg', cat: 'HyperX Cloud III سماعة قيمنق سلكية',
-      prices: [
-        { app: 'jarir',   price: 299, delivery: 0, detail: 'توصيل مجاني' },
-        { app: 'amazon',  price: 349, delivery: 0, detail: 'توصيل مجاني — برايم' },
-        { app: 'noon',    price: 369, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'extra',   price: 429, delivery: 0, detail: 'توصيل مجاني' },
-      ]
-    },
-    'هايبر اكس لاسلكية': {
-      emoji: '🎧', img: 'https://m.media-amazon.com/images/I/61+PCZ6CWxL.jpg', cat: 'HyperX Cloud III S Wireless لاسلكية',
-      prices: [
-        { app: 'amazon',  price: 549, delivery: 0, detail: 'توصيل مجاني — برايم' },
-        { app: 'noon',    price: 579, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'jarir',   price: 599, delivery: 0, detail: 'توصيل مجاني' },
-        { app: 'extra',   price: 599, delivery: 0, detail: 'توصيل مجاني' },
-      ]
-    },
-    'سماعة JBL': {
-      emoji: '🎧', img: 'https://m.media-amazon.com/images/I/51E-519DwIL.jpg', cat: 'سماعة بلوتوث JBL Tune 520BT',
-      prices: [
-        { app: 'noon',    price: 149, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'amazon',  price: 159, delivery: 0, detail: 'توصيل مجاني — برايم' },
-        { app: 'extra',   price: 179, delivery: 0, detail: 'توصيل مجاني' },
-        { app: 'jarir',   price: 189, delivery: 0, detail: 'توصيل مجاني' },
-      ]
-    },
-    'شاحن انكر': {
-      emoji: '🔌', img: 'https://m.media-amazon.com/images/I/51kceHPfzJL.jpg', cat: 'شاحن أنكر 65W USB-C',
-      prices: [
-        { app: 'amazon',  price: 99, delivery: 0, detail: 'توصيل مجاني — برايم' },
-        { app: 'noon',    price: 109, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'jarir',   price: 119, delivery: 0, detail: 'توصيل مجاني' },
-        { app: 'extra',   price: 129, delivery: 0, detail: 'توصيل مجاني' },
-      ]
-    },
-    'باور بانك': {
-      emoji: '🔋', img: 'https://m.media-amazon.com/images/I/51gU1yNeNsL.jpg', cat: 'باور بانك أنكر 20000mAh',
-      prices: [
-        { app: 'amazon',  price: 129, delivery: 0, detail: 'توصيل مجاني — برايم' },
-        { app: 'noon',    price: 139, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'jarir',   price: 159, delivery: 0, detail: 'توصيل مجاني' },
-        { app: 'extra',   price: 169, delivery: 0, detail: 'توصيل مجاني' },
-      ]
-    },
-    'شاشة سامسونج': {
-      emoji: '🖥️', cat: 'شاشة Samsung 27 بوصة FHD 75Hz',
-      prices: [
-        { app: 'amazon',  price: 549, delivery: 0, detail: 'توصيل مجاني — برايم' },
-        { app: 'noon',    price: 579, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'jarir',   price: 599, delivery: 0, detail: 'توصيل مجاني' },
-        { app: 'extra',   price: 629, delivery: 0, detail: 'توصيل مجاني' },
-      ]
-    },
-    'شاشة قيمنق': {
-      emoji: '🖥️', cat: 'Samsung Odyssey G5 27 بوصة 165Hz',
-      prices: [
-        { app: 'amazon',  price: 849, delivery: 0, detail: 'توصيل مجاني — برايم' },
-        { app: 'noon',    price: 899, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'jarir',   price: 949, delivery: 0, detail: 'توصيل مجاني' },
-        { app: 'extra',   price: 999, delivery: 0, detail: 'توصيل مجاني' },
-      ]
-    },
-    'تلفزيون سامسونج': {
-      emoji: '📺', img: 'https://m.media-amazon.com/images/I/81Uj1qV2JwL.jpg', cat: 'Samsung 55 بوصة 4K DU8000',
-      prices: [
-        { app: 'amazon',  price: 2263, delivery: 0, detail: 'توصيل مجاني — برايم' },
-        { app: 'noon',    price: 2399, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'jarir',   price: 2599, delivery: 0, detail: 'توصيل مجاني' },
-        { app: 'extra',   price: 2699, delivery: 0, detail: 'توصيل مجاني' },
-      ]
-    },
-    'ماوس قيمنق': {
-      emoji: '🖱️', img: 'https://m.media-amazon.com/images/I/51cua+9874L.jpg', cat: 'ماوس Logitech G502 HERO قيمنق',
-      prices: [
-        { app: 'amazon',  price: 169, delivery: 0, detail: 'توصيل مجاني — برايم' },
-        { app: 'noon',    price: 179, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'jarir',   price: 199, delivery: 0, detail: 'توصيل مجاني' },
-        { app: 'extra',   price: 209, delivery: 0, detail: 'توصيل مجاني' },
-      ]
-    },
-    'ماوس لاسلكي': {
-      emoji: '🖱️', img: 'https://m.media-amazon.com/images/I/612vPy6f+cL.jpg', cat: 'Logitech G Pro X Superlight 2',
-      prices: [
-        { app: 'amazon',  price: 449, delivery: 0, detail: 'توصيل مجاني — برايم' },
-        { app: 'noon',    price: 479, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'jarir',   price: 549, delivery: 0, detail: 'توصيل مجاني' },
-        { app: 'extra',   price: 579, delivery: 0, detail: 'توصيل مجاني' },
-      ]
-    },
-    'كيبورد ميكانيكي': {
-      emoji: '⌨️', img: 'https://m.media-amazon.com/images/I/71bCaRRKk6L.jpg', cat: 'كيبورد HyperX Alloy Origins ميكانيكي',
-      prices: [
-        { app: 'jarir',   price: 249, delivery: 0, detail: 'توصيل مجاني' },
-        { app: 'amazon',  price: 269, delivery: 0, detail: 'توصيل مجاني — برايم' },
-        { app: 'noon',    price: 279, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'extra',   price: 299, delivery: 0, detail: 'توصيل مجاني' },
-      ]
-    },
+    'ايفون 16 برو ماكس': { emoji:'📱',img:'https://m.media-amazon.com/images/I/51dwXrU3FBL.jpg',cat:'iPhone 16 Pro Max 256GB',prices:[{app:'amazon',price:5399,delivery:0,detail:'توصيل مجاني — برايم'},{app:'noon',price:5199,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'jarir',price:5599,delivery:0,detail:'توصيل مجاني'},{app:'extra',price:5699,delivery:0,detail:'توصيل مجاني'}]},
+    'ايفون 16 برو': { emoji:'📱',img:'https://m.media-amazon.com/images/I/51dwXrU3FBL.jpg',cat:'iPhone 16 Pro 128GB',prices:[{app:'amazon',price:4599,delivery:0,detail:'توصيل مجاني — برايم'},{app:'noon',price:4399,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'jarir',price:4799,delivery:0,detail:'توصيل مجاني'},{app:'extra',price:4899,delivery:0,detail:'توصيل مجاني'}]},
+    'ايفون 16': { emoji:'📱',img:'https://m.media-amazon.com/images/I/61bK6PMOC3L.jpg',cat:'iPhone 16 128GB',prices:[{app:'amazon',price:3399,delivery:0,detail:'توصيل مجاني — برايم'},{app:'noon',price:3199,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'jarir',price:3499,delivery:0,detail:'توصيل مجاني'},{app:'extra',price:3599,delivery:0,detail:'توصيل مجاني'}]},
+    'ايفون 15': { emoji:'📱',img:'https://m.media-amazon.com/images/I/71d7rfSl0wL.jpg',cat:'iPhone 15 128GB',prices:[{app:'amazon',price:2799,delivery:0,detail:'توصيل مجاني — برايم'},{app:'noon',price:2699,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'jarir',price:2999,delivery:0,detail:'توصيل مجاني'},{app:'extra',price:3099,delivery:0,detail:'توصيل مجاني'}]},
+    'سامسونج S24 الترا': { emoji:'📱',img:'https://m.media-amazon.com/images/I/71lLkDS-04L.jpg',cat:'Samsung Galaxy S24 Ultra 256GB',prices:[{app:'noon',price:4299,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'amazon',price:4499,delivery:0,detail:'توصيل مجاني — برايم'},{app:'jarir',price:4599,delivery:0,detail:'توصيل مجاني'},{app:'extra',price:4699,delivery:0,detail:'توصيل مجاني'}]},
+    'سامسونج S24': { emoji:'📱',img:'https://m.media-amazon.com/images/I/71APhFJcE5L.jpg',cat:'Samsung Galaxy S24 128GB',prices:[{app:'noon',price:2899,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'amazon',price:2999,delivery:0,detail:'توصيل مجاني — برايم'},{app:'jarir',price:3099,delivery:0,detail:'توصيل مجاني'},{app:'extra',price:3199,delivery:0,detail:'توصيل مجاني'}]},
+    'سامسونج A15': { emoji:'📱',img:'https://m.media-amazon.com/images/I/51cqHXhsXTL.jpg',cat:'Samsung Galaxy A15 128GB',prices:[{app:'noon',price:599,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'amazon',price:649,delivery:0,detail:'توصيل مجاني — برايم'},{app:'jarir',price:699,delivery:0,detail:'توصيل مجاني'},{app:'extra',price:699,delivery:0,detail:'توصيل مجاني'}]},
+    'ايباد اير': { emoji:'📱',img:'https://m.media-amazon.com/images/I/61dnzRkGy1L.jpg',cat:'iPad Air M2 11 بوصة 128GB',prices:[{app:'noon',price:2599,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'amazon',price:2699,delivery:0,detail:'توصيل مجاني — برايم'},{app:'jarir',price:2799,delivery:0,detail:'توصيل مجاني'},{app:'extra',price:2899,delivery:0,detail:'توصيل مجاني'}]},
+    'ايباد برو': { emoji:'📱',img:'https://m.media-amazon.com/images/I/61cRNy6YURL.jpg',cat:'iPad Pro M4 11 بوصة 256GB',prices:[{app:'noon',price:4599,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'amazon',price:4699,delivery:0,detail:'توصيل مجاني — برايم'},{app:'jarir',price:4899,delivery:0,detail:'توصيل مجاني'},{app:'extra',price:4999,delivery:0,detail:'توصيل مجاني'}]},
+    'ماك بوك اير': { emoji:'💻',img:'https://m.media-amazon.com/images/I/71f5Eu5lJSL.jpg',cat:'MacBook Air M3 15 بوصة 8GB/256GB',prices:[{app:'amazon',price:4899,delivery:0,detail:'توصيل مجاني — برايم'},{app:'noon',price:4999,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'jarir',price:5299,delivery:0,detail:'توصيل مجاني'},{app:'extra',price:5499,delivery:0,detail:'توصيل مجاني'}]},
+    'ماك بوك برو': { emoji:'💻',img:'https://m.media-amazon.com/images/I/61lsep3mJML.jpg',cat:'MacBook Pro M3 Pro 14 بوصة 18GB/512GB',prices:[{app:'amazon',price:8499,delivery:0,detail:'توصيل مجاني — برايم'},{app:'noon',price:8699,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'jarir',price:8999,delivery:0,detail:'توصيل مجاني'},{app:'extra',price:9299,delivery:0,detail:'توصيل مجاني'}]},
+    'ايربودز برو': { emoji:'🎧',img:'https://m.media-amazon.com/images/I/71llQwico7L.jpg',cat:'AirPods Pro 2 USB-C',prices:[{app:'noon',price:849,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'jarir',price:849,delivery:0,detail:'توصيل مجاني'},{app:'amazon',price:879,delivery:0,detail:'توصيل مجاني — برايم'},{app:'extra',price:929,delivery:0,detail:'توصيل مجاني'}]},
+    'ايربودز ماكس': { emoji:'🎧',img:'https://m.media-amazon.com/images/I/71zZxxoRxoL.jpg',cat:'AirPods Max USB-C',prices:[{app:'amazon',price:1999,delivery:0,detail:'توصيل مجاني — برايم'},{app:'noon',price:2099,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'jarir',price:2199,delivery:0,detail:'توصيل مجاني'},{app:'extra',price:2299,delivery:0,detail:'توصيل مجاني'}]},
+    'ابل واتش الترا': { emoji:'⌚',img:'https://m.media-amazon.com/images/I/81zioALMaAL.jpg',cat:'Apple Watch Ultra 2 49mm',prices:[{app:'noon',price:2899,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'amazon',price:2999,delivery:0,detail:'توصيل مجاني — برايم'},{app:'jarir',price:3199,delivery:0,detail:'توصيل مجاني'},{app:'extra',price:3399,delivery:0,detail:'توصيل مجاني'}]},
+    'ابل واتش SE': { emoji:'⌚',img:'https://m.media-amazon.com/images/I/81DL86TQ2gL.jpg',cat:'Apple Watch SE 2nd Gen 44mm',prices:[{app:'amazon',price:899,delivery:0,detail:'توصيل مجاني — برايم'},{app:'noon',price:949,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'jarir',price:999,delivery:0,detail:'توصيل مجاني'},{app:'extra',price:1049,delivery:0,detail:'توصيل مجاني'}]},
+    'بلايستيشن 5': { emoji:'🎮',img:'https://m.media-amazon.com/images/I/61OFeihbEZL.jpg',cat:'PS5 Slim إصدار الأقراص 1TB',prices:[{app:'amazon',price:2799,delivery:0,detail:'توصيل مجاني — برايم'},{app:'noon',price:2850,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'jarir',price:2899,delivery:0,detail:'توصيل مجاني'},{app:'extra',price:2949,delivery:0,detail:'توصيل مجاني'}]},
+    'اكس بوكس': { emoji:'🎮',img:'https://m.media-amazon.com/images/I/61WV2vIMfFL.jpg',cat:'Xbox Series X 1TB',prices:[{app:'noon',price:2180,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'amazon',price:2299,delivery:0,detail:'توصيل مجاني — برايم'},{app:'jarir',price:2399,delivery:0,detail:'توصيل مجاني'},{app:'extra',price:2499,delivery:0,detail:'توصيل مجاني'}]},
+    'نينتندو سويتش': { emoji:'🎮',img:'https://m.media-amazon.com/images/I/61nqNujSF2L.jpg',cat:'Nintendo Switch OLED',prices:[{app:'noon',price:1249,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'amazon',price:1399,delivery:0,detail:'توصيل مجاني — برايم'},{app:'jarir',price:1499,delivery:0,detail:'توصيل مجاني'},{app:'extra',price:1549,delivery:0,detail:'توصيل مجاني'}]},
+    'جلاكسي بودز': { emoji:'🎧',img:'https://m.media-amazon.com/images/I/61VwGQqDg-L.jpg',cat:'Samsung Galaxy Buds 3 Pro',prices:[{app:'noon',price:799,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'amazon',price:849,delivery:0,detail:'توصيل مجاني — برايم'},{app:'jarir',price:899,delivery:0,detail:'توصيل مجاني'},{app:'extra',price:949,delivery:0,detail:'توصيل مجاني'}]},
+    'ساعة سامسونج': { emoji:'⌚',img:'https://m.media-amazon.com/images/I/41MwOH0C01L.jpg',cat:'Galaxy Watch 6 44mm',prices:[{app:'noon',price:849,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'amazon',price:899,delivery:0,detail:'توصيل مجاني — برايم'},{app:'jarir',price:999,delivery:0,detail:'توصيل مجاني'},{app:'extra',price:1049,delivery:0,detail:'توصيل مجاني'}]},
+    'سماعة JBL': { emoji:'🎧',img:'https://m.media-amazon.com/images/I/51E-519DwIL.jpg',cat:'سماعة بلوتوث JBL Tune 520BT',prices:[{app:'noon',price:149,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'amazon',price:159,delivery:0,detail:'توصيل مجاني — برايم'},{app:'extra',price:179,delivery:0,detail:'توصيل مجاني'},{app:'jarir',price:189,delivery:0,detail:'توصيل مجاني'}]},
+    'هايبر اكس سلكية': { emoji:'🎧',img:'https://m.media-amazon.com/images/I/71AMEEP3HLL.jpg',cat:'HyperX Cloud III سماعة قيمنق سلكية',prices:[{app:'jarir',price:299,delivery:0,detail:'توصيل مجاني'},{app:'amazon',price:349,delivery:0,detail:'توصيل مجاني — برايم'},{app:'noon',price:369,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'extra',price:429,delivery:0,detail:'توصيل مجاني'}]},
+    'هايبر اكس لاسلكية': { emoji:'🎧',img:'https://m.media-amazon.com/images/I/61+PCZ6CWxL.jpg',cat:'HyperX Cloud III S Wireless لاسلكية',prices:[{app:'amazon',price:549,delivery:0,detail:'توصيل مجاني — برايم'},{app:'noon',price:579,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'jarir',price:599,delivery:0,detail:'توصيل مجاني'},{app:'extra',price:599,delivery:0,detail:'توصيل مجاني'}]},
+    'شاحن انكر': { emoji:'🔌',img:'https://m.media-amazon.com/images/I/51kceHPfzJL.jpg',cat:'شاحن أنكر 65W USB-C',prices:[{app:'amazon',price:99,delivery:0,detail:'توصيل مجاني — برايم'},{app:'noon',price:109,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'jarir',price:119,delivery:0,detail:'توصيل مجاني'},{app:'extra',price:129,delivery:0,detail:'توصيل مجاني'}]},
+    'باور بانك': { emoji:'🔋',img:'https://m.media-amazon.com/images/I/51gU1yNeNsL.jpg',cat:'باور بانك أنكر 20000mAh',prices:[{app:'amazon',price:129,delivery:0,detail:'توصيل مجاني — برايم'},{app:'noon',price:139,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'jarir',price:159,delivery:0,detail:'توصيل مجاني'},{app:'extra',price:169,delivery:0,detail:'توصيل مجاني'}]},
+    'شاشة سامسونج': { emoji:'🖥️',img:'https://m.media-amazon.com/images/I/71XKThG3usL.jpg',cat:'شاشة Samsung 27 بوصة FHD 75Hz',prices:[{app:'amazon',price:549,delivery:0,detail:'توصيل مجاني — برايم'},{app:'noon',price:579,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'jarir',price:599,delivery:0,detail:'توصيل مجاني'},{app:'extra',price:629,delivery:0,detail:'توصيل مجاني'}]},
+    'شاشة قيمنق': { emoji:'🖥️',img:'https://m.media-amazon.com/images/I/71Fy5rkWMtL.jpg',cat:'Samsung Odyssey G5 27 بوصة 165Hz',prices:[{app:'amazon',price:849,delivery:0,detail:'توصيل مجاني — برايم'},{app:'noon',price:899,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'jarir',price:949,delivery:0,detail:'توصيل مجاني'},{app:'extra',price:999,delivery:0,detail:'توصيل مجاني'}]},
+    'تلفزيون سامسونج': { emoji:'📺',img:'https://m.media-amazon.com/images/I/81Uj1qV2JwL.jpg',cat:'Samsung 55 بوصة 4K DU8000',prices:[{app:'amazon',price:2263,delivery:0,detail:'توصيل مجاني — برايم'},{app:'noon',price:2399,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'jarir',price:2599,delivery:0,detail:'توصيل مجاني'},{app:'extra',price:2699,delivery:0,detail:'توصيل مجاني'}]},
+    'ماوس قيمنق': { emoji:'🖱️',img:'https://m.media-amazon.com/images/I/51cua+9874L.jpg',cat:'ماوس Logitech G502 HERO قيمنق',prices:[{app:'amazon',price:169,delivery:0,detail:'توصيل مجاني — برايم'},{app:'noon',price:179,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'jarir',price:199,delivery:0,detail:'توصيل مجاني'},{app:'extra',price:209,delivery:0,detail:'توصيل مجاني'}]},
+    'ماوس لاسلكي': { emoji:'🖱️',img:'https://m.media-amazon.com/images/I/612vPy6f+cL.jpg',cat:'Logitech G Pro X Superlight 2',prices:[{app:'amazon',price:449,delivery:0,detail:'توصيل مجاني — برايم'},{app:'noon',price:479,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'jarir',price:549,delivery:0,detail:'توصيل مجاني'},{app:'extra',price:579,delivery:0,detail:'توصيل مجاني'}]},
+    'كيبورد ميكانيكي': { emoji:'⌨️',img:'https://m.media-amazon.com/images/I/71bCaRRKk6L.jpg',cat:'كيبورد HyperX Alloy Origins ميكانيكي',prices:[{app:'jarir',price:249,delivery:0,detail:'توصيل مجاني'},{app:'amazon',price:269,delivery:0,detail:'توصيل مجاني — برايم'},{app:'noon',price:279,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'extra',price:299,delivery:0,detail:'توصيل مجاني'}]},
   },
   shopping: {
-    'كفر ايفون 16': {
-      emoji: '📱', img: 'https://m.media-amazon.com/images/I/61UFtgJ8hhL.jpg', cat: 'كفر ايفون 16 / 15 شفاف ضد الصدمات',
-      desc: 'كفر حماية شفاف ضد الصدمات — متوافق مع ايفون 16 و 15 — مادة TPU مرنة',
-      prices: [
-        { app: 'temu',       price: 8, delivery: 0, detail: 'توصيل مجاني — 5-12 يوم' },
-        { app: 'aliexpress', price: 12, delivery: 0, detail: 'توصيل مجاني — 7-15 يوم' },
-        { app: 'shein',      price: 15, delivery: 0, detail: 'توصيل مجاني فوق 79 ر.س — 7-14 يوم' },
-        { app: 'noon',       price: 25, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'amazon',     price: 29, delivery: 0, detail: 'توصيل مجاني — برايم' },
-      ]
-    },
-    'سماعات بلوتوث لاسلكية': {
-      emoji: '🎧', img: 'https://m.media-amazon.com/images/I/71DsXpr9X3L.jpg', cat: 'سماعات أذن لاسلكية TWS بلوتوث 5.3',
-      desc: 'سماعات بلوتوث لاسلكية TWS — بلوتوث 5.3 — علبة شحن — عزل ضوضاء — مقاومة للماء',
-      prices: [
-        { app: 'temu',       price: 15, delivery: 0, detail: 'توصيل مجاني — 5-12 يوم' },
-        { app: 'aliexpress', price: 22, delivery: 0, detail: 'توصيل مجاني — 7-15 يوم' },
-        { app: 'noon',       price: 39, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'amazon',     price: 49, delivery: 0, detail: 'توصيل مجاني — برايم' },
-      ]
-    },
-    'كيبل شحن USB-C': {
-      emoji: '🔌', img: 'https://m.media-amazon.com/images/I/71yjoB9Z27L.jpg', cat: 'كيبل شحن سريع USB-C أنكر 1 متر',
-      desc: 'كيبل USB-C شحن سريع 60W — نايلون مضفر متين — 1 متر — متوافق مع سامسونج وايفون 16',
-      prices: [
-        { app: 'temu',       price: 5, delivery: 0, detail: 'توصيل مجاني — 5-12 يوم' },
-        { app: 'aliexpress', price: 8, delivery: 0, detail: 'توصيل مجاني — 7-15 يوم' },
-        { app: 'noon',       price: 15, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'amazon',     price: 22, delivery: 0, detail: 'توصيل مجاني — برايم' },
-      ]
-    },
-    'ساعة ذكية': {
-      emoji: '⌚', img: 'https://m.media-amazon.com/images/I/61OJehPxc6L.jpg', cat: 'ساعة ذكية رياضية شاشة AMOLED',
-      desc: 'ساعة ذكية — شاشة AMOLED ملونة — قياس نبض وأكسجين ونوم — مقاومة للماء IP68',
-      prices: [
-        { app: 'temu',       price: 39, delivery: 0, detail: 'توصيل مجاني — 5-12 يوم' },
-        { app: 'aliexpress', price: 55, delivery: 0, detail: 'توصيل مجاني — 7-15 يوم' },
-        { app: 'noon',       price: 79, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'amazon',     price: 99, delivery: 0, detail: 'توصيل مجاني — برايم' },
-      ]
-    },
-    'شاحن متنقل باور بانك': {
-      emoji: '🔋', img: 'https://m.media-amazon.com/images/I/41-On37W8vL.jpg', cat: 'باور بانك 10000 مللي أمبير شحن سريع',
-      desc: 'شاحن متنقل 10000mAh — شحن سريع PD 20W — منفذين USB-C و USB-A — خفيف وصغير',
-      prices: [
-        { app: 'temu',       price: 29, delivery: 0, detail: 'توصيل مجاني — 5-12 يوم' },
-        { app: 'aliexpress', price: 35, delivery: 0, detail: 'توصيل مجاني — 7-15 يوم' },
-        { app: 'noon',       price: 55, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'amazon',     price: 69, delivery: 0, detail: 'توصيل مجاني — برايم' },
-      ]
-    },
-    'لصقة حماية شاشة': {
-      emoji: '🛡️', img: 'https://m.media-amazon.com/images/I/51JPLpsjStL.jpg', cat: 'لصقة حماية شاشة ايفون 16 / 15 زجاج',
-      desc: 'لصقة حماية شاشة زجاج مقوى 9H — مقاومة للخدش والبصمات — شفافية عالية HD',
-      prices: [
-        { app: 'temu',       price: 5, delivery: 0, detail: 'توصيل مجاني — 5-12 يوم' },
-        { app: 'aliexpress', price: 8, delivery: 0, detail: 'توصيل مجاني — 7-15 يوم' },
-        { app: 'noon',       price: 19, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'amazon',     price: 25, delivery: 0, detail: 'توصيل مجاني — برايم' },
-      ]
-    },
-    'إضاءة LED للغرفة': {
-      emoji: '💡', img: 'https://m.media-amazon.com/images/I/81I6xmr02IL.jpg', cat: 'شريط إضاءة LED RGB ريموت 5 متر',
-      desc: 'شريط LED ألوان RGB — 5 متر — ريموت تحكم — 16 لون — لاصق — للغرفة والقيمنق',
-      prices: [
-        { app: 'temu',       price: 12, delivery: 0, detail: 'توصيل مجاني — 5-12 يوم' },
-        { app: 'aliexpress', price: 18, delivery: 0, detail: 'توصيل مجاني — 7-15 يوم' },
-        { app: 'noon',       price: 35, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'amazon',     price: 45, delivery: 0, detail: 'توصيل مجاني — برايم' },
-      ]
-    },
-    'حقيبة ظهر': {
-      emoji: '🎒', img: 'https://m.media-amazon.com/images/I/81sj4yneYkL.jpg', cat: 'حقيبة ظهر لابتوب 15.6 بوصة مقاومة للماء',
-      desc: 'حقيبة ظهر مقاومة للماء — جيب لابتوب 15.6 بوصة — منفذ USB للشحن — مبطنة ومريحة',
-      prices: [
-        { app: 'temu',       price: 35, delivery: 0, detail: 'توصيل مجاني — 5-12 يوم' },
-        { app: 'aliexpress', price: 45, delivery: 0, detail: 'توصيل مجاني — 7-15 يوم' },
-        { app: 'shein',      price: 55, delivery: 0, detail: 'توصيل مجاني فوق 79 ر.س — 7-14 يوم' },
-        { app: 'noon',       price: 69, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'amazon',     price: 89, delivery: 0, detail: 'توصيل مجاني — برايم' },
-      ]
-    },
-    'شاحن جداري سريع': {
-      emoji: '🔌', img: 'https://m.media-amazon.com/images/I/614XD-PbYYL.jpg', cat: 'شاحن جداري USB-C سريع 20W PD',
-      desc: 'شاحن حائط USB-C سريع 20W — تقنية PD 3.0 — متوافق مع ايفون وسامسونج — صغير وخفيف',
-      prices: [
-        { app: 'temu',       price: 10, delivery: 0, detail: 'توصيل مجاني — 5-12 يوم' },
-        { app: 'aliexpress', price: 15, delivery: 0, detail: 'توصيل مجاني — 7-15 يوم' },
-        { app: 'noon',       price: 29, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'amazon',     price: 39, delivery: 0, detail: 'توصيل مجاني — برايم' },
-      ]
-    },
-    'سبيكر بلوتوث': {
-      emoji: '🔊', img: 'https://m.media-amazon.com/images/I/815YEkXynTL.jpg', cat: 'مكبر صوت بلوتوث محمول مقاوم للماء',
-      desc: 'سبيكر بلوتوث محمول — صوت ستيريو قوي — مقاوم للماء IPX5 — بطارية 10 ساعات',
-      prices: [
-        { app: 'temu',       price: 25, delivery: 0, detail: 'توصيل مجاني — 5-12 يوم' },
-        { app: 'aliexpress', price: 35, delivery: 0, detail: 'توصيل مجاني — 7-15 يوم' },
-        { app: 'noon',       price: 59, delivery: 0, detail: 'توصيل مجاني — إكسبرس' },
-        { app: 'amazon',     price: 79, delivery: 0, detail: 'توصيل مجاني — برايم' },
-      ]
-    },
+    'كفر ايفون 16': { emoji:'📱',img:'https://m.media-amazon.com/images/I/61UFtgJ8hhL.jpg',cat:'كفر ايفون 16 / 15 شفاف ضد الصدمات',desc:'كفر حماية شفاف ضد الصدمات — متوافق مع ايفون 16 و 15 — مادة TPU مرنة',prices:[{app:'temu',price:8,delivery:0,detail:'توصيل مجاني — 5-12 يوم'},{app:'aliexpress',price:12,delivery:0,detail:'توصيل مجاني — 7-15 يوم'},{app:'shein',price:15,delivery:0,detail:'توصيل مجاني فوق 79 ر.س — 7-14 يوم'},{app:'noon',price:25,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'amazon',price:29,delivery:0,detail:'توصيل مجاني — برايم'}]},
+    'سماعات بلوتوث لاسلكية': { emoji:'🎧',img:'https://m.media-amazon.com/images/I/71DsXpr9X3L.jpg',cat:'سماعات أذن لاسلكية TWS بلوتوث 5.3',desc:'سماعات بلوتوث لاسلكية TWS — بلوتوث 5.3 — علبة شحن — عزل ضوضاء — مقاومة للماء',prices:[{app:'temu',price:15,delivery:0,detail:'توصيل مجاني — 5-12 يوم'},{app:'aliexpress',price:22,delivery:0,detail:'توصيل مجاني — 7-15 يوم'},{app:'noon',price:39,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'amazon',price:49,delivery:0,detail:'توصيل مجاني — برايم'}]},
+    'كيبل شحن USB-C': { emoji:'🔌',img:'https://m.media-amazon.com/images/I/71yjoB9Z27L.jpg',cat:'كيبل شحن سريع USB-C 1 متر',desc:'كيبل USB-C شحن سريع 60W — نايلون مضفر متين — 1 متر — متوافق مع سامسونج وايفون 16',prices:[{app:'temu',price:5,delivery:0,detail:'توصيل مجاني — 5-12 يوم'},{app:'aliexpress',price:8,delivery:0,detail:'توصيل مجاني — 7-15 يوم'},{app:'noon',price:15,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'amazon',price:22,delivery:0,detail:'توصيل مجاني — برايم'}]},
+    'ساعة ذكية': { emoji:'⌚',img:'https://m.media-amazon.com/images/I/61OJehPxc6L.jpg',cat:'ساعة ذكية رياضية شاشة AMOLED',desc:'ساعة ذكية — شاشة AMOLED — قياس نبض وأكسجين ونوم — مقاومة للماء IP68',prices:[{app:'temu',price:39,delivery:0,detail:'توصيل مجاني — 5-12 يوم'},{app:'aliexpress',price:55,delivery:0,detail:'توصيل مجاني — 7-15 يوم'},{app:'noon',price:79,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'amazon',price:99,delivery:0,detail:'توصيل مجاني — برايم'}]},
+    'شاحن متنقل باور بانك': { emoji:'🔋',img:'https://m.media-amazon.com/images/I/41-On37W8vL.jpg',cat:'باور بانك 10000 مللي أمبير شحن سريع',desc:'شاحن متنقل 10000mAh — شحن سريع PD 20W — منفذين USB-C و USB-A',prices:[{app:'temu',price:29,delivery:0,detail:'توصيل مجاني — 5-12 يوم'},{app:'aliexpress',price:35,delivery:0,detail:'توصيل مجاني — 7-15 يوم'},{app:'noon',price:55,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'amazon',price:69,delivery:0,detail:'توصيل مجاني — برايم'}]},
+    'لصقة حماية شاشة': { emoji:'🛡️',img:'https://m.media-amazon.com/images/I/51JPLpsjStL.jpg',cat:'لصقة حماية شاشة ايفون زجاج مقوى',desc:'لصقة حماية شاشة زجاج مقوى 9H — مقاومة للخدش والبصمات — شفافية عالية HD',prices:[{app:'temu',price:5,delivery:0,detail:'توصيل مجاني — 5-12 يوم'},{app:'aliexpress',price:8,delivery:0,detail:'توصيل مجاني — 7-15 يوم'},{app:'noon',price:19,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'amazon',price:25,delivery:0,detail:'توصيل مجاني — برايم'}]},
+    'إضاءة LED للغرفة': { emoji:'💡',img:'https://m.media-amazon.com/images/I/81I6xmr02IL.jpg',cat:'شريط إضاءة LED RGB ريموت 5 متر',desc:'شريط LED ألوان RGB — 5 متر — ريموت تحكم — 16 لون — لاصق — للغرفة والقيمنق',prices:[{app:'temu',price:12,delivery:0,detail:'توصيل مجاني — 5-12 يوم'},{app:'aliexpress',price:18,delivery:0,detail:'توصيل مجاني — 7-15 يوم'},{app:'noon',price:35,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'amazon',price:45,delivery:0,detail:'توصيل مجاني — برايم'}]},
+    'حقيبة ظهر': { emoji:'🎒',img:'https://m.media-amazon.com/images/I/81sj4yneYkL.jpg',cat:'حقيبة ظهر لابتوب 15.6 مقاومة للماء',desc:'حقيبة ظهر مقاومة للماء — جيب لابتوب 15.6 بوصة — منفذ USB للشحن',prices:[{app:'temu',price:35,delivery:0,detail:'توصيل مجاني — 5-12 يوم'},{app:'aliexpress',price:45,delivery:0,detail:'توصيل مجاني — 7-15 يوم'},{app:'shein',price:55,delivery:0,detail:'توصيل مجاني فوق 79 ر.س — 7-14 يوم'},{app:'noon',price:69,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'amazon',price:89,delivery:0,detail:'توصيل مجاني — برايم'}]},
+    'شاحن جداري سريع': { emoji:'🔌',img:'https://m.media-amazon.com/images/I/614XD-PbYYL.jpg',cat:'شاحن جداري USB-C سريع 20W PD',desc:'شاحن حائط USB-C سريع 20W — تقنية PD 3.0 — متوافق مع ايفون وسامسونج',prices:[{app:'temu',price:10,delivery:0,detail:'توصيل مجاني — 5-12 يوم'},{app:'aliexpress',price:15,delivery:0,detail:'توصيل مجاني — 7-15 يوم'},{app:'noon',price:29,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'amazon',price:39,delivery:0,detail:'توصيل مجاني — برايم'}]},
+    'سبيكر بلوتوث': { emoji:'🔊',img:'https://m.media-amazon.com/images/I/815YEkXynTL.jpg',cat:'مكبر صوت بلوتوث محمول مقاوم للماء',desc:'سبيكر بلوتوث محمول — صوت ستيريو قوي — مقاوم للماء IPX5 — بطارية 10 ساعات',prices:[{app:'temu',price:25,delivery:0,detail:'توصيل مجاني — 5-12 يوم'},{app:'aliexpress',price:35,delivery:0,detail:'توصيل مجاني — 7-15 يوم'},{app:'noon',price:59,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'amazon',price:79,delivery:0,detail:'توصيل مجاني — برايم'}]},
+    'ماوس لاسلكي صغير': { emoji:'🖱️',img:'https://m.media-amazon.com/images/I/51cua+9874L.jpg',cat:'ماوس لاسلكي صغير صامت USB',desc:'ماوس لاسلكي خفيف — كليك صامت — USB ريسيفر — بطارية طويلة — للابتوب',prices:[{app:'temu',price:12,delivery:0,detail:'توصيل مجاني — 5-12 يوم'},{app:'aliexpress',price:18,delivery:0,detail:'توصيل مجاني — 7-15 يوم'},{app:'noon',price:29,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'amazon',price:39,delivery:0,detail:'توصيل مجاني — برايم'}]},
+    'ستاند جوال': { emoji:'📱',img:'https://m.media-amazon.com/images/I/51qLZXoOPIL.jpg',cat:'حامل جوال للمكتب قابل للتعديل',desc:'حامل جوال مكتبي — قابل لتعديل الزاوية — ألمنيوم متين — متوافق مع كل الأجهزة',prices:[{app:'temu',price:8,delivery:0,detail:'توصيل مجاني — 5-12 يوم'},{app:'aliexpress',price:12,delivery:0,detail:'توصيل مجاني — 7-15 يوم'},{app:'noon',price:22,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'amazon',price:29,delivery:0,detail:'توصيل مجاني — برايم'}]},
+    'أوزان رياضية': { emoji:'💪',img:'https://m.media-amazon.com/images/I/71Jlx5LGknL.jpg',cat:'دمبلز قابلة للتعديل 20 كيلو',desc:'طقم أوزان دمبلز 20 كيلو — قابلة للتعديل — حديد مطلي — قبضة مريحة',prices:[{app:'temu',price:69,delivery:0,detail:'توصيل مجاني — 5-12 يوم'},{app:'aliexpress',price:85,delivery:0,detail:'توصيل مجاني — 7-15 يوم'},{app:'noon',price:119,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'amazon',price:149,delivery:0,detail:'توصيل مجاني — برايم'}]},
+    'منظم كيابل': { emoji:'🔗',img:'https://m.media-amazon.com/images/I/61aTgcJ8SQL.jpg',cat:'منظم كيابل مكتبي سيليكون 5 فتحات',desc:'منظم كيابل مكتبي — سيليكون ناعم — 5 فتحات — لاصق — يناسب كل الكيابل',prices:[{app:'temu',price:5,delivery:0,detail:'توصيل مجاني — 5-12 يوم'},{app:'aliexpress',price:8,delivery:0,detail:'توصيل مجاني — 7-15 يوم'},{app:'noon',price:15,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'amazon',price:19,delivery:0,detail:'توصيل مجاني — برايم'}]},
+    'ميكروفون USB': { emoji:'🎙️',img:'https://m.media-amazon.com/images/I/71s3FGpTURL.jpg',cat:'ميكروفون USB مكثف للقيمنق والبث',desc:'ميكروفون USB مكثف — صوت احترافي — فلتر ضوضاء — ستاند معدني — للقيمنق والبودكاست',prices:[{app:'temu',price:35,delivery:0,detail:'توصيل مجاني — 5-12 يوم'},{app:'aliexpress',price:49,delivery:0,detail:'توصيل مجاني — 7-15 يوم'},{app:'noon',price:79,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'amazon',price:99,delivery:0,detail:'توصيل مجاني — برايم'}]},
+    'حامل لابتوب': { emoji:'💻',img:'https://m.media-amazon.com/images/I/61bVTRVfJbL.jpg',cat:'ستاند لابتوب ألمنيوم قابل للطي',desc:'حامل لابتوب ألمنيوم — قابل للطي — 6 مستويات ارتفاع — خفيف ومتين',prices:[{app:'temu',price:25,delivery:0,detail:'توصيل مجاني — 5-12 يوم'},{app:'aliexpress',price:35,delivery:0,detail:'توصيل مجاني — 7-15 يوم'},{app:'noon',price:55,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'amazon',price:69,delivery:0,detail:'توصيل مجاني — برايم'}]},
+    'ماوس باد قيمنق': { emoji:'🖱️',img:'https://m.media-amazon.com/images/I/71Y9C+MxSFL.jpg',cat:'ماوس باد قيمنق كبير 80×30 سم RGB',desc:'ماوس باد كبير — إضاءة RGB — سطح ناعم — قاعدة مطاطية مانعة للانزلاق',prices:[{app:'temu',price:19,delivery:0,detail:'توصيل مجاني — 5-12 يوم'},{app:'aliexpress',price:29,delivery:0,detail:'توصيل مجاني — 7-15 يوم'},{app:'noon',price:49,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'amazon',price:65,delivery:0,detail:'توصيل مجاني — برايم'}]},
+    'كاميرا ويب': { emoji:'📷',img:'https://m.media-amazon.com/images/I/61xr5hNDH8L.jpg',cat:'كاميرا ويب 1080P Full HD مع ميكروفون',desc:'كاميرا ويب 1080P — ميكروفون مدمج — أوتو فوكس — USB — للزوم والبث',prices:[{app:'temu',price:29,delivery:0,detail:'توصيل مجاني — 5-12 يوم'},{app:'aliexpress',price:39,delivery:0,detail:'توصيل مجاني — 7-15 يوم'},{app:'noon',price:59,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'amazon',price:79,delivery:0,detail:'توصيل مجاني — برايم'}]},
+    'نظارة بلو لايت': { emoji:'👓',img:'https://m.media-amazon.com/images/I/51Z-Q-g1t4L.jpg',cat:'نظارة حماية من الأشعة الزرقاء',desc:'نظارة بلو لايت — حماية العيون من الشاشات — خفيفة ومريحة — بدون درجة',prices:[{app:'temu',price:10,delivery:0,detail:'توصيل مجاني — 5-12 يوم'},{app:'aliexpress',price:15,delivery:0,detail:'توصيل مجاني — 7-15 يوم'},{app:'shein',price:19,delivery:0,detail:'توصيل مجاني فوق 79 ر.س — 7-14 يوم'},{app:'noon',price:29,delivery:0,detail:'توصيل مجاني — إكسبرس'},{app:'amazon',price:39,delivery:0,detail:'توصيل مجاني — برايم'}]},
   }
 };
 
 const SUGGESTIONS = {
-  restaurants: ['بروستد البيك', 'بيج ماك', 'ماايتي زنجر', 'وابر', 'شاورما دجاج', 'بيتزا بيبروني', 'برجر هرفي', 'ساندوتش كودو', 'فلافل', 'مشاوي مشكلة', 'كريب دجاج', 'شريمب البيك'],
-  grocery: ['بصل', 'طماطم', 'حليب', 'بيض', 'أرز', 'ماء', 'دجاج', 'زيت', 'سكر', 'تونة', 'جبن'],
-  products: ['ايفون 16 برو ماكس', 'ايفون 16', 'سامسونج S24 الترا', 'ايباد اير', 'ماك بوك اير', 'بلايستيشن 5', 'اكس بوكس', 'نينتندو سويتش', 'ايربودز برو', 'ابل واتش الترا', 'جلاكسي بودز', 'تلفزيون سامسونج', 'شاشة قيمنق', 'ماوس قيمنق', 'كيبورد ميكانيكي', 'باور بانك', 'هايبر اكس سلكية'],
-  shopping: ['كفر ايفون 16', 'سماعات بلوتوث لاسلكية', 'كيبل شحن USB-C', 'ساعة ذكية', 'شاحن متنقل باور بانك', 'لصقة حماية شاشة', 'إضاءة LED للغرفة', 'حقيبة ظهر', 'شاحن جداري سريع', 'سبيكر بلوتوث'],
+  restaurants: ['بروستد البيك','بيج ماك','ماايتي زنجر','وابر','شاورما دجاج','كبسة دجاج','بيتزا بيبروني','بوكيت كنتاكي','ساندوتش كودو','مندي لحم','فلافل','مشاوي مشكلة','كريب دجاج','صب واي','ماك ناجتس','شريمب البيك'],
+  grocery: ['بصل','طماطم','بطاطس','حليب','بيض','أرز','دجاج','لحم مفروم','سكر','زيت','ماء','خبز','جبن','تونة','بيبسي','موز','تفاح','صابون غسيل','مناديل'],
+  products: ['ايفون 16 برو ماكس','ايفون 16','سامسونج S24 الترا','ايباد اير','ماك بوك اير','بلايستيشن 5','اكس بوكس','نينتندو سويتش','ايربودز برو','ابل واتش الترا','جلاكسي بودز','تلفزيون سامسونج','شاشة قيمنق','ماوس قيمنق','كيبورد ميكانيكي','باور بانك','سماعة JBL','ماك بوك برو'],
+  shopping: ['كفر ايفون 16','سماعات بلوتوث لاسلكية','كيبل شحن USB-C','ساعة ذكية','شاحن متنقل باور بانك','لصقة حماية شاشة','إضاءة LED للغرفة','حقيبة ظهر','سبيكر بلوتوث','ميكروفون USB','ماوس باد قيمنق','نظارة بلو لايت','كاميرا ويب','حامل لابتوب','أوزان رياضية','ستاند جوال'],
 };
 
+// STATE
 let currentTab = 'restaurants';
+let currentPage = 'search';
 const content = document.getElementById('content');
 const searchInput = document.getElementById('searchInput');
+const heroEl = document.querySelector('.hero');
 
+// BOTTOM NAV
+document.querySelector('.bottom-nav').addEventListener('click', e => {
+  const item = e.target.closest('.nav-item');
+  if (!item) return;
+  const page = item.dataset.page;
+  if (page === currentPage) return;
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  item.classList.add('active');
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  currentPage = page;
+  // Show/hide hero + tabs
+  heroEl.style.display = page === 'search' ? '' : 'none';
+  if (page === 'deals') renderDeals();
+  window.scrollTo(0, 0);
+});
+
+// TABS
 document.getElementById('tabs').addEventListener('click', e => {
   const tab = e.target.closest('.tab');
   if (!tab) return;
@@ -1107,6 +796,7 @@ document.getElementById('tabs').addEventListener('click', e => {
   renderEmpty();
 });
 
+// SEARCH
 let searchTimer;
 searchInput.addEventListener('input', () => {
   clearTimeout(searchTimer);
@@ -1114,28 +804,26 @@ searchInput.addEventListener('input', () => {
     const q = searchInput.value.trim();
     if (!q) { renderEmpty(); return; }
     renderLoading();
-    setTimeout(() => renderResults(q), 400);
-  }, 300);
+    setTimeout(() => renderResults(q), 350);
+  }, 250);
 });
 
 function renderEmpty() {
   const sugs = SUGGESTIONS[currentTab];
-  const labels = { restaurants: 'جرّب تبحث عن وجبة', grocery: 'جرّب تبحث عن صنف', products: 'جرّب تبحث عن منتج', shopping: 'جرّب تبحث عن منتج' };
+  const labels = { restaurants: 'جرّب تبحث عن وجبة 🍔', grocery: 'جرّب تبحث عن صنف 🥬', products: 'جرّب تبحث عن منتج 📱', shopping: 'جرّب تبحث عن منتج 🛍️' };
   content.innerHTML = `
     <div class="empty-state fade-in">
       <div class="empty-icon">💰</div>
       <div class="empty-title">وفّر فلوسك!</div>
       <div class="empty-sub">${labels[currentTab]}</div>
-      <div class="suggestions">
-        ${sugs.map(s => `<button class="suggestion" onclick="doSearch('${s}')">${s}</button>`).join('')}
-      </div>
+      <div class="suggestions">${sugs.map(s => `<button class="suggestion" onclick="doSearch('${s}')">${s}</button>`).join('')}</div>
     </div>`;
 }
 
 function doSearch(q) {
   searchInput.value = q;
   renderLoading();
-  setTimeout(() => renderResults(q), 400);
+  setTimeout(() => renderResults(q), 350);
 }
 
 function renderLoading() {
@@ -1146,10 +834,7 @@ function findMatches(query) {
   const data = DATA[currentTab];
   const q = query.trim();
   const matches = [];
-
-  // exact match first
   if (data[q]) return [{ matchName: q, ...data[q] }];
-
   for (const [name, item] of Object.entries(data)) {
     const ql = q.toLowerCase();
     if (name.includes(q) || q.includes(name) || item.cat.toLowerCase().includes(ql)
@@ -1163,33 +848,21 @@ function findMatches(query) {
 
 function renderResults(query) {
   const matches = findMatches(query);
-
   if (matches.length === 0) {
     content.innerHTML = `
       <div class="empty-state fade-in">
         <div class="empty-icon">🔍</div>
         <div class="empty-title">ما لقينا "${query}"</div>
         <div class="empty-sub">جرّب كلمة ثانية</div>
-        <div class="suggestions">
-          ${SUGGESTIONS[currentTab].map(s => `<button class="suggestion" onclick="doSearch('${s}')">${s}</button>`).join('')}
-        </div>
+        <div class="suggestions">${SUGGESTIONS[currentTab].map(s => `<button class="suggestion" onclick="doSearch('${s}')">${s}</button>`).join('')}</div>
       </div>`;
     return;
   }
-
-  if (matches.length === 1) {
-    renderSingle(matches[0]);
-    return;
-  }
-
-  // Multiple matches — product grid
-  let html = `<div class="fade-in"><div class="multi-title">🔎 ${matches.length} نتيجة لـ "${query}"</div>`;
-  html += `<div class="product-grid">`;
+  if (matches.length === 1) { renderSingle(matches[0]); return; }
+  let html = `<div class="fade-in"><div class="multi-title">🔎 ${matches.length} نتيجة لـ "${query}"</div><div class="product-grid">`;
   matches.forEach(m => {
     const cheapest = Math.min(...m.prices.map(p => p.price + p.delivery));
-    const pickImg = m.img
-      ? `<img src="${m.img}" alt="${m.matchName}" onerror="this.style.display='none';this.parentElement.textContent='${m.emoji}'">`
-      : m.emoji;
+    const pickImg = m.img ? `<img src="${m.img}" alt="${m.matchName}" onerror="this.style.display='none';this.parentElement.textContent='${m.emoji}'">` : m.emoji;
     html += `<div class="product-pick" onclick="doSearch('${m.matchName}')">
       <div class="pick-icon">${pickImg}</div>
       ${m.restaurant ? `<div class="pick-restaurant">${m.restaurant}</div>` : ''}
@@ -1207,67 +880,96 @@ function renderSingle(match) {
   const cheapest = sorted[0].price + sorted[0].delivery;
   const expensive = sorted[sorted.length - 1].price + sorted[sorted.length - 1].delivery;
   const saving = expensive - cheapest;
-
   let html = `<div class="fade-in">`;
-
-  const imgHtml = match.img
-    ? `<img src="${match.img}" alt="${match.matchName}" onerror="this.style.display='none';this.parentElement.textContent='${match.emoji}'">`
-    : match.emoji;
-
-  html += `<div class="result-header" style="padding:0 16px;">
-    <div class="result-product-img">${imgHtml}</div>
-    <div>
-      ${match.restaurant ? `<div class="result-restaurant">${match.restaurant}</div>` : ''}
-      <div class="result-product-name">${match.matchName}</div>
-      <div class="result-product-cat">${match.cat}</div>
-    </div>
-  </div>`;
-
-  if (match.desc) {
-    html += `<div class="result-desc">📋 ${match.desc}</div>`;
-  }
-
+  const imgHtml = match.img ? `<img src="${match.img}" alt="${match.matchName}" onerror="this.style.display='none';this.parentElement.textContent='${match.emoji}'">` : match.emoji;
+  html += `<div class="result-header" style="padding:0 16px;"><div class="result-product-img">${imgHtml}</div><div>
+    ${match.restaurant ? `<div class="result-restaurant">${match.restaurant}</div>` : ''}
+    <div class="result-product-name">${match.matchName}</div>
+    <div class="result-product-cat">${match.cat}</div></div></div>`;
+  if (match.desc) html += `<div class="result-desc">📋 ${match.desc}</div>`;
   if (saving > 0) {
-    html += `<div class="savings-banner">
-      <div class="savings-icon">💸</div>
-      <div>
-        <div class="savings-text">وفّر ${saving < 1 ? saving.toFixed(2) : saving} ر.س</div>
-        <div class="savings-sub">الفرق بين الأرخص والأغلى</div>
-      </div>
-    </div>`;
+    html += `<div class="savings-banner"><div class="savings-icon">💸</div><div>
+      <div class="savings-text">وفّر ${saving < 1 ? saving.toFixed(2) : saving} ر.س</div>
+      <div class="savings-sub">الفرق بين الأرخص والأغلى</div></div></div>`;
   }
-
   html += `<div class="results">`;
-
   sorted.forEach((item, i) => {
     const app = APPS[item.app];
     const total = item.price + item.delivery;
     const isCheap = i === 0;
     const diff = total - cheapest;
-
     html += `<div class="price-card ${isCheap ? 'cheapest' : ''} fade-in" style="animation-delay:${i * 0.08}s">
       ${isCheap ? '<div class="cheapest-badge">الأرخص ✓</div>' : ''}
       <div class="app-logo" style="background:${app.color}">${app.letter}</div>
-      <div class="app-info">
-        <div class="app-name">${app.name}</div>
-        <div class="app-detail">${item.detail}${item.delivery > 0 ? ` · توصيل ${item.delivery} ر.س` : ' · توصيل مجاني'}</div>
-      </div>
-      <div class="app-price">
-        <div class="price-main">${total < 10 ? total.toFixed(2) : total} <span class="price-unit">ر.س</span></div>
-        ${isCheap ? '<div class="price-save">أفضل سعر</div>' : diff > 0 ? `<div style="font-size:11px;color:var(--red)">+${diff < 1 ? diff.toFixed(2) : diff} ر.س</div>` : ''}
-      </div>
-    </div>`;
+      <div class="app-info"><div class="app-name">${app.name}</div>
+      <div class="app-detail">${item.detail}${item.delivery > 0 ? ` · توصيل ${item.delivery} ر.س` : ''}</div></div>
+      <div class="app-price"><div class="price-main">${total < 10 ? total.toFixed(2) : total} <span class="price-unit">ر.س</span></div>
+      ${isCheap ? '<div class="price-save">أفضل سعر</div>' : diff > 0 ? `<div style="font-size:11px;color:var(--red)">+${diff < 1 ? diff.toFixed(2) : diff} ر.س</div>` : ''}</div></div>`;
   });
-
   html += `</div></div>`;
   content.innerHTML = html;
 }
 
-const demoNote = document.createElement('div');
-demoNote.style.cssText = 'text-align:center;padding:8px;font-size:11px;color:var(--text3);';
-demoNote.textContent = 'نموذج أولي — الأسعار تقريبية';
-document.querySelector('.hero').appendChild(demoNote);
+// DEALS PAGE
+function renderDeals() {
+  const dc = document.getElementById('deals-content');
+  const allDeals = [];
+  for (const [tabName, tabData] of Object.entries(DATA)) {
+    for (const [name, item] of Object.entries(tabData)) {
+      const prices = item.prices.map(p => p.price + p.delivery);
+      const min = Math.min(...prices), max = Math.max(...prices);
+      const saving = max - min;
+      if (saving > 0) {
+        const pct = Math.round((saving / max) * 100);
+        allDeals.push({ name, tab: tabName, saving, pct, min, max, ...item });
+      }
+    }
+  }
+  allDeals.sort((a, b) => b.pct - a.pct);
+  const tabLabels = { restaurants: '🍔 مطاعم', grocery: '🥬 بقالة', products: '📱 منتجات', shopping: '🛍️ تسوق' };
+  let html = '';
+  const top = allDeals.slice(0, 30);
+  let lastTab = '';
+  top.forEach((d, i) => {
+    if (d.tab !== lastTab) {
+      lastTab = d.tab;
+      html += `<div class="deal-section">${tabLabels[d.tab]}</div>`;
+    }
+    const imgHtml = d.img ? `<img src="${d.img}" alt="${d.name}" onerror="this.style.display='none';this.parentElement.textContent='${d.emoji}'">` : d.emoji;
+    html += `<div class="deal-card fade-in" style="animation-delay:${i * 0.04}s" onclick="goToDeal('${d.name}','${d.tab}')">
+      <div class="deal-img">${imgHtml}</div>
+      <div class="deal-info"><div class="deal-name">${d.name}</div><div class="deal-cat">${d.cat}</div></div>
+      <div class="deal-prices"><div class="deal-cheap">${d.min < 10 ? d.min.toFixed(2) : d.min} ر.س</div>
+      <div class="deal-save">${d.max} ر.س</div><div class="deal-pct">-${d.pct}%</div></div></div>`;
+  });
+  dc.innerHTML = html;
+}
 
+function goToDeal(name, tab) {
+  // Switch to search page
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.querySelector('.nav-item[data-page="search"]').classList.add('active');
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-search').classList.add('active');
+  heroEl.style.display = '';
+  currentPage = 'search';
+  // Switch to correct tab
+  currentTab = tab;
+  document.querySelectorAll('.tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.tab === tab);
+  });
+  // Search
+  doSearch(name);
+  window.scrollTo(0, 0);
+}
+
+// DEMO NOTE
+const demoNote = document.createElement('div');
+demoNote.className = 'demo-note';
+demoNote.textContent = 'نموذج أولي — الأسعار تقريبية';
+heroEl.appendChild(demoNote);
+
+// INIT
 renderEmpty();
 </script>
 </body>
