@@ -1,0 +1,48 @@
+name: Scrape Prices / سحب الأسعار
+
+on:
+  schedule:
+    # Run every 6 hours
+    - cron: '0 */6 * * *'
+  workflow_dispatch:  # Allow manual trigger
+
+permissions:
+  contents: write
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          pip install requests beautifulsoup4 lxml
+
+      - name: Run price scraper
+        run: |
+          cd scrapers
+          python scrape_prices.py
+        env:
+          PYTHONUNBUFFERED: '1'
+
+      - name: Check for changes
+        id: check
+        run: |
+          git diff --quiet data/prices.json || echo "changed=true" >> $GITHUB_OUTPUT
+
+      - name: Commit and push updated prices
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          git config user.name "Waffir Price Bot"
+          git config user.email "bot@waffir.app"
+          git add data/prices.json
+          git commit -m "تحديث الأسعار التلقائي - $(date -u '+%Y-%m-%d %H:%M UTC')"
+          git push
