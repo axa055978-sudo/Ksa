@@ -1,0 +1,30 @@
+{
+  "name": "وفّر — قارن الأسعار",
+  "short_name": "وفّر",
+  "description": "قارن أسعار المنتجات بين أمازون ونون وجرير واكسترا والمزيد",
+  "start_url": "/Ksa/",
+  "scope": "/Ksa/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#06060e",
+  "theme_color": "#00e5a0",
+  "dir": "rtl",
+  "lang": "ar",
+  "categories": ["shopping", "lifestyle"],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [],
+  "prefer_related_applications": false
+}

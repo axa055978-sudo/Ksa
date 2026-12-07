@@ -4,6 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>وفّر — قارن الأسعار</title>
+<meta name="description" content="قارن أسعار المنتجات بين أمازون ونون وجرير واكسترا وأكثر من ١٨ تطبيق في السعودية">
+<meta name="theme-color" content="#00e5a0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="وفّر">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta property="og:type" content="website">
+<meta property="og:title" content="وفّر — قارن الأسعار في السعودية">
+<meta property="og:description" content="قارن أسعار المنتجات والمطاعم والبقالة بين أكثر من ١٨ تطبيق — اعرف وين الأرخص!">
+<meta property="og:image" content="https://axa055978-sudo.github.io/Ksa/icon-512.png">
+<meta property="og:url" content="https://axa055978-sudo.github.io/Ksa/">
+<meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -180,6 +193,17 @@ html{scroll-behavior:smooth}
 
 /* DEMO NOTE */
 .demo-note{text-align:center;padding:8px;font-size:10px;color:var(--text3);opacity:0.6}
+.result-actions{display:flex;gap:8px;margin-right:auto;align-self:flex-start}
+.action-btn{background:var(--glass);border:1px solid var(--border);border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
+.action-btn:active{transform:scale(0.9)}
+.fav-btn.active{background:rgba(255,92,92,0.15);border-color:rgba(255,92,92,0.3)}
+.pwa-banner{position:fixed;bottom:80px;left:16px;right:16px;background:var(--surface);border:1px solid var(--accent);border-radius:var(--radius);padding:14px 18px;display:flex;align-items:center;gap:12px;z-index:999;box-shadow:var(--shadow);animation:slideUp 0.4s ease}
+.pwa-banner-icon{font-size:28px}
+.pwa-banner-text{flex:1;font-size:13px;color:var(--text)}
+.pwa-banner-text strong{display:block;font-size:14px;color:var(--accent);margin-bottom:2px}
+.pwa-banner-btn{background:var(--accent);color:#000;border:none;padding:8px 16px;border-radius:var(--radius-xs);font-family:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.pwa-banner-close{background:none;border:none;color:var(--text3);font-size:20px;cursor:pointer;padding:4px}
+@keyframes slideUp{from{transform:translateY(100px);opacity:0}to{transform:translateY(0);opacity:1}}
 </style>
 </head>
 <body>
@@ -217,36 +241,31 @@ html{scroll-behavior:smooth}
 <!-- ALERTS PAGE -->
 <div class="page" id="page-alerts">
   <div class="alerts-page">
-    <div class="alerts-icon">🔔</div>
-    <div class="alerts-title">تنبيهات الأسعار</div>
-    <div class="alerts-desc">قريباً — راح نرسلك تنبيه لما ينزل سعر أي منتج تبيه!</div>
-    <div class="alerts-features">
-      <div class="alert-feat fade-in">
-        <div class="alert-feat-icon">📉</div>
-        <div>
-          <div class="alert-feat-text">تنبيه نزول السعر</div>
-          <div class="alert-feat-sub">نعلمك لما ينزل سعر منتج تراقبه</div>
+    <div class="alerts-tabs" style="display:flex;gap:0;margin:0 16px 16px;background:var(--surface);border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--border)">
+      <button class="alerts-tab active" data-atab="favs" onclick="switchAlertTab('favs')" style="flex:1;padding:10px;background:var(--accent);color:#000;border:none;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;transition:all 0.2s">❤️ المفضلة</button>
+      <button class="alerts-tab" data-atab="alerts" onclick="switchAlertTab('alerts')" style="flex:1;padding:10px;background:transparent;color:var(--text2);border:none;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;transition:all 0.2s">🔔 التنبيهات</button>
+    </div>
+    <div id="favs-content"></div>
+    <div id="alerts-info" style="display:none">
+      <div class="alerts-icon">🔔</div>
+      <div class="alerts-title">تنبيهات الأسعار</div>
+      <div class="alerts-desc">أضف منتجات للمفضلة وراح نعلمك لما ينزل سعرها!</div>
+      <div class="alerts-features">
+        <div class="alert-feat fade-in">
+          <div class="alert-feat-icon">📉</div>
+          <div><div class="alert-feat-text">تنبيه نزول السعر</div><div class="alert-feat-sub">نعلمك لما ينزل سعر منتج تراقبه</div></div>
         </div>
-      </div>
-      <div class="alert-feat fade-in" style="animation-delay:.1s">
-        <div class="alert-feat-icon">🏷️</div>
-        <div>
-          <div class="alert-feat-text">عروض حصرية</div>
-          <div class="alert-feat-sub">كوبونات وتخفيضات خاصة فيك</div>
+        <div class="alert-feat fade-in" style="animation-delay:.1s">
+          <div class="alert-feat-icon">🏷️</div>
+          <div><div class="alert-feat-text">عروض حصرية</div><div class="alert-feat-sub">كوبونات وتخفيضات خاصة فيك</div></div>
         </div>
-      </div>
-      <div class="alert-feat fade-in" style="animation-delay:.2s">
-        <div class="alert-feat-icon">⚡</div>
-        <div>
-          <div class="alert-feat-text">فلاش سيل</div>
-          <div class="alert-feat-sub">تنبيهات فورية للعروض المحدودة</div>
+        <div class="alert-feat fade-in" style="animation-delay:.2s">
+          <div class="alert-feat-icon">⚡</div>
+          <div><div class="alert-feat-text">فلاش سيل</div><div class="alert-feat-sub">تنبيهات فورية للعروض المحدودة</div></div>
         </div>
-      </div>
-      <div class="alert-feat fade-in" style="animation-delay:.3s">
-        <div class="alert-feat-icon">📊</div>
-        <div>
-          <div class="alert-feat-text">تاريخ الأسعار</div>
-          <div class="alert-feat-sub">تابع تغير سعر أي منتج مع الوقت</div>
+        <div class="alert-feat fade-in" style="animation-delay:.3s">
+          <div class="alert-feat-icon">📊</div>
+          <div><div class="alert-feat-text">تاريخ الأسعار</div><div class="alert-feat-sub">تابع تغير سعر أي منتج مع الوقت</div></div>
         </div>
       </div>
     </div>
@@ -289,25 +308,35 @@ html{scroll-behavior:smooth}
 
 <script>
 const APPS = {
-  jahez:        { name: 'جاهز',       color: '#e74c3c', letter: 'ج' },
-  hungerstation:{ name: 'هنقرستيشن',  color: '#f39c12', letter: 'هـ' },
-  mrsool:       { name: 'مرسول',      color: '#8e44ad', letter: 'م' },
-  keeta:        { name: 'كيتا',       color: '#00b894', letter: 'ك' },
-  ninja:        { name: 'نينجا',      color: '#2ecc71', letter: 'ن' },
-  nana:         { name: 'نعناع',      color: '#27ae60', letter: 'نع' },
-  noon:         { name: 'نون',        color: '#f1c40f', letter: 'ن' },
-  amazon:       { name: 'أمازون',     color: '#ff9900', letter: 'أ' },
-  jarir:        { name: 'جرير',       color: '#c0392b', letter: 'ج' },
-  extra:        { name: 'إكسترا',     color: '#2980b9', letter: 'إ' },
-  noon_min:     { name: 'نون مينتس',  color: '#f1c40f', letter: 'نم' },
-  danube:       { name: 'الدانوب',    color: '#e74c3c', letter: 'د' },
-  aliexpress:   { name: 'علي إكسبرس', color: '#e43225', letter: 'ع' },
-  shein:        { name: 'شي إن',      color: '#222222', letter: 'ش' },
-  temu:         { name: 'تيمو',       color: '#f56e28', letter: 'ت' },
-  carrefour:    { name: 'كارفور',     color: '#1a4b8c', letter: 'كر' },
-  panda:        { name: 'بنده',       color: '#00843d', letter: 'ب' },
-  tamimi:       { name: 'التميمي',    color: '#d4001a', letter: 'تم' },
+  jahez:        { name: 'جاهز',       color: '#e74c3c', letter: 'ج', url: 'https://www.jahez.net' },
+  hungerstation:{ name: 'هنقرستيشن',  color: '#f39c12', letter: 'هـ', url: 'https://hungerstation.com' },
+  mrsool:       { name: 'مرسول',      color: '#8e44ad', letter: 'م', url: 'https://mrsool.co' },
+  keeta:        { name: 'كيتا',       color: '#00b894', letter: 'ك', url: 'https://keeta.com' },
+  ninja:        { name: 'نينجا',      color: '#2ecc71', letter: 'ن', url: 'https://www.ninjapacks.com' },
+  nana:         { name: 'نعناع',      color: '#27ae60', letter: 'نع', url: 'https://www.nfrfrna.com' },
+  noon:         { name: 'نون',        color: '#f1c40f', letter: 'ن', url: 'https://www.noon.com/saudi-ar/' },
+  amazon:       { name: 'أمازون',     color: '#ff9900', letter: 'أ', url: 'https://www.amazon.sa' },
+  jarir:        { name: 'جرير',       color: '#c0392b', letter: 'ج', url: 'https://www.jarir.com' },
+  extra:        { name: 'إكسترا',     color: '#2980b9', letter: 'إ', url: 'https://www.extra.com/ar-sa/' },
+  noon_min:     { name: 'نون مينتس',  color: '#f1c40f', letter: 'نم', url: 'https://www.noon.com/saudi-ar/' },
+  danube:       { name: 'الدانوب',    color: '#e74c3c', letter: 'د', url: 'https://www.danube.sa' },
+  aliexpress:   { name: 'علي إكسبرس', color: '#e43225', letter: 'ع', url: 'https://ar.aliexpress.com' },
+  shein:        { name: 'شي إن',      color: '#222222', letter: 'ش', url: 'https://ar.shein.com' },
+  temu:         { name: 'تيمو',       color: '#f56e28', letter: 'ت', url: 'https://www.temu.com' },
+  carrefour:    { name: 'كارفور',     color: '#1a4b8c', letter: 'كر', url: 'https://www.carrefourksa.com' },
+  panda:        { name: 'بنده',       color: '#00843d', letter: 'ب', url: 'https://www.bindawood.com' },
+  tamimi:       { name: 'التميمي',    color: '#d4001a', letter: 'تم', url: 'https://shop.tamimimarkets.com' },
 };
+
+// FAVORITES
+let favorites = JSON.parse(localStorage.getItem('waffir_favs') || '[]');
+function toggleFav(name, tab) {
+  const idx = favorites.findIndex(f => f.name === name && f.tab === tab);
+  if (idx > -1) favorites.splice(idx, 1); else favorites.push({ name, tab });
+  localStorage.setItem('waffir_favs', JSON.stringify(favorites));
+  return idx === -1;
+}
+function isFav(name, tab) { return favorites.some(f => f.name === name && f.tab === tab); }
 
 const DATA = {
   restaurants: {
@@ -854,6 +883,7 @@ document.querySelector('.bottom-nav').addEventListener('click', e => {
   // Show/hide hero + tabs
   heroEl.style.display = page === 'search' ? '' : 'none';
   if (page === 'deals') renderDeals();
+  if (page === 'alerts') { switchAlertTab('favs'); }
   window.scrollTo(0, 0);
 });
 
@@ -954,10 +984,15 @@ function renderSingle(match) {
   const saving = expensive - cheapest;
   let html = `<div class="fade-in">`;
   const imgHtml = match.img ? `<img src="${match.img}" alt="${match.matchName}" onerror="this.style.display='none';this.parentElement.textContent='${match.emoji}'">` : match.emoji;
+  const favActive = isFav(match.matchName, currentTab);
   html += `<div class="result-header" style="padding:0 16px;"><div class="result-product-img">${imgHtml}</div><div>
     ${match.restaurant ? `<div class="result-restaurant">${match.restaurant}</div>` : ''}
     <div class="result-product-name">${match.matchName}</div>
-    <div class="result-product-cat">${match.cat}</div></div></div>`;
+    <div class="result-product-cat">${match.cat}</div></div>
+    <div class="result-actions">
+      <button class="action-btn fav-btn ${favActive ? 'active' : ''}" onclick="event.stopPropagation();const on=toggleFav('${match.matchName.replace(/'/g,"\\'")}','${currentTab}');this.classList.toggle('active',on);this.textContent=on?'❤️':'🤍'" title="مفضلة">${favActive ? '❤️' : '🤍'}</button>
+      <button class="action-btn share-btn" onclick="event.stopPropagation();shareResult('${match.matchName.replace(/'/g,"\\'")}',${sorted[0].price + sorted[0].delivery},'${APPS[sorted[0].app].name}')" title="مشاركة">📤</button>
+    </div></div>`;
   if (match.desc) html += `<div class="result-desc">📋 ${match.desc}</div>`;
   if (saving > 0) {
     html += `<div class="savings-banner"><div class="savings-icon">💸</div><div>
@@ -970,13 +1005,14 @@ function renderSingle(match) {
     const total = item.price + item.delivery;
     const isCheap = i === 0;
     const diff = total - cheapest;
-    html += `<div class="price-card ${isCheap ? 'cheapest' : ''} fade-in" style="animation-delay:${i * 0.08}s">
+    html += `<div class="price-card ${isCheap ? 'cheapest' : ''} fade-in" style="animation-delay:${i * 0.08}s;cursor:pointer" onclick="window.open('${app.url}','_blank')">
       ${isCheap ? '<div class="cheapest-badge">الأرخص ✓</div>' : ''}
       <div class="app-logo" style="background:${app.color}">${app.letter}</div>
       <div class="app-info"><div class="app-name">${app.name}</div>
       <div class="app-detail">${item.detail}${item.delivery > 0 ? ` · توصيل ${item.delivery} ر.س` : ''}</div></div>
       <div class="app-price"><div class="price-main">${total < 10 ? total.toFixed(2) : total} <span class="price-unit">ر.س</span></div>
-      ${isCheap ? '<div class="price-save">أفضل سعر</div>' : diff > 0 ? `<div style="font-size:11px;color:var(--red)">+${diff < 1 ? diff.toFixed(2) : diff} ر.س</div>` : ''}</div></div>`;
+      ${isCheap ? '<div class="price-save">أفضل سعر</div>' : diff > 0 ? `<div style="font-size:11px;color:var(--red)">+${diff < 1 ? diff.toFixed(2) : diff} ر.س</div>` : ''}
+      <div style="font-size:10px;color:var(--accent);margin-top:2px">اذهب للمتجر ←</div></div></div>`;
   });
   html += `</div></div>`;
   content.innerHTML = html;
@@ -1035,10 +1071,87 @@ function goToDeal(name, tab) {
   window.scrollTo(0, 0);
 }
 
+// ALERT TABS & FAVORITES PAGE
+function switchAlertTab(tab) {
+  document.querySelectorAll('.alerts-tab').forEach(t => {
+    const isActive = t.dataset.atab === tab;
+    t.classList.toggle('active', isActive);
+    t.style.background = isActive ? 'var(--accent)' : 'transparent';
+    t.style.color = isActive ? '#000' : 'var(--text2)';
+  });
+  document.getElementById('favs-content').style.display = tab === 'favs' ? '' : 'none';
+  document.getElementById('alerts-info').style.display = tab === 'alerts' ? '' : 'none';
+  if (tab === 'favs') renderFavorites();
+}
+function renderFavorites() {
+  const fc = document.getElementById('favs-content');
+  if (!favorites.length) {
+    fc.innerHTML = `<div style="text-align:center;padding:40px 16px;color:var(--text3)">
+      <div style="font-size:48px;margin-bottom:12px">🤍</div>
+      <div style="font-size:16px;font-weight:700;color:var(--text2);margin-bottom:6px">ما عندك مفضلة بعد</div>
+      <div style="font-size:13px">ابحث عن منتج واضغط 🤍 عشان تضيفه هنا</div></div>`;
+    return;
+  }
+  let html = '';
+  favorites.forEach((f, i) => {
+    const tabData = DATA[f.tab];
+    if (!tabData || !tabData[f.name]) return;
+    const item = tabData[f.name];
+    const prices = item.prices.map(p => p.price + p.delivery);
+    const min = Math.min(...prices);
+    const imgHtml = item.img ? `<img src="${item.img}" alt="${f.name}" style="width:40px;height:40px;border-radius:8px;object-fit:cover" onerror="this.style.display='none'">` : `<span style="font-size:28px">${item.emoji}</span>`;
+    html += `<div class="deal-card fade-in" style="animation-delay:${i * 0.04}s;cursor:pointer" onclick="goToDeal('${f.name.replace(/'/g,"\\'")}','${f.tab}')">
+      <div class="deal-img">${imgHtml}</div>
+      <div class="deal-info"><div class="deal-name">${f.name}</div><div class="deal-cat">${item.cat}</div></div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
+        <div class="deal-cheap">${min} ر.س</div>
+        <button onclick="event.stopPropagation();toggleFav('${f.name.replace(/'/g,"\\'")}','${f.tab}');renderFavorites()" style="background:none;border:none;font-size:18px;cursor:pointer">🗑️</button>
+      </div></div>`;
+  });
+  fc.innerHTML = html;
+}
+
+// SHARE
+function shareResult(name, price, store) {
+  const text = `🔍 ${name}\nأرخص سعر: ${price} ر.س في ${store}\nقارن الأسعار في وفّر 👇\nhttps://axa055978-sudo.github.io/Ksa/`;
+  if (navigator.share) {
+    navigator.share({ title: 'وفّر — مقارنة أسعار', text }).catch(() => {});
+  } else {
+    const wa = `https://wa.me/?text=${encodeURIComponent(text)}`;
+    window.open(wa, '_blank');
+  }
+}
+
+// PWA INSTALL
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  if (!localStorage.getItem('waffir_pwa_dismissed')) showInstallBanner();
+});
+function showInstallBanner() {
+  const b = document.createElement('div');
+  b.className = 'pwa-banner';
+  b.innerHTML = `<div class="pwa-banner-icon">📲</div>
+    <div class="pwa-banner-text"><strong>حمّل وفّر كتطبيق!</strong>أضفه لشاشتك الرئيسية — بدون آب ستور</div>
+    <button class="pwa-banner-btn" id="pwa-install">تثبيت</button>
+    <button class="pwa-banner-close" id="pwa-close">✕</button>`;
+  document.body.appendChild(b);
+  document.getElementById('pwa-install').onclick = () => {
+    if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt.userChoice.then(() => { deferredPrompt = null; b.remove(); }); }
+  };
+  document.getElementById('pwa-close').onclick = () => { b.remove(); localStorage.setItem('waffir_pwa_dismissed', '1'); };
+}
+
+// SERVICE WORKER
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+
 // DEMO NOTE
 const demoNote = document.createElement('div');
 demoNote.className = 'demo-note';
-demoNote.textContent = 'نموذج أولي — الأسعار تقريبية';
+demoNote.textContent = 'الأسعار تقريبية وقد تختلف عن المتجر — آخر تحديث ديسمبر 2026';
 heroEl.appendChild(demoNote);
 
 // INIT
