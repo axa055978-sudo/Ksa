@@ -669,6 +669,26 @@
             "detail": "توصيل 25 ر.س"
           }
         ]
+      },
+      "بيض 30 حبة": {
+        "emoji": "",
+        "cat": "Eggs 30 pack",
+        "prices": []
+      },
+      "حليب المراعي 2 لتر": {
+        "emoji": "",
+        "cat": "Almarai Milk 2L",
+        "prices": []
+      },
+      "رز أبو كاس 5 كيلو": {
+        "emoji": "",
+        "cat": "Abu Kass Rice 5KG",
+        "prices": []
+      },
+      "ماء اروى 12 حبة": {
+        "emoji": "",
+        "cat": "Arwa Water 12 Pack",
+        "prices": []
       }
     },
     "restaurants": {
@@ -833,6 +853,28 @@
       "category": "grocery",
       "prices": {},
       "last_checked": "2026-12-08T10:34:48.520064+00:00"
+    },
+    "products": {
+      "ايفون 16 برو ماكس": {
+        "emoji": "",
+        "cat": "iPhone 16 Pro Max",
+        "prices": []
+      },
+      "سامسونج S25 الترا": {
+        "emoji": "",
+        "cat": "Samsung Galaxy S25 Ultra",
+        "prices": []
+      },
+      "بلايستيشن 5": {
+        "emoji": "",
+        "cat": "PlayStation 5",
+        "prices": []
+      },
+      "ايربودز برو": {
+        "emoji": "",
+        "cat": "AirPods Pro",
+        "prices": []
+      }
     }
   },
   "delivery_fees_avg": {
@@ -857,5 +899,5 @@
       "note": "حسب المسافة"
     }
   },
-  "last_updated": "2026-12-08T10:34:48.520080+00:00"
+  "last_updated": "2026-12-08T23:25:12.710934+00:00"
 }
