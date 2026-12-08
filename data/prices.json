@@ -7,19 +7,90 @@
     "note": "الأسعار من مصدر أرقام المالي السعودي — فبراير/مارس 2026"
   },
   "sources": [
-    {"name": "أرقام - أسعار المتاجر", "url": "https://www.argaam.com", "type": "verified_data", "status": "active", "note": "أسعار 15 منتج × 7 متاجر"},
-    {"name": "أرقام - تطبيقات التوصيل بقالة", "url": "https://www.argaam.com", "type": "verified_data", "status": "active", "note": "أسعار 8 منتجات × 7 تطبيقات"},
-    {"name": "أرقام - أسعار المطاعم", "url": "https://www.argaam.com", "type": "verified_data", "status": "active", "note": "أسعار 12 مطعم × 5 منصات"},
-    {"name": "Amazon SA Creators API", "url": "https://affiliate-program.amazon.sa", "type": "api", "status": "pending_signup", "note": "يحتاج تسجيل في برنامج أمازون للمسوقين"},
-    {"name": "Noon Partner API", "url": "https://noon-api-gateway.noon.partners", "type": "api", "status": "pending_signup", "note": "عبر ArabClicks"},
-    {"name": "Jarir Web", "url": "https://www.jarir.com", "type": "scraping_playwright", "status": "planned"},
-    {"name": "Extra Web", "url": "https://www.extra.com/ar-sa/", "type": "scraping_playwright", "status": "planned"},
-    {"name": "Danube Web", "url": "https://www.danube.sa", "type": "scraping_playwright", "status": "planned"},
-    {"name": "Carrefour Web", "url": "https://www.carrefourksa.com", "type": "scraping_playwright", "status": "planned"},
-    {"name": "Tamimi Web", "url": "https://shop.tamimimarkets.com", "type": "scraping_playwright", "status": "planned"},
-    {"name": "NaNa App", "url": "https://www.nfrfrna.com", "type": "scraping_playwright", "status": "planned"},
-    {"name": "HungerStation", "url": "https://hungerstation.com", "type": "proxy_required", "status": "needs_saudi_ip", "note": "يحتاج IP سعودي — جيو بلوك"},
-    {"name": "Scrape.do HungerStation", "url": "https://github.com/scrape-do/scrapedo-scrapers/tree/main/hungerstation-scraper", "type": "third_party", "status": "paid_service"}
+    {
+      "name": "أرقام - أسعار المتاجر",
+      "url": "https://www.argaam.com",
+      "type": "verified_data",
+      "status": "active",
+      "note": "أسعار 15 منتج × 7 متاجر"
+    },
+    {
+      "name": "أرقام - تطبيقات التوصيل بقالة",
+      "url": "https://www.argaam.com",
+      "type": "verified_data",
+      "status": "active",
+      "note": "أسعار 8 منتجات × 7 تطبيقات"
+    },
+    {
+      "name": "أرقام - أسعار المطاعم",
+      "url": "https://www.argaam.com",
+      "type": "verified_data",
+      "status": "active",
+      "note": "أسعار 12 مطعم × 5 منصات"
+    },
+    {
+      "name": "Amazon SA Creators API",
+      "url": "https://affiliate-program.amazon.sa",
+      "type": "api",
+      "status": "pending_signup",
+      "note": "يحتاج تسجيل في برنامج أمازون للمسوقين"
+    },
+    {
+      "name": "Noon Partner API",
+      "url": "https://noon-api-gateway.noon.partners",
+      "type": "api",
+      "status": "pending_signup",
+      "note": "عبر ArabClicks"
+    },
+    {
+      "name": "Jarir Web",
+      "url": "https://www.jarir.com",
+      "type": "scraping_playwright",
+      "status": "planned"
+    },
+    {
+      "name": "Extra Web",
+      "url": "https://www.extra.com/ar-sa/",
+      "type": "scraping_playwright",
+      "status": "planned"
+    },
+    {
+      "name": "Danube Web",
+      "url": "https://www.danube.sa",
+      "type": "scraping_playwright",
+      "status": "planned"
+    },
+    {
+      "name": "Carrefour Web",
+      "url": "https://www.carrefourksa.com",
+      "type": "scraping_playwright",
+      "status": "planned"
+    },
+    {
+      "name": "Tamimi Web",
+      "url": "https://shop.tamimimarkets.com",
+      "type": "scraping_playwright",
+      "status": "planned"
+    },
+    {
+      "name": "NaNa App",
+      "url": "https://www.nfrfrna.com",
+      "type": "scraping_playwright",
+      "status": "planned"
+    },
+    {
+      "name": "HungerStation",
+      "url": "https://hungerstation.com",
+      "type": "proxy_required",
+      "status": "needs_saudi_ip",
+      "note": "يحتاج IP سعودي — جيو بلوك"
+    },
+    {
+      "name": "Scrape.do HungerStation",
+      "url": "https://github.com/scrape-do/scrapedo-scrapers/tree/main/hungerstation-scraper",
+      "type": "third_party",
+      "status": "paid_service"
+    }
   ],
   "prices": {
     "grocery": {
@@ -27,171 +98,576 @@
         "emoji": "🥚",
         "cat": "بيض الوطنية 30 حبة كبير",
         "prices": [
-          {"app": "danube", "price": 21.50, "delivery": 0, "detail": "توصيل 20 ر.س أو مجاني فوق 100"},
-          {"app": "carrefour", "price": 22.95, "delivery": 0, "detail": "توصيل 15 ر.س"},
-          {"app": "tamimi", "price": 22.50, "delivery": 0, "detail": "توصيل 25 ر.س"},
-          {"app": "panda", "price": 23.50, "delivery": 0, "detail": "توصيل 15 ر.س"},
-          {"app": "nana", "price": 22.25, "delivery": 0, "detail": "توصيل 15 ر.س أو مجاني فوق 75"},
-          {"app": "noon_min", "price": 21.95, "delivery": 0, "detail": "توصيل سريع"}
+          {
+            "app": "danube",
+            "price": 21.5,
+            "delivery": 0,
+            "detail": "توصيل 20 ر.س أو مجاني فوق 100"
+          },
+          {
+            "app": "carrefour",
+            "price": 22.95,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س"
+          },
+          {
+            "app": "tamimi",
+            "price": 22.5,
+            "delivery": 0,
+            "detail": "توصيل 25 ر.س"
+          },
+          {
+            "app": "panda",
+            "price": 23.5,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س"
+          },
+          {
+            "app": "nana",
+            "price": 22.25,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س أو مجاني فوق 75"
+          },
+          {
+            "app": "noon_min",
+            "price": 21.95,
+            "delivery": 0,
+            "detail": "توصيل سريع"
+          }
         ]
       },
       "حليب": {
         "emoji": "🥛",
         "cat": "حليب المراعي طازج كامل الدسم 2 لتر",
         "prices": [
-          {"app": "nana", "price": 11, "delivery": 0, "detail": "توصيل 15 ر.س أو مجاني فوق 75"},
-          {"app": "danube", "price": 11, "delivery": 0, "detail": "توصيل 20 ر.س"},
-          {"app": "noon_min", "price": 11, "delivery": 0, "detail": "توصيل سريع"},
-          {"app": "carrefour", "price": 11, "delivery": 0, "detail": "توصيل 15 ر.س"},
-          {"app": "panda", "price": 11, "delivery": 0, "detail": "توصيل 15 ر.س"},
-          {"app": "tamimi", "price": 11, "delivery": 0, "detail": "توصيل 25 ر.س"}
+          {
+            "app": "nana",
+            "price": 11,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س أو مجاني فوق 75"
+          },
+          {
+            "app": "danube",
+            "price": 11,
+            "delivery": 0,
+            "detail": "توصيل 20 ر.س"
+          },
+          {
+            "app": "noon_min",
+            "price": 11,
+            "delivery": 0,
+            "detail": "توصيل سريع"
+          },
+          {
+            "app": "carrefour",
+            "price": 11,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س"
+          },
+          {
+            "app": "panda",
+            "price": 11,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س"
+          },
+          {
+            "app": "tamimi",
+            "price": 11,
+            "delivery": 0,
+            "detail": "توصيل 25 ر.س"
+          }
         ]
       },
       "حليب بودرة نيدو": {
         "emoji": "🥛",
         "cat": "نيدو حليب بودرة 1800 جرام",
         "prices": [
-          {"app": "tamimi", "price": 122.95, "delivery": 0, "detail": "توصيل 25 ر.س"},
-          {"app": "danube", "price": 124.99, "delivery": 0, "detail": "توصيل 20 ر.س"},
-          {"app": "nana", "price": 132.99, "delivery": 0, "detail": "توصيل 15 ر.س أو مجاني فوق 75"},
-          {"app": "carrefour", "price": 143.75, "delivery": 0, "detail": "توصيل 15 ر.س"},
-          {"app": "panda", "price": 149.50, "delivery": 0, "detail": "توصيل 15 ر.س"},
-          {"app": "noon_min", "price": 135.95, "delivery": 0, "detail": "توصيل سريع"}
+          {
+            "app": "tamimi",
+            "price": 122.95,
+            "delivery": 0,
+            "detail": "توصيل 25 ر.س"
+          },
+          {
+            "app": "danube",
+            "price": 124.99,
+            "delivery": 0,
+            "detail": "توصيل 20 ر.س"
+          },
+          {
+            "app": "nana",
+            "price": 132.99,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س أو مجاني فوق 75"
+          },
+          {
+            "app": "carrefour",
+            "price": 143.75,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س"
+          },
+          {
+            "app": "panda",
+            "price": 149.5,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س"
+          },
+          {
+            "app": "noon_min",
+            "price": 135.95,
+            "delivery": 0,
+            "detail": "توصيل سريع"
+          }
         ]
       },
       "دجاج": {
         "emoji": "🍗",
         "cat": "دجاج طازج كامل 1 كيلو",
         "prices": [
-          {"app": "noon_min", "price": 20.70, "delivery": 0, "detail": "توصيل سريع"},
-          {"app": "danube", "price": 21.25, "delivery": 0, "detail": "توصيل 20 ر.س"},
-          {"app": "tamimi", "price": 21.75, "delivery": 0, "detail": "توصيل 25 ر.س"},
-          {"app": "carrefour", "price": 22, "delivery": 0, "detail": "توصيل 15 ر.س"},
-          {"app": "nana", "price": 22.25, "delivery": 0, "detail": "توصيل 15 ر.س أو مجاني فوق 75"},
-          {"app": "panda", "price": 22.99, "delivery": 0, "detail": "توصيل 15 ر.س"}
+          {
+            "app": "noon_min",
+            "price": 20.7,
+            "delivery": 0,
+            "detail": "توصيل سريع"
+          },
+          {
+            "app": "danube",
+            "price": 21.25,
+            "delivery": 0,
+            "detail": "توصيل 20 ر.س"
+          },
+          {
+            "app": "tamimi",
+            "price": 21.75,
+            "delivery": 0,
+            "detail": "توصيل 25 ر.س"
+          },
+          {
+            "app": "carrefour",
+            "price": 22,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س"
+          },
+          {
+            "app": "nana",
+            "price": 22.25,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س أو مجاني فوق 75"
+          },
+          {
+            "app": "panda",
+            "price": 22.99,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س"
+          }
         ]
       },
       "زيت": {
         "emoji": "🫒",
         "cat": "زيت عافية ذرة 1.5 لتر",
         "prices": [
-          {"app": "carrefour", "price": 26.95, "delivery": 0, "detail": "توصيل 15 ر.س"},
-          {"app": "danube", "price": 27.95, "delivery": 0, "detail": "توصيل 20 ر.س"},
-          {"app": "tamimi", "price": 28.95, "delivery": 0, "detail": "توصيل 25 ر.س"},
-          {"app": "panda", "price": 28.99, "delivery": 0, "detail": "توصيل 15 ر.س"},
-          {"app": "nana", "price": 31, "delivery": 0, "detail": "توصيل 15 ر.س أو مجاني فوق 75"},
-          {"app": "noon_min", "price": 31, "delivery": 0, "detail": "توصيل سريع"}
+          {
+            "app": "carrefour",
+            "price": 26.95,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س"
+          },
+          {
+            "app": "danube",
+            "price": 27.95,
+            "delivery": 0,
+            "detail": "توصيل 20 ر.س"
+          },
+          {
+            "app": "tamimi",
+            "price": 28.95,
+            "delivery": 0,
+            "detail": "توصيل 25 ر.س"
+          },
+          {
+            "app": "panda",
+            "price": 28.99,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س"
+          },
+          {
+            "app": "nana",
+            "price": 31,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س أو مجاني فوق 75"
+          },
+          {
+            "app": "noon_min",
+            "price": 31,
+            "delivery": 0,
+            "detail": "توصيل سريع"
+          }
         ]
       },
       "قشطة": {
         "emoji": "🥛",
         "cat": "قشطة التاج 155 جرام",
         "prices": [
-          {"app": "tamimi", "price": 5.95, "delivery": 0, "detail": "توصيل 25 ر.س"},
-          {"app": "carrefour", "price": 6.25, "delivery": 0, "detail": "توصيل 15 ر.س"},
-          {"app": "danube", "price": 6.50, "delivery": 0, "detail": "توصيل 20 ر.س"},
-          {"app": "panda", "price": 6.75, "delivery": 0, "detail": "توصيل 15 ر.س"},
-          {"app": "nana", "price": 6.25, "delivery": 0, "detail": "توصيل 15 ر.س أو مجاني فوق 75"},
-          {"app": "noon_min", "price": 6.95, "delivery": 0, "detail": "توصيل سريع"}
+          {
+            "app": "tamimi",
+            "price": 5.95,
+            "delivery": 0,
+            "detail": "توصيل 25 ر.س"
+          },
+          {
+            "app": "carrefour",
+            "price": 6.25,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س"
+          },
+          {
+            "app": "danube",
+            "price": 6.5,
+            "delivery": 0,
+            "detail": "توصيل 20 ر.س"
+          },
+          {
+            "app": "panda",
+            "price": 6.75,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س"
+          },
+          {
+            "app": "nana",
+            "price": 6.25,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س أو مجاني فوق 75"
+          },
+          {
+            "app": "noon_min",
+            "price": 6.95,
+            "delivery": 0,
+            "detail": "توصيل سريع"
+          }
         ]
       },
       "لحم غنم": {
         "emoji": "🥩",
         "cat": "لحم غنم طازج 1 كيلو",
         "prices": [
-          {"app": "carrefour", "price": 99.96, "delivery": 0, "detail": "توصيل 15 ر.س"},
-          {"app": "danube", "price": 99.99, "delivery": 0, "detail": "توصيل 20 ر.س"},
-          {"app": "tamimi", "price": 99.95, "delivery": 0, "detail": "توصيل 25 ر.س"},
-          {"app": "panda", "price": 109.99, "delivery": 0, "detail": "توصيل 15 ر.س"},
-          {"app": "nana", "price": 99.95, "delivery": 0, "detail": "توصيل 15 ر.س أو مجاني فوق 75"}
+          {
+            "app": "carrefour",
+            "price": 99.96,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س"
+          },
+          {
+            "app": "danube",
+            "price": 99.99,
+            "delivery": 0,
+            "detail": "توصيل 20 ر.س"
+          },
+          {
+            "app": "tamimi",
+            "price": 99.95,
+            "delivery": 0,
+            "detail": "توصيل 25 ر.س"
+          },
+          {
+            "app": "panda",
+            "price": 109.99,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س"
+          },
+          {
+            "app": "nana",
+            "price": 99.95,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س أو مجاني فوق 75"
+          }
         ]
       },
       "أرز الوليمة": {
         "emoji": "🍚",
         "cat": "أرز الوليمة بسمتي 10 كيلو",
         "prices": [
-          {"app": "nana", "price": 97, "delivery": 0, "detail": "توصيل 15 ر.س أو مجاني فوق 75"},
-          {"app": "tamimi", "price": 97.50, "delivery": 0, "detail": "توصيل 25 ر.س"},
-          {"app": "danube", "price": 98.95, "delivery": 0, "detail": "توصيل 20 ر.س"},
-          {"app": "carrefour", "price": 98.95, "delivery": 0, "detail": "توصيل 15 ر.س"},
-          {"app": "panda", "price": 99.99, "delivery": 0, "detail": "توصيل 15 ر.س"}
+          {
+            "app": "nana",
+            "price": 97,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س أو مجاني فوق 75"
+          },
+          {
+            "app": "tamimi",
+            "price": 97.5,
+            "delivery": 0,
+            "detail": "توصيل 25 ر.س"
+          },
+          {
+            "app": "danube",
+            "price": 98.95,
+            "delivery": 0,
+            "detail": "توصيل 20 ر.س"
+          },
+          {
+            "app": "carrefour",
+            "price": 98.95,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س"
+          },
+          {
+            "app": "panda",
+            "price": 99.99,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س"
+          }
         ]
       },
       "سكر العسرة": {
         "emoji": "🍬",
         "cat": "سكر العسرة أبيض 10 كيلو",
         "prices": [
-          {"app": "tamimi", "price": 44.95, "delivery": 0, "detail": "توصيل 25 ر.س"},
-          {"app": "danube", "price": 44.99, "delivery": 0, "detail": "توصيل 20 ر.س"},
-          {"app": "panda", "price": 44.99, "delivery": 0, "detail": "توصيل 15 ر.س"},
-          {"app": "nana", "price": 44.99, "delivery": 0, "detail": "توصيل 15 ر.س أو مجاني فوق 75"},
-          {"app": "carrefour", "price": 50, "delivery": 0, "detail": "توصيل 15 ر.س"}
+          {
+            "app": "tamimi",
+            "price": 44.95,
+            "delivery": 0,
+            "detail": "توصيل 25 ر.س"
+          },
+          {
+            "app": "danube",
+            "price": 44.99,
+            "delivery": 0,
+            "detail": "توصيل 20 ر.س"
+          },
+          {
+            "app": "panda",
+            "price": 44.99,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س"
+          },
+          {
+            "app": "nana",
+            "price": 44.99,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س أو مجاني فوق 75"
+          },
+          {
+            "app": "carrefour",
+            "price": 50,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س"
+          }
         ]
       },
       "زبدة لورباك": {
         "emoji": "🧈",
         "cat": "زبدة لورباك غير مملحة 100 جرام",
         "prices": [
-          {"app": "carrefour", "price": 8.95, "delivery": 0, "detail": "توصيل 15 ر.س"},
-          {"app": "nana", "price": 8.99, "delivery": 0, "detail": "توصيل 15 ر.س أو مجاني فوق 75"},
-          {"app": "panda", "price": 9.25, "delivery": 0, "detail": "توصيل 15 ر.س"},
-          {"app": "tamimi", "price": 9.50, "delivery": 0, "detail": "توصيل 25 ر.س"},
-          {"app": "danube", "price": 9.95, "delivery": 0, "detail": "توصيل 20 ر.س"}
+          {
+            "app": "carrefour",
+            "price": 8.95,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س"
+          },
+          {
+            "app": "nana",
+            "price": 8.99,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س أو مجاني فوق 75"
+          },
+          {
+            "app": "panda",
+            "price": 9.25,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س"
+          },
+          {
+            "app": "tamimi",
+            "price": 9.5,
+            "delivery": 0,
+            "detail": "توصيل 25 ر.س"
+          },
+          {
+            "app": "danube",
+            "price": 9.95,
+            "delivery": 0,
+            "detail": "توصيل 20 ر.س"
+          }
         ]
       },
       "معجون طماطم": {
         "emoji": "🍅",
         "cat": "معجون طماطم السعودية 135 جرام",
         "prices": [
-          {"app": "tamimi", "price": 1.95, "delivery": 0, "detail": "توصيل 25 ر.س"},
-          {"app": "carrefour", "price": 2, "delivery": 0, "detail": "توصيل 15 ر.س"},
-          {"app": "panda", "price": 2.25, "delivery": 0, "detail": "توصيل 15 ر.س"},
-          {"app": "nana", "price": 2.25, "delivery": 0, "detail": "توصيل 15 ر.س أو مجاني فوق 75"},
-          {"app": "danube", "price": 3.95, "delivery": 0, "detail": "توصيل 20 ر.س"}
+          {
+            "app": "tamimi",
+            "price": 1.95,
+            "delivery": 0,
+            "detail": "توصيل 25 ر.س"
+          },
+          {
+            "app": "carrefour",
+            "price": 2,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س"
+          },
+          {
+            "app": "panda",
+            "price": 2.25,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س"
+          },
+          {
+            "app": "nana",
+            "price": 2.25,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س أو مجاني فوق 75"
+          },
+          {
+            "app": "danube",
+            "price": 3.95,
+            "delivery": 0,
+            "detail": "توصيل 20 ر.س"
+          }
         ]
       },
       "زيت زيتون الجوف": {
         "emoji": "🫒",
         "cat": "زيت زيتون الجوف بكر ممتاز 500 مل",
         "prices": [
-          {"app": "tamimi", "price": 36.95, "delivery": 0, "detail": "توصيل 25 ر.س"},
-          {"app": "danube", "price": 37, "delivery": 0, "detail": "توصيل 20 ر.س"},
-          {"app": "carrefour", "price": 37.50, "delivery": 0, "detail": "توصيل 15 ر.س"},
-          {"app": "nana", "price": 37.99, "delivery": 0, "detail": "توصيل 15 ر.س أو مجاني فوق 75"},
-          {"app": "panda", "price": 39.99, "delivery": 0, "detail": "توصيل 15 ر.س"}
+          {
+            "app": "tamimi",
+            "price": 36.95,
+            "delivery": 0,
+            "detail": "توصيل 25 ر.س"
+          },
+          {
+            "app": "danube",
+            "price": 37,
+            "delivery": 0,
+            "detail": "توصيل 20 ر.س"
+          },
+          {
+            "app": "carrefour",
+            "price": 37.5,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س"
+          },
+          {
+            "app": "nana",
+            "price": 37.99,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س أو مجاني فوق 75"
+          },
+          {
+            "app": "panda",
+            "price": 39.99,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س"
+          }
         ]
       },
       "فول سوداني قودي": {
         "emoji": "🥜",
         "cat": "فول سوداني قودي محمص ومملح 510 جرام",
         "prices": [
-          {"app": "carrefour", "price": 21.95, "delivery": 0, "detail": "توصيل 15 ر.س"},
-          {"app": "nana", "price": 21.99, "delivery": 0, "detail": "توصيل 15 ر.س أو مجاني فوق 75"},
-          {"app": "tamimi", "price": 22.95, "delivery": 0, "detail": "توصيل 25 ر.س"},
-          {"app": "danube", "price": 22.99, "delivery": 0, "detail": "توصيل 20 ر.س"},
-          {"app": "panda", "price": 22.99, "delivery": 0, "detail": "توصيل 15 ر.س"}
+          {
+            "app": "carrefour",
+            "price": 21.95,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س"
+          },
+          {
+            "app": "nana",
+            "price": 21.99,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س أو مجاني فوق 75"
+          },
+          {
+            "app": "tamimi",
+            "price": 22.95,
+            "delivery": 0,
+            "detail": "توصيل 25 ر.س"
+          },
+          {
+            "app": "danube",
+            "price": 22.99,
+            "delivery": 0,
+            "detail": "توصيل 20 ر.س"
+          },
+          {
+            "app": "panda",
+            "price": 22.99,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س"
+          }
         ]
       },
       "لبن رائب نادك": {
         "emoji": "🥛",
         "cat": "لبن رائب نادك 1.75 لتر",
         "prices": [
-          {"app": "nana", "price": 9.50, "delivery": 0, "detail": "توصيل 15 ر.س أو مجاني فوق 75"},
-          {"app": "danube", "price": 9.50, "delivery": 0, "detail": "توصيل 20 ر.س"},
-          {"app": "carrefour", "price": 9.50, "delivery": 0, "detail": "توصيل 15 ر.س"},
-          {"app": "panda", "price": 9.50, "delivery": 0, "detail": "توصيل 15 ر.س"},
-          {"app": "tamimi", "price": 9.50, "delivery": 0, "detail": "توصيل 25 ر.س"}
+          {
+            "app": "nana",
+            "price": 9.5,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س أو مجاني فوق 75"
+          },
+          {
+            "app": "danube",
+            "price": 9.5,
+            "delivery": 0,
+            "detail": "توصيل 20 ر.س"
+          },
+          {
+            "app": "carrefour",
+            "price": 9.5,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س"
+          },
+          {
+            "app": "panda",
+            "price": 9.5,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س"
+          },
+          {
+            "app": "tamimi",
+            "price": 9.5,
+            "delivery": 0,
+            "detail": "توصيل 25 ر.س"
+          }
         ]
       },
       "توست لوزين": {
         "emoji": "🍞",
         "cat": "توست لوزين أبيض 600 جرام",
         "prices": [
-          {"app": "nana", "price": 5, "delivery": 0, "detail": "توصيل 15 ر.س أو مجاني فوق 75"},
-          {"app": "danube", "price": 5, "delivery": 0, "detail": "توصيل 20 ر.س"},
-          {"app": "carrefour", "price": 5, "delivery": 0, "detail": "توصيل 15 ر.س"},
-          {"app": "panda", "price": 5, "delivery": 0, "detail": "توصيل 15 ر.س"},
-          {"app": "tamimi", "price": 5, "delivery": 0, "detail": "توصيل 25 ر.س"}
+          {
+            "app": "nana",
+            "price": 5,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س أو مجاني فوق 75"
+          },
+          {
+            "app": "danube",
+            "price": 5,
+            "delivery": 0,
+            "detail": "توصيل 20 ر.س"
+          },
+          {
+            "app": "carrefour",
+            "price": 5,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س"
+          },
+          {
+            "app": "panda",
+            "price": 5,
+            "delivery": 0,
+            "detail": "توصيل 15 ر.س"
+          },
+          {
+            "app": "tamimi",
+            "price": 5,
+            "delivery": 0,
+            "detail": "توصيل 25 ر.س"
+          }
         ]
       }
     },
@@ -201,10 +677,30 @@
         "restaurant": "ماكدونالدز",
         "cat": "وجبة بيج ماك مع بطاطس ومشروب",
         "prices": [
-          {"app": "jahez", "price": 19, "delivery": 15, "detail": "توصيل ~15 ر.س — السعر بالمطعم 19"},
-          {"app": "keeta", "price": 19, "delivery": 11.91, "detail": "توصيل ~12 ر.س — السعر بالمطعم 19"},
-          {"app": "hungerstation", "price": 19, "delivery": 15.66, "detail": "توصيل ~16 ر.س — السعر بالمطعم 19"},
-          {"app": "mrsool", "price": 19, "delivery": 0, "detail": "توصيل حسب المسافة — السعر بالمطعم 19"}
+          {
+            "app": "jahez",
+            "price": 19,
+            "delivery": 15,
+            "detail": "توصيل ~15 ر.س — السعر بالمطعم 19"
+          },
+          {
+            "app": "keeta",
+            "price": 19,
+            "delivery": 11.91,
+            "detail": "توصيل ~12 ر.س — السعر بالمطعم 19"
+          },
+          {
+            "app": "hungerstation",
+            "price": 19,
+            "delivery": 15.66,
+            "detail": "توصيل ~16 ر.س — السعر بالمطعم 19"
+          },
+          {
+            "app": "mrsool",
+            "price": 19,
+            "delivery": 0,
+            "detail": "توصيل حسب المسافة — السعر بالمطعم 19"
+          }
         ]
       },
       "بروستد البيك": {
@@ -212,10 +708,30 @@
         "restaurant": "البيك",
         "cat": "وجبة بروستد 4 قطع دجاج مع بطاطس وكول سلو",
         "prices": [
-          {"app": "jahez", "price": 22, "delivery": 15, "detail": "توصيل ~15 ر.س — السعر بالمطعم 18"},
-          {"app": "keeta", "price": 22, "delivery": 11.91, "detail": "توصيل ~12 ر.س — السعر بالمطعم 18"},
-          {"app": "hungerstation", "price": 22, "delivery": 15.66, "detail": "توصيل ~16 ر.س — السعر بالمطعم 18"},
-          {"app": "mrsool", "price": 22, "delivery": 0, "detail": "توصيل حسب المسافة — السعر بالمطعم 18"}
+          {
+            "app": "jahez",
+            "price": 22,
+            "delivery": 15,
+            "detail": "توصيل ~15 ر.س — السعر بالمطعم 18"
+          },
+          {
+            "app": "keeta",
+            "price": 22,
+            "delivery": 11.91,
+            "detail": "توصيل ~12 ر.س — السعر بالمطعم 18"
+          },
+          {
+            "app": "hungerstation",
+            "price": 22,
+            "delivery": 15.66,
+            "detail": "توصيل ~16 ر.س — السعر بالمطعم 18"
+          },
+          {
+            "app": "mrsool",
+            "price": 22,
+            "delivery": 0,
+            "detail": "توصيل حسب المسافة — السعر بالمطعم 18"
+          }
         ]
       },
       "بيتزا مارغريتا": {
@@ -223,19 +739,123 @@
         "restaurant": "دومينوز",
         "cat": "بيتزا مارغريتا وسط",
         "prices": [
-          {"app": "jahez", "price": 39, "delivery": 15, "detail": "توصيل ~15 ر.س — السعر بالمطعم 35"},
-          {"app": "keeta", "price": 39, "delivery": 11.91, "detail": "توصيل ~12 ر.س — السعر بالمطعم 35"},
-          {"app": "hungerstation", "price": 39, "delivery": 15.66, "detail": "توصيل ~16 ر.س — السعر بالمطعم 35"},
-          {"app": "mrsool", "price": 39, "delivery": 0, "detail": "توصيل حسب المسافة — السعر بالمطعم 35"}
+          {
+            "app": "jahez",
+            "price": 39,
+            "delivery": 15,
+            "detail": "توصيل ~15 ر.س — السعر بالمطعم 35"
+          },
+          {
+            "app": "keeta",
+            "price": 39,
+            "delivery": 11.91,
+            "detail": "توصيل ~12 ر.س — السعر بالمطعم 35"
+          },
+          {
+            "app": "hungerstation",
+            "price": 39,
+            "delivery": 15.66,
+            "detail": "توصيل ~16 ر.س — السعر بالمطعم 35"
+          },
+          {
+            "app": "mrsool",
+            "price": 39,
+            "delivery": 0,
+            "detail": "توصيل حسب المسافة — السعر بالمطعم 35"
+          }
         ]
       }
+    },
+    "iphone-16-pro-max": {
+      "name_ar": "ايفون 16 برو ماكس",
+      "name_en": "iPhone 16 Pro Max",
+      "category": "products",
+      "prices": {
+        "amazon": {
+          "price": 5349.0,
+          "updated": "2026-12-08T10:34:00.146994+00:00",
+          "changed": true
+        }
+      },
+      "last_checked": "2026-12-08T10:34:00.147012+00:00"
+    },
+    "samsung-s25-ultra": {
+      "name_ar": "سامسونج S25 الترا",
+      "name_en": "Samsung Galaxy S25 Ultra",
+      "category": "products",
+      "prices": {},
+      "last_checked": "2026-12-08T10:34:15.303373+00:00"
+    },
+    "ps5": {
+      "name_ar": "بلايستيشن 5",
+      "name_en": "PlayStation 5",
+      "category": "products",
+      "prices": {
+        "amazon": {
+          "price": 2529.0,
+          "updated": "2026-12-08T10:34:31.444760+00:00",
+          "changed": true
+        }
+      },
+      "last_checked": "2026-12-08T10:34:31.444779+00:00"
+    },
+    "airpods-pro": {
+      "name_ar": "ايربودز برو",
+      "name_en": "AirPods Pro",
+      "category": "products",
+      "prices": {},
+      "last_checked": "2026-12-08T10:34:46.597674+00:00"
+    },
+    "eggs-30": {
+      "name_ar": "بيض 30 حبة",
+      "name_en": "Eggs 30 pack",
+      "category": "grocery",
+      "prices": {},
+      "last_checked": "2026-12-08T10:34:47.244297+00:00"
+    },
+    "milk-almarai-2l": {
+      "name_ar": "حليب المراعي 2 لتر",
+      "name_en": "Almarai Milk 2L",
+      "category": "grocery",
+      "prices": {},
+      "last_checked": "2026-12-08T10:34:47.568653+00:00"
+    },
+    "rice-abu-kass-5kg": {
+      "name_ar": "رز أبو كاس 5 كيلو",
+      "name_en": "Abu Kass Rice 5KG",
+      "category": "grocery",
+      "prices": {},
+      "last_checked": "2026-12-08T10:34:48.266218+00:00"
+    },
+    "water-arwa-12pack": {
+      "name_ar": "ماء اروى 12 حبة",
+      "name_en": "Arwa Water 12 Pack",
+      "category": "grocery",
+      "prices": {},
+      "last_checked": "2026-12-08T10:34:48.520064+00:00"
     }
   },
   "delivery_fees_avg": {
-    "jahez": {"avg": 15, "note": "متوسط رسوم توصيل جاهز"},
-    "hungerstation": {"avg": 15.66, "note": "متوسط رسوم توصيل هنقرستيشن"},
-    "keeta": {"avg": 11.91, "note": "متوسط رسوم توصيل كيتا"},
-    "ninja": {"avg": 11.89, "note": "متوسط رسوم توصيل نينجا"},
-    "mrsool": {"avg": 0, "note": "حسب المسافة"}
-  }
+    "jahez": {
+      "avg": 15,
+      "note": "متوسط رسوم توصيل جاهز"
+    },
+    "hungerstation": {
+      "avg": 15.66,
+      "note": "متوسط رسوم توصيل هنقرستيشن"
+    },
+    "keeta": {
+      "avg": 11.91,
+      "note": "متوسط رسوم توصيل كيتا"
+    },
+    "ninja": {
+      "avg": 11.89,
+      "note": "متوسط رسوم توصيل نينجا"
+    },
+    "mrsool": {
+      "avg": 0,
+      "note": "حسب المسافة"
+    }
+  },
+  "last_updated": "2026-12-08T10:34:48.520080+00:00"
 }
