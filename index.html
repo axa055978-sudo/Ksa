@@ -216,6 +216,7 @@ html{scroll-behavior:smooth}
     <input class="search-input" id="searchInput" type="text" placeholder="ابحث عن منتج، وجبة، أو صنف..." autocomplete="off">
     <div class="search-icon">🔍</div>
   </div>
+  <div id="last-updated" class="demo-note">آخر تحديث: ٨ ديسمبر ٢٠٢٦</div>
 </div>
 
 <!-- SEARCH PAGE -->
@@ -352,37 +353,37 @@ const DATA = {
     'شريمب البيك': {
       emoji: '🍤', restaurant: 'البيك', cat: 'وجبة شريمب 7 قطع مع بطاطس',
       prices: [
-        { app: 'jahez', price: 24, delivery: 0, detail: 'توصيل 7-9 ر.س' },
-        { app: 'keeta', price: 24, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
-        { app: 'hungerstation', price: 25, delivery: 0, detail: 'توصيل 5-10 ر.س' },
-        { app: 'mrsool', price: 26, delivery: 0, detail: 'توصيل حسب المسافة' },
+        { app: 'jahez', price: 24, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 20' },
+        { app: 'keeta', price: 24, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 20' },
+        { app: 'hungerstation', price: 24, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 20' },
+        { app: 'mrsool', price: 24, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 20' },
       ]
     },
     'ناجتس البيك': {
       emoji: '🍗', restaurant: 'البيك', cat: 'وجبة ناجتس 10 قطع مع بطاطس',
       prices: [
-        { app: 'jahez', price: 17, delivery: 0, detail: 'توصيل 7-9 ر.س' },
-        { app: 'keeta', price: 17, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
-        { app: 'hungerstation', price: 18, delivery: 0, detail: 'توصيل 5-10 ر.س' },
-        { app: 'mrsool', price: 19, delivery: 0, detail: 'توصيل حسب المسافة' },
+        { app: 'jahez', price: 17, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 14' },
+        { app: 'keeta', price: 17, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 14' },
+        { app: 'hungerstation', price: 17, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 14' },
+        { app: 'mrsool', price: 17, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 14' },
       ]
     },
     'فيليه دجاج البيك': {
       emoji: '🍔', restaurant: 'البيك', cat: 'ساندوتش فيليه دجاج مع بطاطس',
       prices: [
-        { app: 'jahez', price: 21, delivery: 0, detail: 'توصيل 7-9 ر.س' },
-        { app: 'keeta', price: 21, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
-        { app: 'hungerstation', price: 22, delivery: 0, detail: 'توصيل 5-10 ر.س' },
-        { app: 'mrsool', price: 23, delivery: 0, detail: 'توصيل حسب المسافة' },
+        { app: 'jahez', price: 21, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 17' },
+        { app: 'keeta', price: 21, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 17' },
+        { app: 'hungerstation', price: 21, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 17' },
+        { app: 'mrsool', price: 21, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 17' },
       ]
     },
     'وجبة عائلية البيك': {
       emoji: '🍗', restaurant: 'البيك', cat: 'عائلية 12 قطعة بروستد + بطاطس كبير',
       prices: [
-        { app: 'jahez', price: 69, delivery: 0, detail: 'توصيل 7-9 ر.س' },
-        { app: 'keeta', price: 69, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
-        { app: 'hungerstation', price: 72, delivery: 0, detail: 'توصيل 5-10 ر.س' },
-        { app: 'mrsool', price: 75, delivery: 0, detail: 'توصيل حسب المسافة' },
+        { app: 'jahez', price: 69, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 57' },
+        { app: 'keeta', price: 69, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 57' },
+        { app: 'hungerstation', price: 69, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 57' },
+        { app: 'mrsool', price: 69, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 57' },
       ]
     },
     'بيج ماك': {
@@ -397,163 +398,163 @@ const DATA = {
     'تشيكن ماك': {
       emoji: '🍔', restaurant: 'ماكدونالدز', cat: 'وجبة تشيكن ماك ديلوكس مع بطاطس',
       prices: [
-        { app: 'jahez', price: 25, delivery: 0, detail: 'توصيل 7-9 ر.س' },
-        { app: 'keeta', price: 25, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
-        { app: 'hungerstation', price: 26, delivery: 0, detail: 'توصيل 5-10 ر.س' },
-        { app: 'mrsool', price: 27, delivery: 0, detail: 'توصيل حسب المسافة' },
+        { app: 'jahez', price: 25, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 25' },
+        { app: 'keeta', price: 25, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 25' },
+        { app: 'hungerstation', price: 25, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 25' },
+        { app: 'mrsool', price: 25, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 25' },
       ]
     },
     'ماك تشيكن': {
       emoji: '🍔', restaurant: 'ماكدونالدز', cat: 'ساندوتش ماك تشيكن',
       prices: [
-        { app: 'jahez', price: 15, delivery: 0, detail: 'توصيل 7-9 ر.س' },
-        { app: 'keeta', price: 15, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
-        { app: 'hungerstation', price: 16, delivery: 0, detail: 'توصيل 5-10 ر.س' },
-        { app: 'mrsool', price: 17, delivery: 0, detail: 'توصيل حسب المسافة' },
+        { app: 'jahez', price: 15, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 15' },
+        { app: 'keeta', price: 15, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 15' },
+        { app: 'hungerstation', price: 15, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 15' },
+        { app: 'mrsool', price: 15, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 15' },
       ]
     },
     'ماك ناجتس': {
       emoji: '🍗', restaurant: 'ماكدونالدز', cat: 'وجبة ماك ناجتس 10 قطع',
       prices: [
-        { app: 'jahez', price: 22, delivery: 0, detail: 'توصيل 7-9 ر.س' },
-        { app: 'keeta', price: 22, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
-        { app: 'hungerstation', price: 23, delivery: 0, detail: 'توصيل 5-10 ر.س' },
-        { app: 'mrsool', price: 24, delivery: 0, detail: 'توصيل حسب المسافة' },
+        { app: 'jahez', price: 22, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 22' },
+        { app: 'keeta', price: 22, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 22' },
+        { app: 'hungerstation', price: 22, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 22' },
+        { app: 'mrsool', price: 22, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 22' },
       ]
     },
     'كوارتر باوندر': {
       emoji: '🍔', restaurant: 'ماكدونالدز', cat: 'وجبة كوارتر باوندر بالجبن مع بطاطس',
       prices: [
-        { app: 'jahez', price: 29, delivery: 0, detail: 'توصيل 7-9 ر.س' },
-        { app: 'keeta', price: 29, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
-        { app: 'hungerstation', price: 30, delivery: 0, detail: 'توصيل 5-10 ر.س' },
-        { app: 'mrsool', price: 31, delivery: 0, detail: 'توصيل حسب المسافة' },
+        { app: 'jahez', price: 29, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 29' },
+        { app: 'keeta', price: 29, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 29' },
+        { app: 'hungerstation', price: 29, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 29' },
+        { app: 'mrsool', price: 29, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 29' },
       ]
     },
     'هابي ميل': {
       emoji: '🎁', restaurant: 'ماكدونالدز', cat: 'وجبة هابي ميل للأطفال مع لعبة',
       prices: [
-        { app: 'jahez', price: 18, delivery: 0, detail: 'توصيل 7-9 ر.س' },
-        { app: 'keeta', price: 18, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
-        { app: 'hungerstation', price: 19, delivery: 0, detail: 'توصيل 5-10 ر.س' },
-        { app: 'mrsool', price: 20, delivery: 0, detail: 'توصيل حسب المسافة' },
+        { app: 'jahez', price: 18, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 18' },
+        { app: 'keeta', price: 18, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 18' },
+        { app: 'hungerstation', price: 18, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 18' },
+        { app: 'mrsool', price: 18, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 18' },
       ]
     },
     'ماك فلوري': {
       emoji: '🍦', restaurant: 'ماكدونالدز', cat: 'ماك فلوري أوريو',
       prices: [
-        { app: 'jahez', price: 10, delivery: 0, detail: 'توصيل 7-9 ر.س' },
-        { app: 'keeta', price: 10, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
-        { app: 'hungerstation', price: 11, delivery: 0, detail: 'توصيل 5-10 ر.س' },
-        { app: 'mrsool', price: 12, delivery: 0, detail: 'توصيل حسب المسافة' },
+        { app: 'jahez', price: 10, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 10' },
+        { app: 'keeta', price: 10, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 10' },
+        { app: 'hungerstation', price: 10, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 10' },
+        { app: 'mrsool', price: 10, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 10' },
       ]
     },
     'فيليه فش': {
       emoji: '🐟', restaurant: 'ماكدونالدز', cat: 'وجبة فيليه أو فش مع بطاطس',
       prices: [
-        { app: 'jahez', price: 23, delivery: 0, detail: 'توصيل 7-9 ر.س' },
-        { app: 'keeta', price: 23, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
-        { app: 'hungerstation', price: 24, delivery: 0, detail: 'توصيل 5-10 ر.س' },
-        { app: 'mrsool', price: 25, delivery: 0, detail: 'توصيل حسب المسافة' },
+        { app: 'jahez', price: 23, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 23' },
+        { app: 'keeta', price: 23, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 23' },
+        { app: 'hungerstation', price: 23, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 23' },
+        { app: 'mrsool', price: 23, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 23' },
       ]
     },
     'ماايتي زنجر': {
       emoji: '🍔', restaurant: 'كنتاكي', cat: 'وجبة ماايتي زنجر مع بطاطس ومشروب',
       prices: [
-        { app: 'jahez', price: 25, delivery: 0, detail: 'توصيل 7-9 ر.س' },
-        { app: 'keeta', price: 25, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
-        { app: 'hungerstation', price: 26, delivery: 0, detail: 'توصيل 5-10 ر.س' },
-        { app: 'mrsool', price: 27, delivery: 0, detail: 'توصيل حسب المسافة' },
+        { app: 'jahez', price: 25, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 22' },
+        { app: 'keeta', price: 25, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 22' },
+        { app: 'hungerstation', price: 25, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 22' },
+        { app: 'mrsool', price: 25, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 22' },
       ]
     },
     'تويستر كنتاكي': {
       emoji: '🌯', restaurant: 'كنتاكي', cat: 'وجبة تويستر دجاج مع بطاطس',
       prices: [
-        { app: 'jahez', price: 17, delivery: 0, detail: 'توصيل 7-9 ر.س' },
-        { app: 'keeta', price: 17, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
-        { app: 'hungerstation', price: 18, delivery: 0, detail: 'توصيل 5-10 ر.س' },
-        { app: 'mrsool', price: 19, delivery: 0, detail: 'توصيل حسب المسافة' },
+        { app: 'jahez', price: 17, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 15' },
+        { app: 'keeta', price: 17, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 15' },
+        { app: 'hungerstation', price: 17, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 15' },
+        { app: 'mrsool', price: 17, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 15' },
       ]
     },
     'ستربس كنتاكي': {
       emoji: '🍗', restaurant: 'كنتاكي', cat: 'وجبة 5 قطع ستربس مع بطاطس',
       prices: [
-        { app: 'jahez', price: 22, delivery: 0, detail: 'توصيل 7-9 ر.س' },
-        { app: 'keeta', price: 22, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
-        { app: 'hungerstation', price: 23, delivery: 0, detail: 'توصيل 5-10 ر.س' },
-        { app: 'mrsool', price: 24, delivery: 0, detail: 'توصيل حسب المسافة' },
+        { app: 'jahez', price: 22, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 19' },
+        { app: 'keeta', price: 22, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 19' },
+        { app: 'hungerstation', price: 22, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 19' },
+        { app: 'mrsool', price: 22, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 19' },
       ]
     },
     'بوكيت كنتاكي': {
       emoji: '🪣', restaurant: 'كنتاكي', cat: 'بوكيت 8 قطع دجاج عائلية',
       prices: [
-        { app: 'jahez', price: 59, delivery: 0, detail: 'توصيل 7-9 ر.س' },
-        { app: 'keeta', price: 59, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
-        { app: 'hungerstation', price: 62, delivery: 0, detail: 'توصيل 5-10 ر.س' },
-        { app: 'mrsool', price: 65, delivery: 0, detail: 'توصيل حسب المسافة' },
+        { app: 'jahez', price: 59, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 51' },
+        { app: 'keeta', price: 59, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 51' },
+        { app: 'hungerstation', price: 59, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 51' },
+        { app: 'mrsool', price: 59, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 51' },
       ]
     },
     'وابر': {
       emoji: '🍔', restaurant: 'برجر كنج', cat: 'وجبة وابر لحم مع بطاطس ومشروب',
       prices: [
-        { app: 'jahez', price: 28, delivery: 0, detail: 'توصيل 7-9 ر.س' },
-        { app: 'keeta', price: 28, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
-        { app: 'hungerstation', price: 29, delivery: 0, detail: 'توصيل 5-10 ر.س' },
-        { app: 'mrsool', price: 30, delivery: 0, detail: 'توصيل حسب المسافة' },
+        { app: 'jahez', price: 28, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 24' },
+        { app: 'keeta', price: 28, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 24' },
+        { app: 'hungerstation', price: 28, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 24' },
+        { app: 'mrsool', price: 28, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 24' },
       ]
     },
     'تشيكن فرايز': {
       emoji: '🍟', restaurant: 'برجر كنج', cat: 'وجبة تشيكن فرايز مع مشروب',
       prices: [
-        { app: 'jahez', price: 20, delivery: 0, detail: 'توصيل 7-9 ر.س' },
-        { app: 'keeta', price: 20, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
-        { app: 'hungerstation', price: 21, delivery: 0, detail: 'توصيل 5-10 ر.س' },
-        { app: 'mrsool', price: 22, delivery: 0, detail: 'توصيل حسب المسافة' },
+        { app: 'jahez', price: 20, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 17' },
+        { app: 'keeta', price: 20, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 17' },
+        { app: 'hungerstation', price: 20, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 17' },
+        { app: 'mrsool', price: 20, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 17' },
       ]
     },
     'برجر هرفي': {
       emoji: '🍔', restaurant: 'هرفي', cat: 'وجبة برجر هرفي الكلاسيك',
       prices: [
-        { app: 'jahez', price: 23, delivery: 0, detail: 'توصيل 7-9 ر.س' },
-        { app: 'keeta', price: 23, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
-        { app: 'hungerstation', price: 24, delivery: 0, detail: 'توصيل 5-10 ر.س' },
-        { app: 'mrsool', price: 25, delivery: 0, detail: 'توصيل حسب المسافة' },
+        { app: 'jahez', price: 23, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 20' },
+        { app: 'keeta', price: 23, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 20' },
+        { app: 'hungerstation', price: 23, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 20' },
+        { app: 'mrsool', price: 23, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 20' },
       ]
     },
     'وجبة هرفي عائلية': {
       emoji: '🍔', restaurant: 'هرفي', cat: 'عائلية 4 برجر مع بطاطس ومشروبات',
       prices: [
-        { app: 'jahez', price: 65, delivery: 0, detail: 'توصيل 7-9 ر.س' },
-        { app: 'keeta', price: 65, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
-        { app: 'hungerstation', price: 68, delivery: 0, detail: 'توصيل 5-10 ر.س' },
-        { app: 'mrsool', price: 70, delivery: 0, detail: 'توصيل حسب المسافة' },
+        { app: 'jahez', price: 65, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 57' },
+        { app: 'keeta', price: 65, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 57' },
+        { app: 'hungerstation', price: 65, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 57' },
+        { app: 'mrsool', price: 65, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 57' },
       ]
     },
     'ساندوتش كودو': {
       emoji: '🌯', restaurant: 'كودو', cat: 'ساندوتش دجاج مشوي كودو',
       prices: [
-        { app: 'jahez', price: 22, delivery: 0, detail: 'توصيل 7-9 ر.س' },
-        { app: 'keeta', price: 22, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
-        { app: 'hungerstation', price: 23, delivery: 0, detail: 'توصيل 5-10 ر.س' },
-        { app: 'mrsool', price: 24, delivery: 0, detail: 'توصيل حسب المسافة' },
+        { app: 'jahez', price: 22, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 20' },
+        { app: 'keeta', price: 22, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 20' },
+        { app: 'hungerstation', price: 22, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 20' },
+        { app: 'mrsool', price: 22, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 20' },
       ]
     },
     'وجبة كودو': {
       emoji: '🌯', restaurant: 'كودو', cat: 'وجبة ساندوتش كودو مع بطاطس ومشروب',
       prices: [
-        { app: 'jahez', price: 32, delivery: 0, detail: 'توصيل 7-9 ر.س' },
-        { app: 'keeta', price: 32, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
-        { app: 'hungerstation', price: 33, delivery: 0, detail: 'توصيل 5-10 ر.س' },
-        { app: 'mrsool', price: 34, delivery: 0, detail: 'توصيل حسب المسافة' },
+        { app: 'jahez', price: 32, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 29' },
+        { app: 'keeta', price: 32, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 29' },
+        { app: 'hungerstation', price: 32, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 29' },
+        { app: 'mrsool', price: 32, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 29' },
       ]
     },
     'بيتزا بيبروني': {
       emoji: '🍕', restaurant: 'دومينوز', cat: 'بيتزا بيبروني وسط',
       prices: [
-        { app: 'jahez', price: 35, delivery: 0, detail: 'توصيل 7-9 ر.س' },
-        { app: 'keeta', price: 35, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
-        { app: 'hungerstation', price: 37, delivery: 0, detail: 'توصيل 5-10 ر.س' },
-        { app: 'mrsool', price: 39, delivery: 0, detail: 'توصيل حسب المسافة' },
+        { app: 'jahez', price: 35, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 32' },
+        { app: 'keeta', price: 35, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 32' },
+        { app: 'hungerstation', price: 35, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 32' },
+        { app: 'mrsool', price: 35, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 32' },
       ]
     },
     'بيتزا مارغريتا': {
@@ -568,184 +569,184 @@ const DATA = {
     'بيتزا دجاج باربكيو': {
       emoji: '🍕', restaurant: 'دومينوز', cat: 'بيتزا دجاج باربكيو وسط',
       prices: [
-        { app: 'jahez', price: 39, delivery: 0, detail: 'توصيل 7-9 ر.س' },
-        { app: 'keeta', price: 39, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
-        { app: 'hungerstation', price: 41, delivery: 0, detail: 'توصيل 5-10 ر.س' },
-        { app: 'mrsool', price: 43, delivery: 0, detail: 'توصيل حسب المسافة' },
+        { app: 'jahez', price: 39, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 35' },
+        { app: 'keeta', price: 39, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 35' },
+        { app: 'hungerstation', price: 39, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 35' },
+        { app: 'mrsool', price: 39, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 35' },
       ]
     },
     'شاورما دجاج': {
       emoji: '🌯', restaurant: 'شاورمر', cat: 'ساندوتش شاورما دجاج عربي',
       prices: [
-        { app: 'jahez', price: 12, delivery: 0, detail: 'توصيل 7-9 ر.س' },
-        { app: 'keeta', price: 12, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
-        { app: 'hungerstation', price: 13, delivery: 0, detail: 'توصيل 5-10 ر.س' },
-        { app: 'mrsool', price: 14, delivery: 0, detail: 'توصيل حسب المسافة' },
+        { app: 'jahez', price: 12, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 10' },
+        { app: 'keeta', price: 12, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 10' },
+        { app: 'hungerstation', price: 12, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 10' },
+        { app: 'mrsool', price: 12, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 10' },
       ]
     },
     'شاورما لحم': {
       emoji: '🌯', restaurant: 'شاورمر', cat: 'ساندوتش شاورما لحم عربي',
       prices: [
-        { app: 'jahez', price: 15, delivery: 0, detail: 'توصيل 7-9 ر.س' },
-        { app: 'keeta', price: 15, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
-        { app: 'hungerstation', price: 16, delivery: 0, detail: 'توصيل 5-10 ر.س' },
-        { app: 'mrsool', price: 17, delivery: 0, detail: 'توصيل حسب المسافة' },
+        { app: 'jahez', price: 15, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 13' },
+        { app: 'keeta', price: 15, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 13' },
+        { app: 'hungerstation', price: 15, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 13' },
+        { app: 'mrsool', price: 15, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 13' },
       ]
     },
     'بليت شاورما': {
       emoji: '🍖', restaurant: 'شاورمر', cat: 'بليت شاورما مشكل دجاج ولحم مع أرز',
       prices: [
-        { app: 'jahez', price: 25, delivery: 0, detail: 'توصيل 7-9 ر.س' },
-        { app: 'keeta', price: 25, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
-        { app: 'hungerstation', price: 27, delivery: 0, detail: 'توصيل 5-10 ر.س' },
-        { app: 'mrsool', price: 28, delivery: 0, detail: 'توصيل حسب المسافة' },
+        { app: 'jahez', price: 25, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 22' },
+        { app: 'keeta', price: 25, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 22' },
+        { app: 'hungerstation', price: 25, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 22' },
+        { app: 'mrsool', price: 25, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 22' },
       ]
     },
     'فلافل': {
       emoji: '🧆', restaurant: 'متنوع', cat: 'ساندوتش فلافل مع طحينة وسلطة',
       prices: [
-        { app: 'jahez', price: 10, delivery: 0, detail: 'توصيل 7-9 ر.س' },
-        { app: 'keeta', price: 10, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
-        { app: 'hungerstation', price: 11, delivery: 0, detail: 'توصيل 5-10 ر.س' },
-        { app: 'mrsool', price: 12, delivery: 0, detail: 'توصيل حسب المسافة' },
+        { app: 'jahez', price: 10, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 9' },
+        { app: 'keeta', price: 10, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 9' },
+        { app: 'hungerstation', price: 10, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 9' },
+        { app: 'mrsool', price: 10, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 9' },
       ]
     },
     'كبسة دجاج': {
       emoji: '🍚', restaurant: 'مطاعم بخاري', cat: 'كبسة دجاج ربع حبة مع أرز',
       prices: [
-        { app: 'jahez', price: 35, delivery: 0, detail: 'توصيل 7-9 ر.س' },
-        { app: 'keeta', price: 35, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
-        { app: 'hungerstation', price: 37, delivery: 0, detail: 'توصيل 5-10 ر.س' },
-        { app: 'mrsool', price: 39, delivery: 0, detail: 'توصيل حسب المسافة' },
+        { app: 'jahez', price: 35, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 30' },
+        { app: 'keeta', price: 35, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 30' },
+        { app: 'hungerstation', price: 35, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 30' },
+        { app: 'mrsool', price: 35, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 30' },
       ]
     },
     'مندي لحم': {
       emoji: '🍖', restaurant: 'مطاعم يمنية', cat: 'مندي لحم مع أرز بسمتي',
       prices: [
-        { app: 'jahez', price: 55, delivery: 0, detail: 'توصيل 7-9 ر.س' },
-        { app: 'keeta', price: 55, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
-        { app: 'hungerstation', price: 58, delivery: 0, detail: 'توصيل 5-10 ر.س' },
-        { app: 'mrsool', price: 60, delivery: 0, detail: 'توصيل حسب المسافة' },
+        { app: 'jahez', price: 55, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 48' },
+        { app: 'keeta', price: 55, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 48' },
+        { app: 'hungerstation', price: 55, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 48' },
+        { app: 'mrsool', price: 55, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 48' },
       ]
     },
     'مشاوي مشكلة': {
       emoji: '🥩', restaurant: 'متنوع', cat: 'طبق مشاوي مشكلة لحم ودجاج مع أرز',
       prices: [
-        { app: 'jahez', price: 45, delivery: 0, detail: 'توصيل 7-9 ر.س' },
-        { app: 'keeta', price: 45, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
-        { app: 'hungerstation', price: 48, delivery: 0, detail: 'توصيل 5-10 ر.س' },
-        { app: 'mrsool', price: 50, delivery: 0, detail: 'توصيل حسب المسافة' },
+        { app: 'jahez', price: 45, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 39' },
+        { app: 'keeta', price: 45, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 39' },
+        { app: 'hungerstation', price: 45, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 39' },
+        { app: 'mrsool', price: 45, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 39' },
       ]
     },
     'كريب دجاج': {
       emoji: '🌮', restaurant: 'متنوع', cat: 'كريب دجاج مع خضار وجبن',
       prices: [
-        { app: 'jahez', price: 18, delivery: 0, detail: 'توصيل 7-9 ر.س' },
-        { app: 'keeta', price: 18, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
-        { app: 'hungerstation', price: 19, delivery: 0, detail: 'توصيل 5-10 ر.س' },
-        { app: 'mrsool', price: 20, delivery: 0, detail: 'توصيل حسب المسافة' },
+        { app: 'jahez', price: 18, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 16' },
+        { app: 'keeta', price: 18, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 16' },
+        { app: 'hungerstation', price: 18, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 16' },
+        { app: 'mrsool', price: 18, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 16' },
       ]
     },
     'مقلقل لحم': {
       emoji: '🍖', restaurant: 'مطاعم شعبية', cat: 'مقلقل لحم حجازي مع خبز',
       prices: [
-        { app: 'jahez', price: 40, delivery: 0, detail: 'توصيل 7-9 ر.س' },
-        { app: 'keeta', price: 40, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
-        { app: 'hungerstation', price: 42, delivery: 0, detail: 'توصيل 5-10 ر.س' },
-        { app: 'mrsool', price: 44, delivery: 0, detail: 'توصيل حسب المسافة' },
+        { app: 'jahez', price: 40, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 35' },
+        { app: 'keeta', price: 40, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 35' },
+        { app: 'hungerstation', price: 40, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 35' },
+        { app: 'mrsool', price: 40, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 35' },
       ]
     },
     'حنيذ لحم': {
       emoji: '🍖', restaurant: 'مطاعم جنوبية', cat: 'حنيذ لحم مع أرز ومرق',
       prices: [
-        { app: 'jahez', price: 65, delivery: 0, detail: 'توصيل 7-9 ر.س' },
-        { app: 'keeta', price: 65, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
-        { app: 'hungerstation', price: 68, delivery: 0, detail: 'توصيل 5-10 ر.س' },
-        { app: 'mrsool', price: 70, delivery: 0, detail: 'توصيل حسب المسافة' },
+        { app: 'jahez', price: 65, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 57' },
+        { app: 'keeta', price: 65, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 57' },
+        { app: 'hungerstation', price: 65, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 57' },
+        { app: 'mrsool', price: 65, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 57' },
       ]
     },
     'صب واي فوت لونج': {
       emoji: '🥖', restaurant: 'صب واي', cat: 'ساندوتش فوت لونج دجاج ترياكي',
       prices: [
-        { app: 'jahez', price: 22, delivery: 0, detail: 'توصيل 7-9 ر.س' },
-        { app: 'keeta', price: 22, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
-        { app: 'hungerstation', price: 23, delivery: 0, detail: 'توصيل 5-10 ر.س' },
-        { app: 'mrsool', price: 24, delivery: 0, detail: 'توصيل حسب المسافة' },
+        { app: 'jahez', price: 22, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 20' },
+        { app: 'keeta', price: 22, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 20' },
+        { app: 'hungerstation', price: 22, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 20' },
+        { app: 'mrsool', price: 22, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 20' },
       ]
     },
     'سلطة سيزر': {
       emoji: '🥗', restaurant: 'متنوع', cat: 'سلطة سيزر دجاج مشوي',
       prices: [
-        { app: 'jahez', price: 18, delivery: 0, detail: 'توصيل 7-9 ر.س' },
-        { app: 'keeta', price: 18, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
-        { app: 'hungerstation', price: 19, delivery: 0, detail: 'توصيل 5-10 ر.س' },
-        { app: 'mrsool', price: 20, delivery: 0, detail: 'توصيل حسب المسافة' },
+        { app: 'jahez', price: 18, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 16' },
+        { app: 'keeta', price: 18, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 16' },
+        { app: 'hungerstation', price: 18, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 16' },
+        { app: 'mrsool', price: 18, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 16' },
       ]
     },
     'آيس كريم باسكن روبنز': {
       emoji: '🍦', restaurant: 'باسكن روبنز', cat: 'سكوب واحد آيس كريم',
       prices: [
-        { app: 'jahez', price: 15, delivery: 0, detail: 'توصيل 7-9 ر.س' },
-        { app: 'keeta', price: 15, delivery: 0, detail: 'توصيل مجاني على أول طلب' },
-        { app: 'hungerstation', price: 16, delivery: 0, detail: 'توصيل 5-10 ر.س' },
-        { app: 'mrsool', price: 17, delivery: 0, detail: 'توصيل حسب المسافة' },
+        { app: 'jahez', price: 15, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 12' },
+        { app: 'keeta', price: 15, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 12' },
+        { app: 'hungerstation', price: 15, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 12' },
+        { app: 'mrsool', price: 15, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 12' },
       ]
     },
-    'لاتيه ستاربكس': { emoji:'☕', restaurant:'ستاربكس', cat:'لاتيه ساخن حجم كبير Venti', prices:[{app:'jahez',price:24,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:24,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:25,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:26,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'فرابتشينو ستاربكس': { emoji:'🧋', restaurant:'ستاربكس', cat:'فرابتشينو كراميل حجم كبير Venti', prices:[{app:'jahez',price:28,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:28,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:29,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:30,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'شاي كرك': { emoji:'🍵', restaurant:'متعدد', cat:'كوب شاي كرك بالهيل', prices:[{app:'jahez',price:5,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:5,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:6,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:7,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'بروستد الطازج': { emoji:'🍗', restaurant:'الطازج', cat:'وجبة بروستد 4 قطع مع بطاطس وكولسلو', prices:[{app:'jahez',price:22,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:23,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:23,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:24,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'ساندوتش الطازج': { emoji:'🥖', restaurant:'الطازج', cat:'ساندوتش دجاج مشوي', prices:[{app:'jahez',price:14,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:14,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:15,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:16,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'معصوب': { emoji:'🍯', restaurant:'متعدد', cat:'معصوب بالموز والعسل والقشطة', prices:[{app:'jahez',price:18,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:18,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:19,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:20,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'مطبق': { emoji:'🥮', restaurant:'متعدد', cat:'مطبق جبن أو موز', prices:[{app:'jahez',price:10,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:10,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:11,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:12,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'سليق': { emoji:'🍚', restaurant:'متعدد', cat:'سليق لحم مع أرز أبيض', prices:[{app:'jahez',price:30,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:30,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:32,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:33,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'وينجز بافلو': { emoji:'🍗', restaurant:'متعدد', cat:'8 قطع وينجز بافلو حارة', prices:[{app:'jahez',price:25,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:25,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:26,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:28,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'تشيز كيك': { emoji:'🍰', restaurant:'متعدد', cat:'قطعة تشيز كيك أصلية', prices:[{app:'jahez',price:22,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:22,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:23,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:25,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'كنافة نابلسية': { emoji:'🧁', restaurant:'متعدد', cat:'كنافة نابلسية جبن 500 جرام', prices:[{app:'jahez',price:25,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:25,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:27,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:28,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'سماش برجر': { emoji:'🍔', restaurant:'متعدد', cat:'سماش برجر مزدوج مع جبن وبطاطس', prices:[{app:'jahez',price:28,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:28,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:29,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:30,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'وافل': { emoji:'🧇', restaurant:'متعدد', cat:'وافل بالنوتيلا والموز والآيس كريم', prices:[{app:'jahez',price:20,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:20,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:22,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:23,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'بان كيك': { emoji:'🥞', restaurant:'متعدد', cat:'بان كيك 3 قطع مع عسل وفراولة', prices:[{app:'jahez',price:18,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:18,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:19,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:20,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'موهيتو': { emoji:'🍹', restaurant:'متعدد', cat:'موهيتو فراولة أو توت كبير', prices:[{app:'jahez',price:16,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:16,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:17,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:18,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'كراميل لاتيه': { emoji:'☕', restaurant:'ستاربكس', cat:'كراميل لاتيه حار قراندي', prices:[{app:'jahez',price:25,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:25,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:26,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:27,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'ماتشا لاتيه': { emoji:'🍵', restaurant:'ستاربكس', cat:'ماتشا لاتيه مثلج قراندي', prices:[{app:'jahez',price:27,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:27,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:28,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:29,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'فلات وايت': { emoji:'☕', restaurant:'ستاربكس', cat:'فلات وايت حار قراندي', prices:[{app:'jahez',price:22,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:22,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:23,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:24,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'تشيز كيك': { emoji:'🍰', restaurant:'ذا تشيز كيك فاكتوري', cat:'شريحة تشيز كيك أوريجنال', prices:[{app:'jahez',price:45,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:45,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:47,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:49,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'شاورما لحم': { emoji:'🌯', restaurant:'متعدد', cat:'ساندوتش شاورما لحم عربي كبير', prices:[{app:'jahez',price:15,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:15,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:16,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:17,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'كبسة لحم': { emoji:'🍖', restaurant:'متعدد', cat:'كبسة لحم حاشي فردي', prices:[{app:'jahez',price:35,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:35,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:37,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:39,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'مشاوي لحم': { emoji:'🥩', restaurant:'متعدد', cat:'طبق مشاوي لحم مشكلة', prices:[{app:'jahez',price:55,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:55,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:57,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:59,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'برجر أنجس': { emoji:'🍔', restaurant:'متعدد', cat:'برجر أنجس بيف مع جبن شيدر', prices:[{app:'jahez',price:35,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:35,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:37,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:39,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'سلطة سيزر': { emoji:'🥗', restaurant:'متعدد', cat:'سلطة سيزر دجاج مشوي كبيرة', prices:[{app:'jahez',price:28,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:28,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:29,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:30,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'منتو': { emoji:'🥟', restaurant:'متعدد', cat:'منتو لحم بالبهارات 10 حبات', prices:[{app:'jahez',price:25,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:25,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:26,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:27,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'ستيك': { emoji:'🥩', restaurant:'متعدد', cat:'ستيك لحم ريب آي مشوي 300 جرام', prices:[{app:'jahez',price:89,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:89,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:92,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:95,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'روبيان مقلي': { emoji:'🍤', restaurant:'متعدد', cat:'روبيان مقلي مقرمش 10 قطع', prices:[{app:'jahez',price:39,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:39,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:40,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:42,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'سمك مشوي': { emoji:'🐟', restaurant:'متعدد', cat:'سمك هامور مشوي مع أرز', prices:[{app:'jahez',price:65,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:65,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:67,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:69,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'فتة حمص': { emoji:'🥣', restaurant:'متعدد', cat:'فتة حمص مع لحم وصنوبر', prices:[{app:'jahez',price:22,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:22,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:23,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:24,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'أيس كريم بابل': { emoji:'🍦', restaurant:'متعدد', cat:'آيس كريم بابل وافل مع توبنقز', prices:[{app:'jahez',price:29,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:29,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:30,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:32,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'آيس لاتيه': { emoji:'☕', restaurant:'بارنز', cat:'آيس لاتيه بارنز كبير', prices:[{app:'jahez',price:20,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:20,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:21,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:22,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'سبانش لاتيه': { emoji:'☕', restaurant:'بارنز', cat:'سبانش لاتيه بارنز حار كبير', prices:[{app:'jahez',price:22,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:22,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:23,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:24,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'تشيكن رويال': { emoji:'🍔', restaurant:'ماكدونالدز', cat:'ساندوتش تشيكن رويال ديلوكس', prices:[{app:'jahez',price:22,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:22,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:23,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:24,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'سوشي': { emoji:'🍣', restaurant:'متعدد', cat:'سوشي مكس 8 قطع سلمون وتونة', prices:[{app:'jahez',price:45,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:45,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:47,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:49,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'تاكو': { emoji:'🌮', restaurant:'متعدد', cat:'تاكو دجاج مكسيكي 3 قطع', prices:[{app:'jahez',price:25,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:25,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:26,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:27,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'باستا': { emoji:'🍝', restaurant:'متعدد', cat:'باستا ألفريدو دجاج كبير', prices:[{app:'jahez',price:32,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:32,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:33,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:35,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'سموثي': { emoji:'🥤', restaurant:'متعدد', cat:'سموثي فواكه مشكلة كبير', prices:[{app:'jahez',price:19,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:19,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:20,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:21,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'عصير برتقال': { emoji:'🍊', restaurant:'متعدد', cat:'عصير برتقال طبيعي طازج كبير', prices:[{app:'jahez',price:15,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:15,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:16,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:17,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'كنافة بالقشطة': { emoji:'🍮', restaurant:'متعدد', cat:'كنافة بالقشطة والفستق فردي', prices:[{app:'jahez',price:18,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:18,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:19,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:20,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'بسبوسة': { emoji:'🍰', restaurant:'متعدد', cat:'بسبوسة بالقشطة فردي', prices:[{app:'jahez',price:12,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:12,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:13,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:14,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'فول مدمس': { emoji:'🫘', restaurant:'متعدد', cat:'فول مدمس مع زيت زيتون وليمون', prices:[{app:'jahez',price:10,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:10,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:11,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:12,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'تميس': { emoji:'🥚', restaurant:'متعدد', cat:'تميس بيض وجبنة مع خبز', prices:[{app:'jahez',price:15,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:15,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:16,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:17,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'حمص بطحينة': { emoji:'🥣', restaurant:'متعدد', cat:'حمص بطحينة مع زيت زيتون', prices:[{app:'jahez',price:12,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:12,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:13,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:14,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'مندي دجاج': { emoji:'🍗', restaurant:'متعدد', cat:'مندي دجاج نصف فردي', prices:[{app:'jahez',price:28,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:28,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:29,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:30,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'مظبي': { emoji:'🍖', restaurant:'متعدد', cat:'مظبي لحم حنيذ فردي', prices:[{app:'jahez',price:55,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:55,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:57,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:59,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'دونات': { emoji:'🍩', restaurant:'دانكن', cat:'دونات كلاسيكي 6 قطع دانكن', prices:[{app:'jahez',price:22,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:22,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:23,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:24,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'كابتشينو دانكن': { emoji:'☕', restaurant:'دانكن', cat:'كابتشينو كبير دانكن', prices:[{app:'jahez',price:17,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:17,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:18,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:19,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'تيم هورتنز كابتشينو': { emoji:'☕', restaurant:'تيم هورتنز', cat:'كابتشينو فانيلا كبير تيم هورتنز', prices:[{app:'jahez',price:19,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:19,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:20,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:21,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'تشيز كيك فاكتوري': { emoji:'🍰', restaurant:'تشيز كيك فاكتوري', cat:'تشيز كيك أوريجنال قطعة', prices:[{app:'jahez',price:45,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:45,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:47,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:49,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'جريش': { emoji:'🥘', restaurant:'متعدد', cat:'جريش لحم سعودي فردي', prices:[{app:'jahez',price:25,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:25,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:26,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:27,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'هريس': { emoji:'🥘', restaurant:'متعدد', cat:'هريس لحم سعودي فردي', prices:[{app:'jahez',price:22,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:22,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:23,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:24,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'مرقوق': { emoji:'🥘', restaurant:'متعدد', cat:'مرقوق دجاج سعودي فردي', prices:[{app:'jahez',price:28,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:28,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:29,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:30,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'مفطح': { emoji:'🍖', restaurant:'متعدد', cat:'مفطح خروف نص فردي', prices:[{app:'jahez',price:65,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:65,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:67,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:69,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'حنيذ': { emoji:'🍖', restaurant:'متعدد', cat:'حنيذ لحم سعودي فردي', prices:[{app:'jahez',price:55,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:55,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:57,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:59,delivery:0,detail:'توصيل حسب المسافة'}]},
-    'مطازيز': { emoji:'🥘', restaurant:'متعدد', cat:'مطازيز لحم فردي', prices:[{app:'jahez',price:25,delivery:0,detail:'توصيل 7-9 ر.س'},{app:'keeta',price:25,delivery:0,detail:'توصيل مجاني على أول طلب'},{app:'hungerstation',price:26,delivery:0,detail:'توصيل 5-10 ر.س'},{app:'mrsool',price:27,delivery:0,detail:'توصيل حسب المسافة'}]},
+    'لاتيه ستاربكس': { emoji:'☕', restaurant:'ستاربكس', cat:'لاتيه ساخن حجم كبير Venti', prices:[{app:'jahez',price:24,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 20'},{app:'keeta',price:24,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 20'},{app:'hungerstation',price:24,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 20'},{app:'mrsool',price:24,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 20'}]},
+    'فرابتشينو ستاربكس': { emoji:'🧋', restaurant:'ستاربكس', cat:'فرابتشينو كراميل حجم كبير Venti', prices:[{app:'jahez',price:28,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 23'},{app:'keeta',price:28,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 23'},{app:'hungerstation',price:28,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 23'},{app:'mrsool',price:28,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 23'}]},
+    'شاي كرك': { emoji:'🍵', restaurant:'متعدد', cat:'كوب شاي كرك بالهيل', prices:[{app:'jahez',price:5,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 4'},{app:'keeta',price:5,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 4'},{app:'hungerstation',price:5,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 4'},{app:'mrsool',price:5,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 4'}]},
+    'بروستد الطازج': { emoji:'🍗', restaurant:'الطازج', cat:'وجبة بروستد 4 قطع مع بطاطس وكولسلو', prices:[{app:'jahez',price:22,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 19'},{app:'keeta',price:22,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 19'},{app:'hungerstation',price:22,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 19'},{app:'mrsool',price:22,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 19'}]},
+    'ساندوتش الطازج': { emoji:'🥖', restaurant:'الطازج', cat:'ساندوتش دجاج مشوي', prices:[{app:'jahez',price:14,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 12'},{app:'keeta',price:14,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 12'},{app:'hungerstation',price:14,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 12'},{app:'mrsool',price:14,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 12'}]},
+    'معصوب': { emoji:'🍯', restaurant:'متعدد', cat:'معصوب بالموز والعسل والقشطة', prices:[{app:'jahez',price:18,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 16'},{app:'keeta',price:18,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 16'},{app:'hungerstation',price:18,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 16'},{app:'mrsool',price:18,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 16'}]},
+    'مطبق': { emoji:'🥮', restaurant:'متعدد', cat:'مطبق جبن أو موز', prices:[{app:'jahez',price:10,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 9'},{app:'keeta',price:10,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 9'},{app:'hungerstation',price:10,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 9'},{app:'mrsool',price:10,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 9'}]},
+    'سليق': { emoji:'🍚', restaurant:'متعدد', cat:'سليق لحم مع أرز أبيض', prices:[{app:'jahez',price:30,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 26'},{app:'keeta',price:30,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 26'},{app:'hungerstation',price:30,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 26'},{app:'mrsool',price:30,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 26'}]},
+    'وينجز بافلو': { emoji:'🍗', restaurant:'متعدد', cat:'8 قطع وينجز بافلو حارة', prices:[{app:'jahez',price:25,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 22'},{app:'keeta',price:25,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 22'},{app:'hungerstation',price:25,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 22'},{app:'mrsool',price:25,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 22'}]},
+    'تشيز كيك': { emoji:'🍰', restaurant:'متعدد', cat:'قطعة تشيز كيك أصلية', prices:[{app:'jahez',price:22,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 19'},{app:'keeta',price:22,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 19'},{app:'hungerstation',price:22,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 19'},{app:'mrsool',price:22,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 19'}]},
+    'كنافة نابلسية': { emoji:'🧁', restaurant:'متعدد', cat:'كنافة نابلسية جبن 500 جرام', prices:[{app:'jahez',price:25,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 22'},{app:'keeta',price:25,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 22'},{app:'hungerstation',price:25,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 22'},{app:'mrsool',price:25,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 22'}]},
+    'سماش برجر': { emoji:'🍔', restaurant:'متعدد', cat:'سماش برجر مزدوج مع جبن وبطاطس', prices:[{app:'jahez',price:28,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 24'},{app:'keeta',price:28,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 24'},{app:'hungerstation',price:28,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 24'},{app:'mrsool',price:28,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 24'}]},
+    'وافل': { emoji:'🧇', restaurant:'متعدد', cat:'وافل بالنوتيلا والموز والآيس كريم', prices:[{app:'jahez',price:20,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 17'},{app:'keeta',price:20,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 17'},{app:'hungerstation',price:20,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 17'},{app:'mrsool',price:20,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 17'}]},
+    'بان كيك': { emoji:'🥞', restaurant:'متعدد', cat:'بان كيك 3 قطع مع عسل وفراولة', prices:[{app:'jahez',price:18,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 16'},{app:'keeta',price:18,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 16'},{app:'hungerstation',price:18,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 16'},{app:'mrsool',price:18,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 16'}]},
+    'موهيتو': { emoji:'🍹', restaurant:'متعدد', cat:'موهيتو فراولة أو توت كبير', prices:[{app:'jahez',price:16,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 14'},{app:'keeta',price:16,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 14'},{app:'hungerstation',price:16,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 14'},{app:'mrsool',price:16,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 14'}]},
+    'كراميل لاتيه': { emoji:'☕', restaurant:'ستاربكس', cat:'كراميل لاتيه حار قراندي', prices:[{app:'jahez',price:25,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 21'},{app:'keeta',price:25,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 21'},{app:'hungerstation',price:25,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 21'},{app:'mrsool',price:25,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 21'}]},
+    'ماتشا لاتيه': { emoji:'🍵', restaurant:'ستاربكس', cat:'ماتشا لاتيه مثلج قراندي', prices:[{app:'jahez',price:27,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 22'},{app:'keeta',price:27,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 22'},{app:'hungerstation',price:27,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 22'},{app:'mrsool',price:27,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 22'}]},
+    'فلات وايت': { emoji:'☕', restaurant:'ستاربكس', cat:'فلات وايت حار قراندي', prices:[{app:'jahez',price:22,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 18'},{app:'keeta',price:22,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 18'},{app:'hungerstation',price:22,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 18'},{app:'mrsool',price:22,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 18'}]},
+    'تشيز كيك': { emoji:'🍰', restaurant:'ذا تشيز كيك فاكتوري', cat:'شريحة تشيز كيك أوريجنال', prices:[{app:'jahez',price:45,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 39'},{app:'keeta',price:45,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 39'},{app:'hungerstation',price:45,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 39'},{app:'mrsool',price:45,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 39'}]},
+    'شاورما لحم': { emoji:'🌯', restaurant:'متعدد', cat:'ساندوتش شاورما لحم عربي كبير', prices:[{app:'jahez',price:15,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 13'},{app:'keeta',price:15,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 13'},{app:'hungerstation',price:15,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 13'},{app:'mrsool',price:15,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 13'}]},
+    'كبسة لحم': { emoji:'🍖', restaurant:'متعدد', cat:'كبسة لحم حاشي فردي', prices:[{app:'jahez',price:35,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 30'},{app:'keeta',price:35,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 30'},{app:'hungerstation',price:35,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 30'},{app:'mrsool',price:35,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 30'}]},
+    'مشاوي لحم': { emoji:'🥩', restaurant:'متعدد', cat:'طبق مشاوي لحم مشكلة', prices:[{app:'jahez',price:55,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 48'},{app:'keeta',price:55,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 48'},{app:'hungerstation',price:55,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 48'},{app:'mrsool',price:55,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 48'}]},
+    'برجر أنجس': { emoji:'🍔', restaurant:'متعدد', cat:'برجر أنجس بيف مع جبن شيدر', prices:[{app:'jahez',price:35,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 30'},{app:'keeta',price:35,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 30'},{app:'hungerstation',price:35,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 30'},{app:'mrsool',price:35,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 30'}]},
+    'سلطة سيزر': { emoji:'🥗', restaurant:'متعدد', cat:'سلطة سيزر دجاج مشوي كبيرة', prices:[{app:'jahez',price:28,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 24'},{app:'keeta',price:28,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 24'},{app:'hungerstation',price:28,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 24'},{app:'mrsool',price:28,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 24'}]},
+    'منتو': { emoji:'🥟', restaurant:'متعدد', cat:'منتو لحم بالبهارات 10 حبات', prices:[{app:'jahez',price:25,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 22'},{app:'keeta',price:25,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 22'},{app:'hungerstation',price:25,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 22'},{app:'mrsool',price:25,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 22'}]},
+    'ستيك': { emoji:'🥩', restaurant:'متعدد', cat:'ستيك لحم ريب آي مشوي 300 جرام', prices:[{app:'jahez',price:89,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 77'},{app:'keeta',price:89,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 77'},{app:'hungerstation',price:89,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 77'},{app:'mrsool',price:89,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 77'}]},
+    'روبيان مقلي': { emoji:'🍤', restaurant:'متعدد', cat:'روبيان مقلي مقرمش 10 قطع', prices:[{app:'jahez',price:39,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 34'},{app:'keeta',price:39,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 34'},{app:'hungerstation',price:39,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 34'},{app:'mrsool',price:39,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 34'}]},
+    'سمك مشوي': { emoji:'🐟', restaurant:'متعدد', cat:'سمك هامور مشوي مع أرز', prices:[{app:'jahez',price:65,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 57'},{app:'keeta',price:65,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 57'},{app:'hungerstation',price:65,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 57'},{app:'mrsool',price:65,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 57'}]},
+    'فتة حمص': { emoji:'🥣', restaurant:'متعدد', cat:'فتة حمص مع لحم وصنوبر', prices:[{app:'jahez',price:22,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 19'},{app:'keeta',price:22,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 19'},{app:'hungerstation',price:22,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 19'},{app:'mrsool',price:22,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 19'}]},
+    'أيس كريم بابل': { emoji:'🍦', restaurant:'متعدد', cat:'آيس كريم بابل وافل مع توبنقز', prices:[{app:'jahez',price:29,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 25'},{app:'keeta',price:29,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 25'},{app:'hungerstation',price:29,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 25'},{app:'mrsool',price:29,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 25'}]},
+    'آيس لاتيه': { emoji:'☕', restaurant:'بارنز', cat:'آيس لاتيه بارنز كبير', prices:[{app:'jahez',price:20,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 17'},{app:'keeta',price:20,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 17'},{app:'hungerstation',price:20,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 17'},{app:'mrsool',price:20,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 17'}]},
+    'سبانش لاتيه': { emoji:'☕', restaurant:'بارنز', cat:'سبانش لاتيه بارنز حار كبير', prices:[{app:'jahez',price:22,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 19'},{app:'keeta',price:22,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 19'},{app:'hungerstation',price:22,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 19'},{app:'mrsool',price:22,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 19'}]},
+    'تشيكن رويال': { emoji:'🍔', restaurant:'ماكدونالدز', cat:'ساندوتش تشيكن رويال ديلوكس', prices:[{app:'jahez',price:22,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 22'},{app:'keeta',price:22,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 22'},{app:'hungerstation',price:22,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 22'},{app:'mrsool',price:22,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 22'}]},
+    'سوشي': { emoji:'🍣', restaurant:'متعدد', cat:'سوشي مكس 8 قطع سلمون وتونة', prices:[{app:'jahez',price:45,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 39'},{app:'keeta',price:45,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 39'},{app:'hungerstation',price:45,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 39'},{app:'mrsool',price:45,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 39'}]},
+    'تاكو': { emoji:'🌮', restaurant:'متعدد', cat:'تاكو دجاج مكسيكي 3 قطع', prices:[{app:'jahez',price:25,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 22'},{app:'keeta',price:25,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 22'},{app:'hungerstation',price:25,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 22'},{app:'mrsool',price:25,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 22'}]},
+    'باستا': { emoji:'🍝', restaurant:'متعدد', cat:'باستا ألفريدو دجاج كبير', prices:[{app:'jahez',price:32,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 28'},{app:'keeta',price:32,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 28'},{app:'hungerstation',price:32,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 28'},{app:'mrsool',price:32,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 28'}]},
+    'سموثي': { emoji:'🥤', restaurant:'متعدد', cat:'سموثي فواكه مشكلة كبير', prices:[{app:'jahez',price:19,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 17'},{app:'keeta',price:19,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 17'},{app:'hungerstation',price:19,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 17'},{app:'mrsool',price:19,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 17'}]},
+    'عصير برتقال': { emoji:'🍊', restaurant:'متعدد', cat:'عصير برتقال طبيعي طازج كبير', prices:[{app:'jahez',price:15,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 13'},{app:'keeta',price:15,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 13'},{app:'hungerstation',price:15,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 13'},{app:'mrsool',price:15,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 13'}]},
+    'كنافة بالقشطة': { emoji:'🍮', restaurant:'متعدد', cat:'كنافة بالقشطة والفستق فردي', prices:[{app:'jahez',price:18,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 16'},{app:'keeta',price:18,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 16'},{app:'hungerstation',price:18,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 16'},{app:'mrsool',price:18,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 16'}]},
+    'بسبوسة': { emoji:'🍰', restaurant:'متعدد', cat:'بسبوسة بالقشطة فردي', prices:[{app:'jahez',price:12,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 10'},{app:'keeta',price:12,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 10'},{app:'hungerstation',price:12,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 10'},{app:'mrsool',price:12,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 10'}]},
+    'فول مدمس': { emoji:'🫘', restaurant:'متعدد', cat:'فول مدمس مع زيت زيتون وليمون', prices:[{app:'jahez',price:10,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 9'},{app:'keeta',price:10,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 9'},{app:'hungerstation',price:10,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 9'},{app:'mrsool',price:10,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 9'}]},
+    'تميس': { emoji:'🥚', restaurant:'متعدد', cat:'تميس بيض وجبنة مع خبز', prices:[{app:'jahez',price:15,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 13'},{app:'keeta',price:15,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 13'},{app:'hungerstation',price:15,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 13'},{app:'mrsool',price:15,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 13'}]},
+    'حمص بطحينة': { emoji:'🥣', restaurant:'متعدد', cat:'حمص بطحينة مع زيت زيتون', prices:[{app:'jahez',price:12,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 10'},{app:'keeta',price:12,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 10'},{app:'hungerstation',price:12,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 10'},{app:'mrsool',price:12,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 10'}]},
+    'مندي دجاج': { emoji:'🍗', restaurant:'متعدد', cat:'مندي دجاج نصف فردي', prices:[{app:'jahez',price:28,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 24'},{app:'keeta',price:28,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 24'},{app:'hungerstation',price:28,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 24'},{app:'mrsool',price:28,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 24'}]},
+    'مظبي': { emoji:'🍖', restaurant:'متعدد', cat:'مظبي لحم حنيذ فردي', prices:[{app:'jahez',price:55,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 48'},{app:'keeta',price:55,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 48'},{app:'hungerstation',price:55,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 48'},{app:'mrsool',price:55,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 48'}]},
+    'دونات': { emoji:'🍩', restaurant:'دانكن', cat:'دونات كلاسيكي 6 قطع دانكن', prices:[{app:'jahez',price:22,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 19'},{app:'keeta',price:22,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 19'},{app:'hungerstation',price:22,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 19'},{app:'mrsool',price:22,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 19'}]},
+    'كابتشينو دانكن': { emoji:'☕', restaurant:'دانكن', cat:'كابتشينو كبير دانكن', prices:[{app:'jahez',price:17,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 15'},{app:'keeta',price:17,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 15'},{app:'hungerstation',price:17,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 15'},{app:'mrsool',price:17,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 15'}]},
+    'تيم هورتنز كابتشينو': { emoji:'☕', restaurant:'تيم هورتنز', cat:'كابتشينو فانيلا كبير تيم هورتنز', prices:[{app:'jahez',price:19,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 17'},{app:'keeta',price:19,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 17'},{app:'hungerstation',price:19,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 17'},{app:'mrsool',price:19,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 17'}]},
+    'تشيز كيك فاكتوري': { emoji:'🍰', restaurant:'تشيز كيك فاكتوري', cat:'تشيز كيك أوريجنال قطعة', prices:[{app:'jahez',price:45,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 39'},{app:'keeta',price:45,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 39'},{app:'hungerstation',price:45,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 39'},{app:'mrsool',price:45,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 39'}]},
+    'جريش': { emoji:'🥘', restaurant:'متعدد', cat:'جريش لحم سعودي فردي', prices:[{app:'jahez',price:25,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 22'},{app:'keeta',price:25,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 22'},{app:'hungerstation',price:25,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 22'},{app:'mrsool',price:25,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 22'}]},
+    'هريس': { emoji:'🥘', restaurant:'متعدد', cat:'هريس لحم سعودي فردي', prices:[{app:'jahez',price:22,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 19'},{app:'keeta',price:22,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 19'},{app:'hungerstation',price:22,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 19'},{app:'mrsool',price:22,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 19'}]},
+    'مرقوق': { emoji:'🥘', restaurant:'متعدد', cat:'مرقوق دجاج سعودي فردي', prices:[{app:'jahez',price:28,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 24'},{app:'keeta',price:28,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 24'},{app:'hungerstation',price:28,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 24'},{app:'mrsool',price:28,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 24'}]},
+    'مفطح': { emoji:'🍖', restaurant:'متعدد', cat:'مفطح خروف نص فردي', prices:[{app:'jahez',price:65,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 57'},{app:'keeta',price:65,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 57'},{app:'hungerstation',price:65,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 57'},{app:'mrsool',price:65,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 57'}]},
+    'حنيذ': { emoji:'🍖', restaurant:'متعدد', cat:'حنيذ لحم سعودي فردي', prices:[{app:'jahez',price:55,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 48'},{app:'keeta',price:55,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 48'},{app:'hungerstation',price:55,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 48'},{app:'mrsool',price:55,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 48'}]},
+    'مطازيز': { emoji:'🥘', restaurant:'متعدد', cat:'مطازيز لحم فردي', prices:[{app:'jahez',price:25,delivery:15,detail:'توصيل ~15 ر.س — السعر بالمطعم 22'},{app:'keeta',price:25,delivery:11.91,detail:'توصيل ~12 ر.س — السعر بالمطعم 22'},{app:'hungerstation',price:25,delivery:15.66,detail:'توصيل ~16 ر.س — السعر بالمطعم 22'},{app:'mrsool',price:25,delivery:0,detail:'توصيل حسب المسافة — السعر بالمطعم 22'}]},
   },
   grocery: {
     'بصل': { emoji:'🧅', cat:'كيلو بصل أحمر طازج', prices:[{app:'nana',price:3.5,delivery:0,detail:'توصيل 15 ر.س أو مجاني فوق 75'},{app:'danube',price:3.95,delivery:0,detail:'توصيل 20 ر.س أو مجاني فوق 100'},{app:'noon_min',price:4.25,delivery:0,detail:'توصيل سريع 30 دقيقة'},{app:'carrefour',price:3.75,delivery:0,detail:'توصيل 15 ر.س'},{app:'panda',price:3.95,delivery:0,detail:'توصيل 15 ر.س'}]},
