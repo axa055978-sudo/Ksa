@@ -395,26 +395,31 @@ def run_all_scrapers():
         data = {"last_updated": "", "sources": {}, "prices": {}}
 
     results = data.get("prices", {})
+    # Ensure category structure matches UI expectations
+    for cat_name in ["products", "grocery"]:
+        if cat_name not in results:
+            results[cat_name] = {}
     updates_count = 0
     errors_count = 0
 
     # Scrape each category
     for category, products in PRODUCTS.items():
         print(f"\n--- Category: {category} ---")
+        if category not in results:
+            results[category] = {}
 
         for product in products:
-            product_id = product["id"]
             print(f"\nProduct: {product['name_en']}")
+            result_key = product["name_ar"]
 
-            if product_id not in results:
-                results[product_id] = {
-                    "name_ar": product["name_ar"],
-                    "name_en": product["name_en"],
-                    "category": product["category"],
-                    "prices": {},
-                    "last_checked": "",
+            if result_key not in results[category]:
+                results[category][result_key] = {
+                    "emoji": "",
+                    "cat": product["name_en"],
+                    "prices": [],
                 }
 
+            scraped_prices = []
             for store_name, store_info in product["stores"].items():
                 scraper = SCRAPERS.get(store_name)
                 if not scraper:
@@ -423,18 +428,13 @@ def run_all_scrapers():
                 try:
                     price = scraper(product)
                     if price:
-                        old_price = results[product_id]["prices"].get(store_name, {}).get("price")
-                        results[product_id]["prices"][store_name] = {
+                        scraped_prices.append({
+                            "app": store_name,
                             "price": price,
-                            "updated": datetime.now(timezone.utc).isoformat(),
-                            "changed": old_price != price if old_price else True,
-                        }
+                            "delivery": 0,
+                            "detail": f"سعر محدّث تلقائياً"
+                        })
                         updates_count += 1
-
-                        if old_price and old_price != price:
-                            diff = price - old_price
-                            arrow = "↑" if diff > 0 else "↓"
-                            print(f"  ** PRICE CHANGE: {store_name} {old_price} → {price} ({arrow}{abs(diff):.0f})")
                     else:
                         errors_count += 1
 
@@ -442,7 +442,8 @@ def run_all_scrapers():
                     print(f"  Error scraping {store_name}: {e}")
                     errors_count += 1
 
-            results[product_id]["last_checked"] = datetime.now(timezone.utc).isoformat()
+            if scraped_prices:
+                results[category][result_key]["prices"] = scraped_prices
 
     # Save results
     data["prices"] = results

@@ -1,10 +1,11 @@
-const CACHE_NAME = 'waffir-v2';
+const CACHE_NAME = 'waffir-v3';
 const ASSETS = [
   '/Ksa/',
   '/Ksa/index.html',
   '/Ksa/manifest.json',
   '/Ksa/icon-192.png',
-  '/Ksa/icon-512.png'
+  '/Ksa/icon-512.png',
+  '/Ksa/data/prices.json'
 ];
 
 self.addEventListener('install', e => {

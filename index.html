@@ -91,7 +91,6 @@ body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;backg
 
 /* SAVINGS BANNER */
 .savings-banner{display:flex;align-items:center;gap:12px;padding:14px 18px;background:linear-gradient(135deg,var(--gold-glow),rgba(0,229,160,0.06));border-radius:var(--radius);margin:0 0 10px;border:1px solid rgba(240,192,64,0.2)}
-.savings-text{color:var(--gold)}
 .savings-icon{font-size:28px;flex-shrink:0}
 .savings-text{font-size:16px;font-weight:800;color:var(--accent)}
 .savings-sub{font-size:11px;color:var(--text2)}
@@ -192,6 +191,10 @@ body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;backg
 .slide-in{animation:slideIn .3s ease both}
 @keyframes slideIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
 
+/* ACCESSIBILITY */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.tab:focus-visible,.nav-item:focus-visible,.suggestion:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
 /* SCROLL */
 html{scroll-behavior:smooth}
 ::-webkit-scrollbar{width:0;height:0}
@@ -218,7 +221,8 @@ html{scroll-behavior:smooth}
   <div class="logo">وفّر</div>
   <div class="logo-sub">قارن الأسعار في كل التطبيقات 🇸🇦</div>
   <div class="search-wrap">
-    <input class="search-input" id="searchInput" type="text" placeholder="ابحث عن منتج، وجبة، أو صنف..." autocomplete="off">
+    <label for="searchInput" class="sr-only">بحث</label>
+    <input class="search-input" id="searchInput" type="search" placeholder="ابحث عن منتج، وجبة، أو صنف..." autocomplete="off">
     <div class="search-icon">🔍</div>
   </div>
   <div id="last-updated" class="demo-note">آخر تحديث: ٨ ديسمبر ٢٠٢٦</div>
@@ -319,7 +323,7 @@ const APPS = {
   mrsool:       { name: 'مرسول',      color: '#8e44ad', letter: 'م', url: 'https://mrsool.co' },
   keeta:        { name: 'كيتا',       color: '#00b894', letter: 'ك', url: 'https://keeta.com' },
   ninja:        { name: 'نينجا',      color: '#2ecc71', letter: 'ن', url: 'https://www.ninjapacks.com' },
-  nana:         { name: 'نعناع',      color: '#27ae60', letter: 'نع', url: 'https://www.nfrfrna.com' },
+  nana:         { name: 'نعناع',      color: '#27ae60', letter: 'نع', url: 'https://www.nana.sa' },
   noon:         { name: 'نون',        color: '#f1c40f', letter: 'ن', url: 'https://www.noon.com/saudi-ar/' },
   amazon:       { name: 'أمازون',     color: '#ff9900', letter: 'أ', url: 'https://www.amazon.sa' },
   jarir:        { name: 'جرير',       color: '#c0392b', letter: 'ج', url: 'https://www.jarir.com' },
@@ -333,6 +337,9 @@ const APPS = {
   panda:        { name: 'بنده',       color: '#00843d', letter: 'ب', url: 'https://www.bindawood.com' },
   tamimi:       { name: 'التميمي',    color: '#d4001a', letter: 'تم', url: 'https://shop.tamimimarkets.com' },
 };
+
+// SANITIZE HTML
+function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
 
 // FAVORITES
 let favorites = JSON.parse(localStorage.getItem('waffir_favs') || '[]');
@@ -1160,9 +1167,8 @@ searchInput.addEventListener('input', () => {
   searchTimer = setTimeout(() => {
     const q = searchInput.value.trim();
     if (!q) { renderEmpty(); return; }
-    renderLoading();
-    setTimeout(() => renderResults(q), 350);
-  }, 250);
+    renderResults(q);
+  }, 200);
 });
 
 function renderEmpty() {
@@ -1179,8 +1185,7 @@ function renderEmpty() {
 
 function doSearch(q) {
   searchInput.value = q;
-  renderLoading();
-  setTimeout(() => renderResults(q), 350);
+  renderResults(q);
 }
 
 function renderLoading() {
@@ -1189,6 +1194,7 @@ function renderLoading() {
 
 function findMatches(query) {
   const data = DATA[currentTab];
+  if (!data) return [];
   const q = query.trim();
   const matches = [];
   if (data[q]) return [{ matchName: q, ...data[q] }];
@@ -1209,14 +1215,14 @@ function renderResults(query) {
     content.innerHTML = `
       <div class="empty-state fade-in">
         <div class="empty-icon">🔍</div>
-        <div class="empty-title">ما لقينا "${query}"</div>
+        <div class="empty-title">ما لقينا "${esc(query)}"</div>
         <div class="empty-sub">جرّب كلمة ثانية</div>
         <div class="suggestions">${SUGGESTIONS[currentTab].map(s => `<button class="suggestion" onclick="doSearch('${s}')">${s}</button>`).join('')}</div>
       </div>`;
     return;
   }
   if (matches.length === 1) { renderSingle(matches[0]); return; }
-  let html = `<div class="fade-in"><div class="multi-title">🔎 ${matches.length} نتيجة لـ "${query}"</div><div class="product-grid">`;
+  let html = `<div class="fade-in"><div class="multi-title">🔎 ${matches.length} نتيجة لـ "${esc(query)}"</div><div class="product-grid">`;
   matches.forEach(m => {
     const cheapest = Math.min(...m.prices.map(p => p.price + p.delivery));
     const pickImg = m.img ? `<img src="${m.img}" alt="${m.matchName}" onerror="this.style.display='none';this.parentElement.textContent='${m.emoji}'">` : m.emoji;
@@ -1402,12 +1408,6 @@ function showInstallBanner() {
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
-
-// DEMO NOTE
-const demoNote = document.createElement('div');
-demoNote.className = 'demo-note';
-demoNote.textContent = 'الأسعار تقريبية وقد تختلف عن المتجر — آخر تحديث ديسمبر 2026';
-heroEl.appendChild(demoNote);
 
 // INIT
 renderEmpty();
