@@ -199,6 +199,31 @@ body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;backg
 html{scroll-behavior:smooth}
 ::-webkit-scrollbar{width:0;height:0}
 
+/* RESTAURANT MENU */
+.rest-header{display:flex;align-items:center;gap:14px;padding:20px 16px 10px}
+.rest-logo{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;font-weight:800}
+.rest-name{font-size:22px;font-weight:900}
+.rest-count{font-size:12px;color:var(--text2);margin-top:2px}
+.menu-item-card{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);margin-bottom:10px;overflow:hidden}
+.menu-item-top{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer}
+.menu-item-top:active{background:var(--surface2)}
+.menu-item-emoji{font-size:28px;width:40px;text-align:center;flex-shrink:0}
+.menu-item-info{flex:1;min-width:0}
+.menu-item-name{font-size:15px;font-weight:700}
+.menu-item-desc{font-size:11px;color:var(--text3);margin-top:2px}
+.menu-item-best{text-align:left;flex-shrink:0}
+.menu-item-best-price{font-size:16px;font-weight:800;color:var(--accent)}
+.menu-item-best-app{font-size:10px;color:var(--text3)}
+.menu-prices{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;padding:0 12px 12px}
+.menu-price-chip{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:var(--radius-sm);background:var(--surface2);border:1px solid var(--border)}
+.menu-price-chip.is-cheapest{border-color:var(--accent);background:rgba(0,229,160,0.08)}
+.menu-chip-logo{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;color:#fff;flex-shrink:0}
+.menu-chip-info{flex:1;min-width:0}
+.menu-chip-name{font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu-chip-price{font-size:13px;font-weight:800}
+.menu-chip-price.cheapest-text{color:var(--accent)}
+.menu-divider{height:1px;background:var(--border);margin:0 16px}
+
 /* DEMO NOTE */
 .demo-note{text-align:center;padding:8px;font-size:10px;color:var(--text3);opacity:0.6}
 .result-actions{display:flex;gap:8px;margin-right:auto;align-self:flex-start}
@@ -340,6 +365,7 @@ const APPS = {
 
 // SANITIZE HTML
 function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+function fmt(n) { n = Math.round(n * 100) / 100; return n % 1 === 0 ? String(n) : n.toFixed(2); }
 
 // FAVORITES
 let favorites = JSON.parse(localStorage.getItem('waffir_favs') || '[]');
@@ -396,6 +422,51 @@ const DATA = {
         { app: 'keeta', price: 69, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 57' },
         { app: 'hungerstation', price: 69, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 57' },
         { app: 'mrsool', price: 69, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 57' },
+      ]
+    },
+    'سمك فيليه البيك': {
+      emoji: '🐟', restaurant: 'البيك', cat: 'وجبة فيليه سمك 2 قطعة مع بطاطس',
+      prices: [
+        { app: 'jahez', price: 20, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 17' },
+        { app: 'keeta', price: 20, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 17' },
+        { app: 'hungerstation', price: 20, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 17' },
+        { app: 'mrsool', price: 20, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 17' },
+      ]
+    },
+    'بروستد البيك 9 قطع': {
+      emoji: '🍗', restaurant: 'البيك', cat: 'وجبة بروستد 9 قطع دجاج مع بطاطس كبير',
+      prices: [
+        { app: 'jahez', price: 46, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 39' },
+        { app: 'keeta', price: 46, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 39' },
+        { app: 'hungerstation', price: 46, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 39' },
+        { app: 'mrsool', price: 46, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 39' },
+      ]
+    },
+    'بروستد بيك 2 قطعة': {
+      emoji: '🍗', restaurant: 'البيك', cat: 'وجبة بروستد 2 قطعة دجاج مع بطاطس',
+      prices: [
+        { app: 'jahez', price: 14, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 12' },
+        { app: 'keeta', price: 14, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 12' },
+        { app: 'hungerstation', price: 14, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 12' },
+        { app: 'mrsool', price: 14, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 12' },
+      ]
+    },
+    'كول سلو البيك': {
+      emoji: '🥗', restaurant: 'البيك', cat: 'كول سلو حجم كبير',
+      prices: [
+        { app: 'jahez', price: 5, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 4' },
+        { app: 'keeta', price: 5, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 4' },
+        { app: 'hungerstation', price: 5, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 4' },
+        { app: 'mrsool', price: 5, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 4' },
+      ]
+    },
+    'بطاطس البيك': {
+      emoji: '🍟', restaurant: 'البيك', cat: 'بطاطس حجم كبير',
+      prices: [
+        { app: 'jahez', price: 6, delivery: 15, detail: 'توصيل ~15 ر.س — السعر بالمطعم 5' },
+        { app: 'keeta', price: 6, delivery: 11.91, detail: 'توصيل ~12 ر.س — السعر بالمطعم 5' },
+        { app: 'hungerstation', price: 6, delivery: 15.66, detail: 'توصيل ~16 ر.س — السعر بالمطعم 5' },
+        { app: 'mrsool', price: 6, delivery: 0, detail: 'توصيل حسب المسافة — السعر بالمطعم 5' },
       ]
     },
     'بيج ماك': {
@@ -1222,6 +1293,19 @@ function renderResults(query) {
     return;
   }
   if (matches.length === 1) { renderSingle(matches[0]); return; }
+  if (currentTab === 'restaurants') {
+    const restaurants = {};
+    matches.forEach(m => {
+      const r = m.restaurant || 'أخرى';
+      if (!restaurants[r]) restaurants[r] = [];
+      restaurants[r].push(m);
+    });
+    const restNames = Object.keys(restaurants);
+    if (restNames.length === 1 || (restNames.length <= 3 && matches.length >= 3)) {
+      renderRestaurantMenu(restaurants, query);
+      return;
+    }
+  }
   let html = `<div class="fade-in"><div class="multi-title">🔎 ${matches.length} نتيجة لـ "${esc(query)}"</div><div class="product-grid">`;
   matches.forEach(m => {
     const cheapest = Math.min(...m.prices.map(p => p.price + p.delivery));
@@ -1231,10 +1315,56 @@ function renderResults(query) {
       ${m.restaurant ? `<div class="pick-restaurant">${m.restaurant}</div>` : ''}
       <div class="pick-name">${m.matchName}</div>
       <div class="pick-cat">${m.cat}</div>
-      <div class="pick-price">من ${cheapest < 10 ? cheapest.toFixed(2) : cheapest} ر.س</div>
+      <div class="pick-price">من ${fmt(cheapest)} ر.س</div>
     </div>`;
   });
   html += `</div></div>`;
+  content.innerHTML = html;
+}
+
+function renderRestaurantMenu(restaurants, query) {
+  let html = '<div class="fade-in">';
+  for (const [restName, items] of Object.entries(restaurants)) {
+    const firstApp = items[0].prices[0]?.app;
+    const appColor = firstApp ? APPS[firstApp].color : 'var(--accent)';
+    const restLetter = restName.charAt(0);
+    html += `<div class="rest-header">
+      <div class="rest-logo" style="background:${appColor}">${restLetter}</div>
+      <div><div class="rest-name">${esc(restName)}</div>
+      <div class="rest-count">${items.length} صنف — قارن الأسعار في كل تطبيق</div></div></div>`;
+    items.forEach((m, idx) => {
+      const sorted = [...m.prices].sort((a, b) => (a.price + a.delivery) - (b.price + b.delivery));
+      const cheapTotal = sorted[0].price + sorted[0].delivery;
+      const cheapApp = APPS[sorted[0].app];
+      const cardId = 'mc_' + idx + '_' + Date.now();
+      html += `<div class="menu-item-card fade-in" style="animation-delay:${idx * 0.05}s">
+        <div class="menu-item-top" onclick="const el=document.getElementById('${cardId}');el.style.display=el.style.display==='none'?'':'none'">
+          <div class="menu-item-emoji">${m.emoji}</div>
+          <div class="menu-item-info">
+            <div class="menu-item-name">${esc(m.matchName)}</div>
+            <div class="menu-item-desc">${esc(m.cat)}</div>
+          </div>
+          <div class="menu-item-best">
+            <div class="menu-item-best-price">${fmt(cheapTotal)} ر.س</div>
+            <div class="menu-item-best-app">الأرخص: ${cheapApp.name}</div>
+          </div>
+        </div>
+        <div id="${cardId}" class="menu-prices" style="display:none">`;
+      sorted.forEach((p, pi) => {
+        const app = APPS[p.app];
+        const total = p.price + p.delivery;
+        const isCheap = pi === 0;
+        html += `<div class="menu-price-chip ${isCheap ? 'is-cheapest' : ''}" onclick="window.open('${app.url}','_blank')">
+          <div class="menu-chip-logo" style="background:${app.color}">${app.letter}</div>
+          <div class="menu-chip-info">
+            <div class="menu-chip-name">${app.name}</div>
+            <div class="menu-chip-price ${isCheap ? 'cheapest-text' : ''}">${fmt(total)} ر.س</div>
+          </div></div>`;
+      });
+      html += `</div></div>`;
+    });
+  }
+  html += '</div>';
   content.innerHTML = html;
 }
 
@@ -1257,7 +1387,7 @@ function renderSingle(match) {
   if (match.desc) html += `<div class="result-desc">📋 ${match.desc}</div>`;
   if (saving > 0) {
     html += `<div class="savings-banner"><div class="savings-icon">💸</div><div>
-      <div class="savings-text">وفّر ${saving < 1 ? saving.toFixed(2) : saving} ر.س</div>
+      <div class="savings-text">وفّر ${fmt(saving)} ر.س</div>
       <div class="savings-sub">الفرق بين الأرخص والأغلى</div></div></div>`;
   }
   html += `<div class="results">`;
@@ -1271,8 +1401,8 @@ function renderSingle(match) {
       <div class="app-logo" style="background:${app.color}">${app.letter}</div>
       <div class="app-info"><div class="app-name">${app.name}</div>
       <div class="app-detail">${item.detail}${item.delivery > 0 ? ` · توصيل ${item.delivery} ر.س` : ''}</div></div>
-      <div class="app-price"><div class="price-main">${total < 10 ? total.toFixed(2) : total} <span class="price-unit">ر.س</span></div>
-      ${isCheap ? '<div class="price-save">أفضل سعر</div>' : diff > 0 ? `<div style="font-size:11px;color:var(--red)">+${diff < 1 ? diff.toFixed(2) : diff} ر.س</div>` : ''}
+      <div class="app-price"><div class="price-main">${fmt(total)} <span class="price-unit">ر.س</span></div>
+      ${isCheap ? '<div class="price-save">أفضل سعر</div>' : diff > 0 ? `<div style="font-size:11px;color:var(--red)">+${fmt(diff)} ر.س</div>` : ''}
       <div style="font-size:10px;color:var(--accent);margin-top:2px">اذهب للمتجر ←</div></div></div>`;
   });
   html += `</div></div>`;
@@ -1308,7 +1438,7 @@ function renderDeals() {
     html += `<div class="deal-card fade-in" style="animation-delay:${i * 0.04}s" onclick="goToDeal('${d.name}','${d.tab}')">
       <div class="deal-img">${imgHtml}</div>
       <div class="deal-info"><div class="deal-name">${d.name}</div><div class="deal-cat">${d.cat}</div></div>
-      <div class="deal-prices"><div class="deal-cheap">${d.min < 10 ? d.min.toFixed(2) : d.min} ر.س</div>
+      <div class="deal-prices"><div class="deal-cheap">${fmt(d.min)} ر.س</div>
       <div class="deal-save">${d.max} ر.س</div><div class="deal-pct">-${d.pct}%</div></div></div>`;
   });
   dc.innerHTML = html;
