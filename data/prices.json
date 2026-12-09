@@ -863,7 +863,14 @@
       "سامسونج S25 الترا": {
         "emoji": "",
         "cat": "Samsung Galaxy S25 Ultra",
-        "prices": []
+        "prices": [
+          {
+            "app": "amazon",
+            "price": 3008.0,
+            "delivery": 0,
+            "detail": "سعر محدّث تلقائياً"
+          }
+        ]
       },
       "بلايستيشن 5": {
         "emoji": "",
@@ -873,7 +880,14 @@
       "ايربودز برو": {
         "emoji": "",
         "cat": "AirPods Pro",
-        "prices": []
+        "prices": [
+          {
+            "app": "amazon",
+            "price": 849.0,
+            "delivery": 0,
+            "detail": "سعر محدّث تلقائياً"
+          }
+        ]
       }
     }
   },
@@ -899,5 +913,5 @@
       "note": "حسب المسافة"
     }
   },
-  "last_updated": "2026-12-08T23:25:12.710934+00:00"
+  "last_updated": "2026-12-09T10:46:07.515205+00:00"
 }
