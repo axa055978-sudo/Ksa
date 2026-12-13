@@ -251,6 +251,7 @@ def main():
     data = analyze()
     if data is None:
         print("❌ ما قدرت اجلب بيانات الذهب")
+        send_telegram("❌ ما قدرت اجلب بيانات الذهب — السوق مقفل او مشكلة بالبيانات\n🤖 GoldScalper Alpha")
         return
 
     print(f"💰 السعر: ${data['price']:,.2f}")
@@ -275,7 +276,13 @@ def main():
             print(f"🚀 اشارة {data['action']} ارسلت!")
     else:
         save_last_signal("")
-        print("⏸️ لا اشارة حاليا — السوق هادي")
+        now = datetime.now()
+        if now.minute < 5:
+            msg = format_summary(data)
+            send_telegram(msg)
+            print("📊 ملخص كل ساعة ارسل!")
+        else:
+            print("⏸️ لا اشارة حاليا — السوق هادي")
 
 
 if __name__ == "__main__":

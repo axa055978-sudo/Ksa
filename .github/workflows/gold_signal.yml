@@ -2,10 +2,8 @@ name: 🤖 GoldScalper Signal Bot
 
 on:
   schedule:
-    # يتشيك كل 30 دقيقة من الاحد للجمعة (ايام السوق)
-    # السوق مفتوح: الاحد 10pm UTC — الجمعة 9pm UTC
-    - cron: '*/30 8-21 * * 1-5'  # ايام الاسبوع
-    - cron: '*/30 0-21 * * 0'    # الاحد
+    # كل 5 دقايق، 24/7، كل الايام
+    - cron: '*/5 * * * *'
   workflow_dispatch:
     inputs:
       mode:
