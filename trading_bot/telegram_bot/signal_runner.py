@@ -11,6 +11,7 @@ import json
 import requests
 from datetime import datetime
 from multi_scanner import scan_all, format_full_report, format_market_summary
+from auto_trader import is_configured, execute_trade, get_account_info, INSTRUMENT_MAP
 
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
@@ -107,10 +108,31 @@ def main():
     for data in results["HOLD"]:
         state[data["symbol"]] = ""
 
+    auto_trade = is_configured()
+    trade_results = []
+
     if new_signals:
+        if auto_trade:
+            for d in new_signals:
+                symbol = d["symbol"]
+                if symbol in INSTRUMENT_MAP:
+                    info = d["info"]
+                    result = execute_trade(symbol, d["action"], d["price"], info["sl"], info["tp"])
+                    if result and result.get("success"):
+                        trade_results.append(f"✅ {d['info']['name']}: تم التنفيذ")
+                    elif result and result.get("skip"):
+                        trade_results.append(f"⏸️ {d['info']['name']}: صفقة مفتوحة")
+                    elif result and result.get("error"):
+                        trade_results.append(f"❌ {d['info']['name']}: {result['error'][:50]}")
+
         msg = format_full_report({"BUY": [d for d in new_signals if d["action"] == "BUY"],
                                    "SELL": [d for d in new_signals if d["action"] == "SELL"],
                                    "HOLD": results["HOLD"]})
+
+        if auto_trade and trade_results:
+            trade_txt = "\n".join(trade_results)
+            msg += f"\n\n💼 <b>التنفيذ التلقائي:</b>\n{trade_txt}"
+
         if send_telegram(msg):
             save_last_signals(state)
             for d in new_signals:
@@ -119,6 +141,19 @@ def main():
         now = datetime.now()
         if now.minute < 5:
             msg = format_market_summary(results)
+            if auto_trade:
+                acct = get_account_info()
+                if acct:
+                    balance = float(acct.get("balance", 0))
+                    unrealized = float(acct.get("unrealizedPL", 0))
+                    pl = float(acct.get("pl", 0))
+                    pl_emoji = "🟢" if pl >= 0 else "🔴"
+                    msg += (
+                        f"\n\n💼 <b>حسابك:</b>\n"
+                        f"💰 الرصيد: ${balance:,.2f}\n"
+                        f"📊 ارباح مفتوحة: ${unrealized:,.2f}\n"
+                        f"{pl_emoji} اجمالي الارباح: ${pl:,.2f}"
+                    )
             send_telegram(msg)
             print("📊 ملخص كل ساعة ارسل!")
         else:

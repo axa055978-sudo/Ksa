@@ -1,132 +1,144 @@
 #!/usr/bin/env python3
 """
-🤖 Auto Trader — ينفذ صفقات على MT5 عبر MetaApi
+🤖 Auto Trader — ينفذ صفقات عبر OANDA API (مجاني)
+يدعم: ذهب، فضة، نفط، فوركس
 😈 MADE BY ALPHA 😈
 """
 
 import os
-import time
 import requests
 
-METAAPI_TOKEN = os.environ.get("METAAPI_TOKEN", "")
-METAAPI_ACCOUNT_ID = os.environ.get("METAAPI_ACCOUNT_ID", "")
-METAAPI_BASE = "https://mt-client-api-v1.agiliumtrade.agiliumtrade.ai"
+OANDA_API_KEY = os.environ.get("OANDA_API_KEY", "")
+OANDA_ACCOUNT_ID = os.environ.get("OANDA_ACCOUNT_ID", "")
+OANDA_BASE = "https://api-fxpractice.oanda.com"
 
-SYMBOL = "XAUUSD"
-LOT_SIZE = 0.02
-STOP_LOSS = 3.0
-TAKE_PROFIT = 6.0
+INSTRUMENT_MAP = {
+    "GC=F":     {"oanda": "XAU_USD",  "units_buy": 1,    "units_sell": -1,    "pip": 0.01},
+    "SI=F":     {"oanda": "XAG_USD",  "units_buy": 10,   "units_sell": -10,   "pip": 0.001},
+    "CL=F":     {"oanda": "WTICO_USD","units_buy": 10,   "units_sell": -10,   "pip": 0.01},
+    "EURUSD=X": {"oanda": "EUR_USD",  "units_buy": 1000, "units_sell": -1000, "pip": 0.0001},
+    "GBPUSD=X": {"oanda": "GBP_USD",  "units_buy": 1000, "units_sell": -1000, "pip": 0.0001},
+}
 
 
 def _headers():
-    return {"auth-token": METAAPI_TOKEN, "Content-Type": "application/json"}
+    return {
+        "Authorization": f"Bearer {OANDA_API_KEY}",
+        "Content-Type": "application/json",
+    }
+
+
+def is_configured():
+    return bool(OANDA_API_KEY and OANDA_ACCOUNT_ID)
 
 
 def get_account_info():
-    url = f"{METAAPI_BASE}/users/current/accounts/{METAAPI_ACCOUNT_ID}/account-information"
+    if not is_configured():
+        return None
+    url = f"{OANDA_BASE}/v3/accounts/{OANDA_ACCOUNT_ID}/summary"
     try:
         r = requests.get(url, headers=_headers(), timeout=15)
         if r.ok:
-            return r.json()
-        print(f"❌ account info failed: {r.status_code} {r.text[:200]}")
+            return r.json().get("account", {})
+        print(f"❌ account info: {r.status_code} {r.text[:200]}")
     except Exception as e:
-        print(f"❌ account info error: {e}")
+        print(f"❌ account error: {e}")
     return None
 
 
-def get_positions():
-    url = f"{METAAPI_BASE}/users/current/accounts/{METAAPI_ACCOUNT_ID}/positions"
+def get_open_trades(instrument=None):
+    if not is_configured():
+        return []
+    url = f"{OANDA_BASE}/v3/accounts/{OANDA_ACCOUNT_ID}/openTrades"
     try:
         r = requests.get(url, headers=_headers(), timeout=15)
         if r.ok:
-            return r.json()
-        print(f"❌ positions failed: {r.status_code}")
+            trades = r.json().get("trades", [])
+            if instrument:
+                trades = [t for t in trades if t.get("instrument") == instrument]
+            return trades
+        print(f"❌ trades: {r.status_code}")
     except Exception as e:
-        print(f"❌ positions error: {e}")
+        print(f"❌ trades error: {e}")
     return []
 
 
-def has_open_position():
-    positions = get_positions()
-    if not positions:
-        return None
-    for pos in positions:
-        if pos.get("symbol") == SYMBOL:
-            return pos
-    return None
-
-
-def execute_trade(action, price):
-    if not METAAPI_TOKEN or not METAAPI_ACCOUNT_ID:
-        print("❌ MetaApi token او account ID ناقص!")
+def execute_trade(yf_symbol, action, price, sl_distance, tp_distance):
+    if not is_configured():
+        print("❌ OANDA API key او Account ID ناقص!")
         return None
 
-    existing = has_open_position()
-    if existing:
-        existing_type = existing.get("type", "")
-        if ("BUY" in existing_type and action == "BUY") or \
-           ("SELL" in existing_type and action == "SELL"):
-            print(f"⏸️ عندك صفقة {action} مفتوحة — ما نكرر")
+    mapping = INSTRUMENT_MAP.get(yf_symbol)
+    if not mapping:
+        print(f"⏸️ {yf_symbol} مو مدعوم للتداول التلقائي")
+        return {"skip": True, "reason": "unsupported"}
+
+    instrument = mapping["oanda"]
+
+    existing = get_open_trades(instrument)
+    for trade in existing:
+        trade_units = float(trade.get("currentUnits", 0))
+        if (action == "BUY" and trade_units > 0) or (action == "SELL" and trade_units < 0):
+            print(f"⏸️ صفقة {action} مفتوحة بالفعل على {instrument}")
             return {"skip": True, "reason": "already_open"}
 
-        print(f"🔄 نقفل الصفقة القديمة ونفتح {action}")
-        close_position(existing.get("id"))
-        time.sleep(1)
+    for trade in existing:
+        trade_units = float(trade.get("currentUnits", 0))
+        if (action == "BUY" and trade_units < 0) or (action == "SELL" and trade_units > 0):
+            close_trade(trade["id"])
+
+    units = mapping["units_buy"] if action == "BUY" else mapping["units_sell"]
 
     if action == "BUY":
-        order_type = "ORDER_TYPE_BUY"
-        sl = round(price - STOP_LOSS, 2)
-        tp = round(price + TAKE_PROFIT, 2)
+        sl_price = round(price - sl_distance, 5)
+        tp_price = round(price + tp_distance, 5)
     else:
-        order_type = "ORDER_TYPE_SELL"
-        sl = round(price + STOP_LOSS, 2)
-        tp = round(price - TAKE_PROFIT, 2)
+        sl_price = round(price + sl_distance, 5)
+        tp_price = round(price - tp_distance, 5)
 
-    url = f"{METAAPI_BASE}/users/current/accounts/{METAAPI_ACCOUNT_ID}/trade"
+    url = f"{OANDA_BASE}/v3/accounts/{OANDA_ACCOUNT_ID}/orders"
     payload = {
-        "actionType": order_type,
-        "symbol": SYMBOL,
-        "volume": LOT_SIZE,
-        "stopLoss": sl,
-        "takeProfit": tp,
-        "comment": "GoldScalper Alpha"
+        "order": {
+            "type": "MARKET",
+            "instrument": instrument,
+            "units": str(units),
+            "stopLossOnFill": {"price": f"{sl_price:.5f}"},
+            "takeProfitOnFill": {"price": f"{tp_price:.5f}"},
+            "comment": "GoldScalper Pro",
+        }
     }
 
     try:
         r = requests.post(url, json=payload, headers=_headers(), timeout=15)
         result = r.json()
-        if r.ok:
-            print(f"✅ صفقة {action} تنفذت! order={result}")
-            return result
-        print(f"❌ فشل تنفيذ الصفقة: {r.status_code} {r.text[:300]}")
-        return {"error": r.text[:300]}
+        if r.ok or r.status_code == 201:
+            fill = result.get("orderFillTransaction", {})
+            print(f"✅ صفقة {action} {instrument} تنفذت! price={fill.get('price')}")
+            return {"success": True, "fill": fill}
+        print(f"❌ فشل: {r.status_code} {r.text[:300]}")
+        return {"error": r.text[:200]}
     except Exception as e:
         print(f"❌ خطأ: {e}")
         return {"error": str(e)}
 
 
-def close_position(position_id):
-    url = f"{METAAPI_BASE}/users/current/accounts/{METAAPI_ACCOUNT_ID}/trade"
-    payload = {
-        "actionType": "POSITION_CLOSE_ID",
-        "positionId": position_id,
-    }
+def close_trade(trade_id):
+    url = f"{OANDA_BASE}/v3/accounts/{OANDA_ACCOUNT_ID}/trades/{trade_id}/close"
     try:
-        r = requests.post(url, json=payload, headers=_headers(), timeout=15)
+        r = requests.put(url, headers=_headers(), timeout=15)
         if r.ok:
-            print(f"✅ صفقة {position_id} انقفلت")
+            print(f"✅ صفقة {trade_id} انقفلت")
             return True
-        print(f"❌ فشل اقفال الصفقة: {r.text[:200]}")
+        print(f"❌ فشل اقفال: {r.text[:200]}")
     except Exception as e:
         print(f"❌ خطأ اقفال: {e}")
     return False
 
 
 def close_all():
-    positions = get_positions()
+    trades = get_open_trades()
     closed = 0
-    for pos in positions or []:
-        if pos.get("symbol") == SYMBOL:
-            if close_position(pos.get("id")):
-                closed += 1
+    for trade in trades:
+        if close_trade(trade["id"]):
+            closed += 1
     return closed
