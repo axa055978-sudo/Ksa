@@ -12,6 +12,7 @@ import requests
 import numpy as np
 from datetime import datetime
 import yfinance as yf
+from auto_trader import execute_trade, has_open_position, get_account_info, close_all
 
 # ============================================================
 # Configuration
@@ -264,13 +265,31 @@ def main():
         print("✅ ملخص السوق ارسل!")
         return
 
+    auto_trade = os.environ.get("METAAPI_TOKEN", "") != ""
+
     if data["action"] in ("BUY", "SELL"):
         last = load_last_signal()
         if last == data["action"]:
             print(f"⏸️ نفس الاشارة السابقة ({data['action']}) — ما نكرر")
             return
 
-        msg = format_signal(data)
+        if auto_trade:
+            result = execute_trade(data["action"], data["price"])
+            if result and not result.get("skip"):
+                action_ar = "شراء" if data["action"] == "BUY" else "بيع"
+                if result.get("error"):
+                    trade_status = f"\n\n❌ <b>فشل التنفيذ:</b> {result['error'][:100]}"
+                else:
+                    trade_status = f"\n\n✅ <b>تم التنفيذ التلقائي!</b> صفقة {action_ar} مفتوحة على حسابك"
+                msg = format_signal(data) + trade_status
+            elif result and result.get("skip"):
+                print(f"⏸️ صفقة مفتوحة بالفعل")
+                return
+            else:
+                msg = format_signal(data) + "\n\n⚠️ ما قدر ينفذ — شيك الحساب"
+        else:
+            msg = format_signal(data)
+
         if send_telegram(msg):
             save_last_signal(data["action"])
             print(f"🚀 اشارة {data['action']} ارسلت!")
@@ -278,7 +297,24 @@ def main():
         save_last_signal("")
         now = datetime.now()
         if now.minute < 5:
-            msg = format_summary(data)
+            if auto_trade:
+                acct = get_account_info()
+                if acct:
+                    balance = acct.get("balance", 0)
+                    equity = acct.get("equity", 0)
+                    profit = acct.get("profit", 0)
+                    profit_emoji = "🟢" if profit >= 0 else "🔴"
+                    acct_line = (
+                        f"\n\n💼 <b>حسابك:</b>\n"
+                        f"💰 الرصيد: ${balance:,.2f}\n"
+                        f"📊 الملكية: ${equity:,.2f}\n"
+                        f"{profit_emoji} الربح: ${profit:,.2f}"
+                    )
+                else:
+                    acct_line = ""
+                msg = format_summary(data) + acct_line
+            else:
+                msg = format_summary(data)
             send_telegram(msg)
             print("📊 ملخص كل ساعة ارسل!")
         else:
