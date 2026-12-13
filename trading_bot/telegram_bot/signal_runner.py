@@ -136,12 +136,17 @@ def analyze():
 # Send Telegram Message
 # ============================================================
 def send_telegram(text):
-    if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
+    token = TELEGRAM_BOT_TOKEN.strip()
+    chat_id = TELEGRAM_CHAT_ID.strip()
+
+    if not token or not chat_id:
         print("❌ Token او Chat ID ناقص!")
         return False
 
-    url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
-    data = {"chat_id": TELEGRAM_CHAT_ID, "text": text, "parse_mode": "HTML"}
+    print(f"🔑 Token length: {len(token)}, starts with: {token[:4]}..., Chat ID: {chat_id}")
+
+    url = f"https://api.telegram.org/bot{token}/sendMessage"
+    data = {"chat_id": chat_id, "text": text, "parse_mode": "HTML"}
 
     try:
         r = requests.post(url, json=data, timeout=10)
