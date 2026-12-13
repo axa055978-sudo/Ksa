@@ -2,14 +2,17 @@
 Telegram Gold Signal Bot — Configuration
 """
 
+import os
+
 # ============================================================
 # Telegram Bot Token
-# احصل عليه من @BotFather على تيليقرام
+# يقرأ من environment variable عشان الامان
+# export TELEGRAM_BOT_TOKEN="your_token_here"
 # ============================================================
-TELEGRAM_BOT_TOKEN = "YOUR_BOT_TOKEN_HERE"
+TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 
 # Chat ID تبعك — البوت يرسله لك اوتوماتيك لما تضغط /start
-TELEGRAM_CHAT_ID = ""
+TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
 
 # ============================================================
 # Gold Analysis Settings
