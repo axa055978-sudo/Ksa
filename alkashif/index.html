@@ -6,10 +6,31 @@
 <meta name="theme-color" content="#059669">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" crossorigin="use-credentials">
-<title>الكاشف — قارن أسعار التوصيل</title>
+<link rel="manifest" href="manifest.json" crossorigin="use-credentials">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>الكاشف — قارن أسعار التوصيل في السعودية</title>
+<meta name="description" content="قارن أسعار التوصيل بين جاهز وهنقرستيشن ومرسول وكيتا وتو يو. اكتشف أرخص خيار لطلبك في الرياض وجدة والدمام وكل مدن السعودية.">
+<meta name="keywords" content="مقارنة أسعار التوصيل, جاهز, هنقرستيشن, مرسول, كيتا, تو يو, توصيل طعام السعودية, أرخص توصيل, الكاشف">
+<meta name="author" content="الكاشف">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://axa055978-sudo.github.io/Ksa/alkashif/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="الكاشف — قارن أسعار التوصيل في السعودية">
+<meta property="og:description" content="شوف وين الطبخة أرخص! قارن أسعار نفس الوجبة بين جاهز وهنقرستيشن ومرسول وكيتا وتو يو 🔍">
+<meta property="og:url" content="https://axa055978-sudo.github.io/Ksa/alkashif/">
+<meta property="og:image" content="https://axa055978-sudo.github.io/Ksa/alkashif/og-image.png">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:site_name" content="الكاشف">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="الكاشف — قارن أسعار التوصيل في السعودية">
+<meta name="twitter:description" content="شوف وين الطبخة أرخص! قارن الأسعار بين 5 تطبيقات توصيل 🔍">
+<meta name="twitter:image" content="https://axa055978-sudo.github.io/Ksa/alkashif/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<!-- Google Analytics — استبدل G-XXXXXXXXXX بمعرفك -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script>
 <style>
 :root{
 --g:#059669;--g2:#10b981;--g3:#34d399;--g-l:#d1fae5;--g-d:#047857;--g-bg:#f0fdf4;
@@ -177,6 +198,8 @@ button{cursor:pointer;background:none}
 /* ═══ FOOTER ═══ */
 .footer{text-align:center;padding:20px 16px 8px;font-size:11px;color:var(--tx3);line-height:2}
 .footer a{color:var(--g);text-decoration:none;font-weight:700}
+.pr-open{font-size:12px;color:var(--g);font-weight:700;min-width:18px;text-align:center}
+.pr:hover{background:rgba(5,150,105,.04);border-radius:8px}
 </style>
 </head>
 <body>
@@ -237,10 +260,21 @@ button{cursor:pointer;background:none}
 <h2>❤️ المفضلة</h2>
 <div id="favList"></div>
 </div>
+<!-- About page -->
+<div id="pgAbout" class="page">
+<div style="padding:20px;max-width:600px;margin:auto">
+<div style="text-align:center;margin-bottom:24px"><div style="font-size:48px;margin-bottom:8px">🔍</div><h2 style="font-size:22px;font-weight:800;color:#059669;margin:0">الكاشف</h2><p style="color:#6b7280;font-size:14px;margin-top:4px">قارن أسعار التوصيل في السعودية</p></div>
+<div style="background:rgba(5,150,105,.08);border-radius:16px;padding:16px;margin-bottom:16px"><h3 style="font-size:16px;font-weight:700;margin:0 0 8px">🎯 وش الكاشف؟</h3><p style="font-size:14px;color:#374151;line-height:1.8;margin:0">الكاشف هو أول منصة سعودية تقارن لك أسعار نفس الوجبة بين تطبيقات التوصيل المختلفة — جاهز، هنقرستيشن، مرسول، كيتا، وتو يو. بدال ما تفتح كل تطبيق لحاله، الكاشف يوريك الأرخص بضغطة!</p></div>
+<div style="background:rgba(245,158,11,.08);border-radius:16px;padding:16px;margin-bottom:16px"><h3 style="font-size:16px;font-weight:700;margin:0 0 8px">✨ المميزات</h3><ul style="font-size:14px;color:#374151;line-height:2;margin:0;padding-right:20px"><li>مقارنة 5 تطبيقات بضغطة</li><li>40+ مطعم في 8 مدن سعودية</li><li>تحديد الموقع تلقائياً</li><li>حفظ المطاعم المفضلة</li><li>مشاركة المقارنات</li></ul></div>
+<div style="background:rgba(99,102,241,.08);border-radius:16px;padding:16px;margin-bottom:16px"><h3 style="font-size:16px;font-weight:700;margin:0 0 8px">⚠️ تنبيه</h3><p style="font-size:14px;color:#374151;line-height:1.8;margin:0">الأسعار تقريبية وقابلة للتغيير. الكاشف يساعدك تاخذ فكرة عن الفرق بين التطبيقات — الأسعار الدقيقة تلقاها في التطبيق نفسه.</p></div>
+<div style="text-align:center;margin-top:24px"><a href="https://t.me/ksa_deals_kroom" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#059669,#047857);color:#fff;padding:12px 24px;border-radius:12px;text-decoration:none;font-weight:700;font-size:14px">📩 تواصل معنا على تيليقرام</a><p style="font-size:12px;color:#9ca3af;margin-top:12px">صُنع بـ ❤️ في السعودية</p></div>
+</div>
+</div>
 <!-- Bottom Nav -->
 <nav class="bnav"><div class="bnav-inner">
 <button class="bnav-btn on" onclick="goPage('home')" id="navHome"><div class="nb-icon">🏠</div>الرئيسية</button>
 <button class="bnav-btn" onclick="goPage('fav')" id="navFav"><div class="nb-icon" style="position:relative">❤️<span class="fav-count" id="favBadge" style="display:none">0</span></div>المفضلة</button>
+<button class="bnav-btn" onclick="goPage('about')" id="navAbout"><div class="nb-icon">ℹ️</div>عن الكاشف</button>
 <button class="bnav-btn" onclick="sharePage()" id="navShare"><div class="nb-icon">📤</div>شارك</button>
 </div></nav>
 </div>
@@ -256,7 +290,7 @@ const C=[
 {id:'abha',n:'أبها',i:'⛰️',lat:18.2164,lng:42.5053,apps:['jahez','hunger','marsool']},
 {id:'tabuk',n:'تبوك',i:'🏜️',lat:28.3838,lng:36.555,apps:['jahez','marsool']}
 ];
-const A={jahez:{n:'جاهز',c:'#FF6B35'},hunger:{n:'هنقرستيشن',c:'#E6007E'},marsool:{n:'مرسول',c:'#0066FF'},keeta:{n:'كيتا',c:'#FFBE00'},toyou:{n:'تو يو',c:'#00C853'}};
+const A={jahez:{n:'جاهز',c:'#FF6B35',dl:'https://jahez.link/',ios:'https://apps.apple.com/sa/app/jahez/id1234200806',and:'https://play.google.com/store/apps/details?id=com.jahez.app'},hunger:{n:'هنقرستيشن',c:'#E6007E',dl:'https://hungerstation.com/',ios:'https://apps.apple.com/sa/app/hungerstation/id460858498',and:'https://play.google.com/store/apps/details?id=com.hungerstation.hangerstation_app'},marsool:{n:'مرسول',c:'#0066FF',dl:'https://mrsool.co/',ios:'https://apps.apple.com/sa/app/mrsool/id1037aborned',and:'https://play.google.com/store/apps/details?id=com.mrsool.customer'},keeta:{n:'كيتا',c:'#FFBE00',dl:'https://keeta.com/',ios:'https://apps.apple.com/sa/app/keeta/id6467088937',and:'https://play.google.com/store/apps/details?id=com.meituan.keeta'},toyou:{n:'تو يو',c:'#00C853',dl:'https://toyou.sa/',ios:'https://apps.apple.com/sa/app/toyou/id1491638498',and:'https://play.google.com/store/apps/details?id=com.toyou.customer'}};
 const CAT=[
 {id:'all',n:'الكل',e:'🔥'},{id:'burger',n:'برجر',e:'🍔'},{id:'chicken',n:'دجاج',e:'🍗'},
 {id:'shawarma',n:'شاورما',e:'🌯'},{id:'pizza',n:'بيتزا',e:'🍕'},{id:'cafe',n:'كافيه',e:'☕'},
@@ -278,7 +312,31 @@ const R=[
 {id:13,n:'الركن الذهبي',cat:'rice',e:'🍚',d:'كبسة لحم',ct:['riyadh','jeddah','dammam','qassim'],p:{jahez:[35,9,38],hunger:[33,5,32],marsool:[30,5,25],keeta:[36,7,35],toyou:[34,10,40]}},
 {id:14,n:'فطور فارس',cat:'breakfast',e:'🥚',d:'فول + تميس + بيض',ct:['riyadh','jeddah','makkah','madinah'],p:{jahez:[15,5,22],hunger:[18,9,28],marsool:[16,8,18],keeta:[17,5,25],toyou:[16,7,30]}},
 {id:15,n:'شاورما الريم',cat:'shawarma',e:'🌯',d:'شاورما لحم بلدي',ct:['riyadh','qassim','dammam'],p:{jahez:[12,9,28],hunger:[13,5,25],marsool:[14,12,20],keeta:[15,5,28],toyou:[13,8,32]}},
-{id:16,n:'باسكن روبنز',cat:'dessert',e:'🍰',d:'٣ سكوب آيسكريم',ct:['riyadh','jeddah','dammam','makkah','madinah'],p:{jahez:[24,9,30],hunger:[26,5,25],marsool:[25,5,18],keeta:[27,7,28],toyou:[25,10,32]}}
+{id:16,n:'باسكن روبنز',cat:'dessert',e:'🍰',d:'٣ سكوب آيسكريم',ct:['riyadh','jeddah','dammam','makkah','madinah'],p:{jahez:[24,9,30],hunger:[26,5,25],marsool:[25,5,18],keeta:[27,7,28],toyou:[25,10,32]}},
+{id:17,n:'صب واي',cat:'burger',e:'🥪',d:'ساندويتش ٣٠ سم دجاج ترياكي',ct:['riyadh','jeddah','dammam','qassim','makkah','madinah','abha'],p:{jahez:[26,5,30],hunger:[28,9,28],marsool:[27,12,22],keeta:[25,0,32],toyou:[26,8,35]}},
+{id:18,n:'برغرايزر',cat:'burger',e:'🍔',d:'برغرايزر كلاسيك',ct:['riyadh','jeddah','dammam'],p:{jahez:[32,9,28],hunger:[30,5,25],marsool:[35,15,20],keeta:[31,7,30],toyou:[33,10,32]},hot:1},
+{id:19,n:'بوبايز',cat:'chicken',e:'🍗',d:'ساندويتش دجاج كلاسيك',ct:['riyadh','jeddah','dammam','makkah'],p:{jahez:[22,9,30],hunger:[24,5,28],marsool:[25,15,22],keeta:[23,7,30],toyou:[22,10,35]}},
+{id:20,n:'هارديز',cat:'burger',e:'🍔',d:'ثيك برجر ميل',ct:['riyadh','jeddah','dammam','qassim','makkah','madinah','abha'],p:{jahez:[28,5,32],hunger:[30,9,28],marsool:[32,12,25],keeta:[29,7,30],toyou:[28,10,35]}},
+{id:21,n:'ليتل سيزرز',cat:'pizza',e:'🍕',d:'بيتزا بيبروني لارج',ct:['riyadh','jeddah','dammam','qassim','makkah'],p:{jahez:[25,5,30],hunger:[27,9,28],marsool:[28,12,22],keeta:[26,0,32],toyou:[25,8,35]}},
+{id:22,n:'الرومانسية',cat:'rice',e:'🍚',d:'مندي لحم حنيذ',ct:['riyadh','jeddah','dammam','qassim','makkah','madinah','abha','tabuk'],p:{jahez:[42,9,38],hunger:[40,5,32],marsool:[38,5,28],keeta:[43,7,35],toyou:[41,10,40]}},
+{id:23,n:'ماما نورة',cat:'shawarma',e:'🌯',d:'شاورما دجاج سبيشل',ct:['riyadh','jeddah','dammam','makkah'],p:{jahez:[16,5,28],hunger:[18,9,25],marsool:[17,12,20],keeta:[19,7,30],toyou:[17,8,32]}},
+{id:24,n:'كوفة',cat:'chicken',e:'🍗',d:'وجبة بروستد ٣ قطع',ct:['riyadh','jeddah','dammam','qassim'],p:{jahez:[18,5,25],hunger:[20,9,30],marsool:[19,12,20],keeta:[18,0,28],toyou:[19,8,32]}},
+{id:25,n:'الصاج الذهبي',cat:'shawarma',e:'🌯',d:'شاورما لحم كبير',ct:['riyadh','jeddah','dammam','qassim','makkah','madinah'],p:{jahez:[20,9,28],hunger:[18,5,25],marsool:[22,15,22],keeta:[21,7,28],toyou:[20,10,30]}},
+{id:26,n:'تشيليز',cat:'burger',e:'🍔',d:'بيق ماوث برجر',ct:['riyadh','jeddah','dammam','makkah'],p:{jahez:[55,9,40],hunger:[52,5,35],marsool:[58,15,30],keeta:[54,7,38],toyou:[56,10,42]}},
+{id:27,n:'شيك شاك',cat:'burger',e:'🍔',d:'شاك برجر سينجل',ct:['riyadh','jeddah','dammam'],p:{jahez:[38,9,32],hunger:[36,5,28],marsool:[40,15,25],keeta:[37,7,30],toyou:[39,10,35]},isNew:1},
+{id:28,n:'فايف قايز',cat:'burger',e:'🍔',d:'تشيز برجر + بطاطس',ct:['riyadh','jeddah'],p:{jahez:[65,9,35],hunger:[62,5,30],marsool:[68,15,28],keeta:[64,7,32],toyou:[66,10,38]}},
+{id:29,n:'وينديز',cat:'burger',e:'🍔',d:'دبل ستاك ميل',ct:['riyadh','jeddah','dammam'],p:{jahez:[30,9,30],hunger:[28,5,28],marsool:[32,15,22],keeta:[31,7,30],toyou:[29,10,35]}},
+{id:30,n:'دانكن',cat:'cafe',e:'☕',d:'لاتيه + دونات',ct:['riyadh','jeddah','dammam','qassim','makkah','madinah','abha','tabuk'],p:{jahez:[20,5,25],hunger:[22,9,28],marsool:[21,8,20],keeta:[19,0,22],toyou:[20,7,30]}},
+{id:31,n:'تيم هورتنز',cat:'cafe',e:'☕',d:'فرنش فانيلا + مافن',ct:['riyadh','jeddah','dammam','qassim'],p:{jahez:[24,5,28],hunger:[26,9,30],marsool:[25,12,22],keeta:[23,7,25],toyou:[24,10,32]}},
+{id:32,n:'كرسبي كريم',cat:'dessert',e:'🍰',d:'دزينة أوريجنال قلايزد',ct:['riyadh','jeddah','dammam','makkah'],p:{jahez:[40,9,30],hunger:[42,5,28],marsool:[44,15,22],keeta:[41,7,30],toyou:[40,10,35]}},
+{id:33,n:'سينابون',cat:'dessert',e:'🍰',d:'ميني بون ٤ قطع',ct:['riyadh','jeddah','dammam','makkah','madinah'],p:{jahez:[22,5,25],hunger:[24,9,30],marsool:[23,12,20],keeta:[21,7,28],toyou:[22,10,32]}},
+{id:34,n:'ديري كوين',cat:'dessert',e:'🍰',d:'بليزارد أوريو ميديم',ct:['riyadh','jeddah','dammam','qassim','makkah'],p:{jahez:[20,9,25],hunger:[22,5,22],marsool:[21,12,18],keeta:[19,7,25],toyou:[20,8,28]}},
+{id:35,n:'المسحب',cat:'rice',e:'🍚',d:'سليق لحم',ct:['riyadh','jeddah','makkah','madinah'],p:{jahez:[32,5,32],hunger:[30,9,28],marsool:[28,8,25],keeta:[33,7,30],toyou:[31,10,35]}},
+{id:36,n:'تكا',cat:'chicken',e:'🍗',d:'تكا ميل دجاج مشوي',ct:['riyadh','jeddah','dammam','qassim','makkah','madinah'],p:{jahez:[26,5,30],hunger:[28,9,28],marsool:[30,15,22],keeta:[27,7,30],toyou:[26,10,35]}},
+{id:37,n:'قصر الضيافة',cat:'rice',e:'🍚',d:'مضغوط لحم',ct:['riyadh','jeddah','dammam','qassim','makkah','madinah','abha'],p:{jahez:[38,9,35],hunger:[36,5,30],marsool:[35,5,25],keeta:[39,7,32],toyou:[37,10,38]}},
+{id:38,n:'أبل بيز',cat:'burger',e:'🍔',d:'كلاسيك برجر ميل',ct:['riyadh','jeddah','dammam'],p:{jahez:[48,9,38],hunger:[45,5,32],marsool:[50,15,28],keeta:[47,7,35],toyou:[49,10,40]}},
+{id:39,n:'شاكرز',cat:'burger',e:'🍔',d:'شاكر برجر ميل',ct:['riyadh','jeddah'],p:{jahez:[35,9,30],hunger:[33,5,28],marsool:[38,15,22],keeta:[34,7,30],toyou:[36,10,32]},isNew:1},
+{id:40,n:'مشاوي الشرق',cat:'rice',e:'🍚',d:'مشاوي مشكل + أرز',ct:['riyadh','jeddah','dammam','qassim','makkah','madinah','abha','tabuk'],p:{jahez:[45,9,35],hunger:[42,5,30],marsool:[40,5,28],keeta:[46,7,32],toyou:[44,10,38]}}
 ];
 
 let S={city:null,q:'',cat:'all',exp:null,pg:'home'};
@@ -323,12 +381,17 @@ document.getElementById('navHome').classList.add('on');
 document.getElementById('catsBar').style.display='';
 document.getElementById('statsBar').style.display='';
 render()
-}else{
+}else if(pg==='fav'){
 document.getElementById('pgFav').classList.add('on');
 document.getElementById('navFav').classList.add('on');
 document.getElementById('catsBar').style.display='none';
 document.getElementById('statsBar').style.display='none';
 renderFavs()
+}else if(pg==='about'){
+document.getElementById('pgAbout').classList.add('on');
+document.getElementById('navAbout').classList.add('on');
+document.getElementById('catsBar').style.display='none';
+document.getElementById('statsBar').style.display='none';
 }
 }
 function renderFavs(){
@@ -338,6 +401,12 @@ if(!favs.length){fl.innerHTML='<div class="fav-empty"><div class="icon">💔</di
 const rs=R.filter(r=>favs.includes(r.id)&&r.ct.includes(city.id));
 if(!rs.length){fl.innerHTML='<div class="fav-empty"><div class="icon">📍</div><h3>مفضلاتك مب متوفرة في '+city.n+'</h3></div>';return}
 fl.innerHTML='<div class="list">'+rs.map(r=>buildCard(r,city)).join('')+'</div>'
+}
+
+function openApp(a){
+const app=A[a];if(!app)return;
+window.open(app.dl,'_blank');
+if(typeof gtag==='function')gtag('event','app_click',{app_name:app.n});
 }
 
 function detectLoc(){
@@ -350,7 +419,7 @@ for(const c of C){const d=Math.hypot(c.lat-p.coords.latitude,c.lng-p.coords.long
 selCity(nr.id)
 },()=>{txt.textContent='ما قدرنا — اختر يدوياً';btn.classList.remove('loading')},{timeout:8000})
 }
-function selCity(id){S.city=id;S.exp=null;try{localStorage.setItem('kf_c',id)}catch(e){}closeCM();startApp()}
+function selCity(id){S.city=id;S.exp=null;try{localStorage.setItem('kf_c',id)}catch(e){}closeCM();startApp();if(typeof gtag==='function')gtag('event','select_city',{city:id})}
 function openCM(){document.getElementById('cityBg').classList.add('active')}
 function closeCM(){document.getElementById('cityBg').classList.remove('active')}
 function buildCityGrid(){document.getElementById('cGrid').innerHTML=C.map(c=>'<button class="city-card" onclick="selCity(\''+c.id+'\')"><span class="ci">'+c.i+'</span><span>'+c.n+'</span></button>').join('')}
@@ -358,7 +427,7 @@ function buildCityGrid(){document.getElementById('cGrid').innerHTML=C.map(c=>'<b
 function renderCats(){document.getElementById('catsBar').innerHTML=CAT.map(c=>'<button class="chip'+(c.id===S.cat?' on':'')+'" onclick="filterCat(\''+c.id+'\')">'+c.e+' '+c.n+'</button>').join('')}
 function filterCat(id){S.cat=id;S.exp=null;renderCats();render()}
 function doSearch(v){S.q=v.trim();S.exp=null;render()}
-function toggle(id){S.exp=S.exp===id?null:id;render()}
+function toggle(id){S.exp=S.exp===id?null:id;render();if(S.exp&&typeof gtag==='function'){const r=R.find(x=>x.id===id);gtag('event','compare_prices',{restaurant:r?r.n:''})}}
 
 function getFiltered(){
 const city=C.find(c=>c.id===S.city);if(!city)return[];
@@ -383,13 +452,14 @@ const maxT=Math.max(...rows.map(x=>x.t));
 detail='<div class="rc-detail-in">'+rows.map(x=>{
 const pct=Math.round((x.t/maxT)*100);
 const barColor=x.top?'':('background:'+A[x.a].c);
-return '<div class="pr'+(x.top?' top':'')+(x.last?' last':'')+'">'+
+return '<div class="pr'+(x.top?' top':'')+(x.last?' last':'')+'" onclick="openApp(\''+x.a+'\')" style="cursor:pointer">'+
 '<span class="pr-dot" style="background:'+A[x.a].c+'"></span>'+
 '<span class="pr-app">'+A[x.a].n+'</span>'+
 (x.top?'<span class="pr-badge">الأرخص</span>':'')+
 '<div class="pr-bar-wrap"><div class="pr-bar" style="--w:'+pct+'%;'+barColor+'">'+x.p[0]+'+'+x.p[1]+'</div></div>'+
 '<span class="pr-total">'+x.t+'</span>'+
 '<span class="pr-time">'+x.p[2]+'د 🕐</span>'+
+'<span class="pr-open">↗</span>'+
 '</div>'
 }).join('')+'<div class="rc-updated">الأسعار تقريبية · آخر تحديث ١٤ ديسمبر</div></div>'
 }
