@@ -2,253 +2,449 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#059669">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" crossorigin="use-credentials">
 <title>الكاشف — قارن أسعار التوصيل</title>
-<meta name="description" content="الكاشف منصة سعودية لمقارنة أسعار توصيل الطعام بين جاهز وهنقرستيشن ومرسول وكيتا وتو يو. تحدد موقعك وتعرض المطاعم القريبة وتبين لك وين الطبق أرخص مع رسوم التوصيل والوقت.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--g:#059669;--g-l:#d1fae5;--g-d:#047857;--a:#f59e0b;--a-l:#fef3c7;--r:#ef4444;--bg:#f8fafc;--card:#fff;--tx:#0f172a;--tx2:#64748b;--tx3:#94a3b8;--brd:#e2e8f0;--sh:0 1px 3px rgba(0,0,0,.08);--sh2:0 4px 12px rgba(0,0,0,.1);--rad:14px;--jahez:#FF6B35;--hunger:#E6007E;--marsool:#0066FF;--keeta:#FFBE00;--toyou:#00C853}
-@media(prefers-color-scheme:dark){:root{--bg:#0f172a;--card:#1e293b;--tx:#f1f5f9;--tx2:#94a3b8;--tx3:#64748b;--brd:#334155;--sh:0 1px 3px rgba(0,0,0,.3);--sh2:0 4px 12px rgba(0,0,0,.4);--g-l:#064e3b;--a-l:#78350f}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-*{margin:0;padding:0;box-sizing:border-box;-webkit-box-sizing:border-box}
-body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--tx);-webkit-tap-highlight-color:transparent;padding-bottom:env(safe-area-inset-bottom,0);-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+:root{
+--g:#059669;--g2:#10b981;--g3:#34d399;--g-l:#d1fae5;--g-d:#047857;--g-bg:#f0fdf4;
+--a:#f59e0b;--a2:#fbbf24;--a-l:#fef3c7;
+--r:#ef4444;
+--bg:#f0fdf4;--card:rgba(255,255,255,.85);--card-s:rgba(255,255,255,.6);
+--tx:#0f172a;--tx2:#475569;--tx3:#94a3b8;--brd:rgba(5,150,105,.12);
+--sh:0 2px 16px rgba(5,150,105,.08);--sh2:0 8px 32px rgba(5,150,105,.15);
+--glass:saturate(180%) blur(20px);--rad:18px;
+--jahez:#FF6B35;--hunger:#E6007E;--marsool:#0066FF;--keeta:#FFBE00;--toyou:#00C853;
+--nav-h:72px;
+}
+@media(prefers-color-scheme:dark){:root{
+--bg:#0a1a10;--card:rgba(20,50,35,.75);--card-s:rgba(20,50,35,.5);
+--tx:#e2f5ec;--tx2:#8fb5a0;--tx3:#5a7d6a;--brd:rgba(16,185,129,.15);
+--sh:0 2px 16px rgba(0,0,0,.3);--sh2:0 8px 32px rgba(0,0,0,.4);
+--g-l:rgba(5,150,105,.15);--a-l:rgba(245,158,11,.12);--g-bg:#0a1a10;
+}}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--tx);-webkit-tap-highlight-color:transparent;overflow-x:hidden;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
 ::-webkit-scrollbar{display:none}
-input,button{-webkit-appearance:none;-moz-appearance:none;appearance:none;border-radius:0}
+input,button,select{font-family:inherit;-webkit-appearance:none;border:none;outline:none}
+button{cursor:pointer;background:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes countUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes heartPop{0%{transform:scale(1)}25%{transform:scale(1.3)}50%{transform:scale(.9)}100%{transform:scale(1)}}
+@keyframes slideUp{from{transform:translateY(100%);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes toastIn{from{transform:translateY(80px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes toastOut{from{transform:translateY(0);opacity:1}to{transform:translateY(80px);opacity:0}}
+@keyframes logoReveal{0%{transform:scale(.5) rotate(-10deg);opacity:0}60%{transform:scale(1.1) rotate(2deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+@keyframes barGrow{from{width:0}to{width:var(--w)}}
+.anim-item{opacity:0;animation:fadeUp .5s ease forwards}
+.anim-item:nth-child(1){animation-delay:.05s}.anim-item:nth-child(2){animation-delay:.1s}.anim-item:nth-child(3){animation-delay:.15s}.anim-item:nth-child(4){animation-delay:.2s}.anim-item:nth-child(5){animation-delay:.25s}.anim-item:nth-child(6){animation-delay:.3s}.anim-item:nth-child(7){animation-delay:.35s}.anim-item:nth-child(8){animation-delay:.4s}
+
+/* ═══ SPLASH ═══ */
+#splash{position:fixed;inset:0;z-index:999;background:linear-gradient(145deg,#059669,#047857,#065f46);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s,visibility .6s}
+#splash.hide{opacity:0;visibility:hidden}
+#splash .logo-icon{font-size:72px;animation:logoReveal .8s cubic-bezier(.34,1.56,.64,1) forwards}
+#splash h1{font-size:32px;font-weight:900;color:#fff;margin-top:16px;opacity:0;animation:fadeUp .5s .4s ease forwards}
+#splash p{font-size:14px;color:rgba(255,255,255,.7);margin-top:8px;opacity:0;animation:fadeUp .5s .6s ease forwards}
+#splash .loader{width:48px;height:4px;background:rgba(255,255,255,.2);border-radius:2px;margin-top:32px;overflow:hidden;opacity:0;animation:fadeUp .5s .7s ease forwards}
+#splash .loader-bar{width:0;height:100%;background:#fff;border-radius:2px;animation:splashLoad 1.2s .8s ease forwards}
+@keyframes splashLoad{to{width:100%}}
+
+/* ═══ CITY MODAL ═══ */
+.modal-bg{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .3s}
+.modal-bg.active{opacity:1;pointer-events:all}
+.modal-sheet{position:fixed;bottom:0;left:0;right:0;z-index:101;background:var(--bg);border-radius:28px 28px 0 0;max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0));transform:translateY(100%);transition:transform .4s cubic-bezier(.32,.72,0,1)}
+.modal-bg.active+.modal-sheet,.modal-bg.active~.modal-sheet{transform:translateY(0)}
+.modal-handle{width:36px;height:4px;background:var(--brd);border-radius:2px;margin:0 auto 24px}
+.modal-hero{text-align:center;margin-bottom:24px}
+.modal-hero .icon{width:80px;height:80px;background:linear-gradient(135deg,var(--g),var(--g2));border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:40px;margin:0 auto 16px;box-shadow:0 8px 24px rgba(5,150,105,.3)}
+.modal-hero h2{font-size:24px;font-weight:900}
+.modal-hero p{font-size:14px;color:var(--tx2);margin-top:4px}
+.geo-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px;background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;border-radius:16px;font-size:16px;font-weight:700;box-shadow:0 4px 16px rgba(5,150,105,.3);transition:transform .15s,box-shadow .15s;margin-bottom:20px}
+.geo-btn:active{transform:scale(.97);box-shadow:0 2px 8px rgba(5,150,105,.2)}
+.geo-btn.loading{opacity:.7;pointer-events:none}
+.sep{display:flex;align-items:center;gap:12px;margin-bottom:20px;color:var(--tx3);font-size:13px;font-weight:600}
+.sep::before,.sep::after{content:'';flex:1;height:1px;background:var(--brd)}
+.city-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.city-card{padding:16px 14px;background:var(--card);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);border:1.5px solid var(--brd);border-radius:16px;display:flex;align-items:center;gap:12px;transition:all .2s;font-size:15px;font-weight:700;color:var(--tx)}
+.city-card:active{transform:scale(.96);border-color:var(--g);background:var(--g-l)}
+.city-card .ci{font-size:28px}
+
+/* ═══ HEADER ═══ */
+.hdr{position:sticky;top:0;z-index:50;background:linear-gradient(135deg,#059669 0%,#047857 50%,#065f46 100%);padding:calc(env(safe-area-inset-top,12px) + 10px) 16px 14px;color:#fff}
+.hdr-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.hdr-logo{font-size:22px;font-weight:900;display:flex;align-items:center;gap:8px}
+.hdr-logo span{font-size:26px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.2))}
+.hdr-city{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:8px 14px;border-radius:24px;font-size:13px;font-weight:700;color:#fff;border:1px solid rgba(255,255,255,.2);transition:background .15s}
+.hdr-city:active{background:rgba(255,255,255,.25)}
+.search-wrap{position:relative}
+.search-wrap input{width:100%;padding:12px 16px 12px 44px;border-radius:14px;font-size:15px;font-weight:600;background:rgba(255,255,255,.95);color:#0f172a;box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.search-wrap input::placeholder{color:#94a3b8;font-weight:500}
+.search-wrap .si{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:20px}
+
+/* ═══ CATEGORIES ═══ */
+.cats{display:flex;gap:8px;padding:14px 16px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;background:var(--bg);position:sticky;top:0;z-index:40}
+.chip{flex-shrink:0;padding:10px 18px;border-radius:24px;border:1.5px solid var(--brd);background:var(--card);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);font-size:13px;font-weight:700;color:var(--tx2);transition:all .2s;white-space:nowrap}
+.chip.on{background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(5,150,105,.25)}
+.chip:active{transform:scale(.94)}
+
+/* ═══ STATS ═══ */
+.stats{display:flex;gap:8px;padding:6px 16px 14px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.st{flex-shrink:0;display:flex;align-items:center;gap:8px;padding:10px 16px;background:var(--card);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);border-radius:14px;border:1px solid var(--brd);font-size:12px;font-weight:600;color:var(--tx2)}
+.st .n{color:var(--g);font-weight:900;font-size:16px}
+
+/* ═══ CARDS ═══ */
+.list{padding:0 16px calc(var(--nav-h) + 24px);display:flex;flex-direction:column;gap:14px}
+.rc{background:var(--card);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);border-radius:var(--rad);border:1px solid var(--brd);box-shadow:var(--sh);overflow:hidden;transition:all .3s}
+.rc.exp{box-shadow:var(--sh2);border-color:var(--g)}
+.rc-top{padding:16px;display:flex;flex-direction:column;gap:10px}
+.rc-head{display:flex;align-items:center;gap:12px}
+.rc-emo{font-size:36px;width:56px;height:56px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--g-l),var(--bg));border-radius:16px;flex-shrink:0}
+.rc-info{flex:1;min-width:0}
+.rc-row1{display:flex;align-items:center;justify-content:space-between}
+.rc-name{font-size:17px;font-weight:800;line-height:1.3}
+.rc-badges{display:flex;gap:4px}
+.rc-badge{font-size:10px;padding:3px 8px;border-radius:8px;font-weight:700}
+.rc-badge.trend{background:linear-gradient(135deg,#ef4444,#f97316);color:#fff}
+.rc-badge.new{background:linear-gradient(135deg,var(--g),var(--g2));color:#fff}
+.rc-dish{font-size:13px;color:var(--tx2);margin-top:3px}
+.rc-fav{width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:20px;border-radius:50%;background:var(--bg);border:1px solid var(--brd);transition:all .2s;flex-shrink:0}
+.rc-fav.loved{background:#fef2f2;border-color:#fca5a5;animation:heartPop .4s ease}
+.rc-best{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(135deg,rgba(5,150,105,.08),rgba(16,185,129,.05));border:1px solid rgba(5,150,105,.15);border-radius:14px}
+.rc-best-i{font-size:22px}
+.rc-best-m{flex:1}
+.rc-best-l{font-size:11px;color:var(--g-d);font-weight:600}
+.rc-best-r{display:flex;align-items:baseline;gap:6px;margin-top:3px}
+.rc-best-app{font-size:13px;font-weight:700;color:var(--g-d)}
+.rc-best-p{font-size:22px;font-weight:900;color:var(--g-d)}
+.rc-best-u{font-size:11px;color:var(--g-d)}
+.rc-save{padding:6px 12px;background:linear-gradient(135deg,var(--a),var(--a2));color:#fff;border-radius:10px;font-size:12px;font-weight:800;white-space:nowrap;flex-shrink:0;box-shadow:0 2px 8px rgba(245,158,11,.3)}
+.rc-actions{display:flex;align-items:center;justify-content:space-between;padding-top:4px}
+.rc-toggle{font-size:13px;color:var(--g);font-weight:700;display:flex;align-items:center;gap:4px}
+.rc-share{width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:16px;border-radius:10px;background:var(--bg);border:1px solid var(--brd)}
+
+/* ═══ DETAIL ═══ */
+.rc-detail{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.32,.72,0,1)}
+.rc.exp .rc-detail{max-height:800px}
+.rc-detail-in{padding:0 16px 16px}
+.pr{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;margin-bottom:8px;background:var(--bg);border:1.5px solid transparent;transition:all .2s}
+.pr.top{background:linear-gradient(135deg,rgba(5,150,105,.1),rgba(16,185,129,.05));border-color:var(--g)}
+.pr.last{opacity:.5}
+.pr-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;box-shadow:0 2px 4px rgba(0,0,0,.15)}
+.pr-app{font-size:13px;font-weight:800;width:75px;flex-shrink:0}
+.pr-bar-wrap{flex:1;height:28px;background:rgba(0,0,0,.04);border-radius:8px;position:relative;overflow:hidden}
+.pr-bar{height:100%;border-radius:8px;display:flex;align-items:center;justify-content:flex-end;padding:0 8px;font-size:12px;font-weight:800;color:#fff;animation:barGrow .6s ease forwards;min-width:40px}
+.top .pr-bar{background:linear-gradient(90deg,var(--g),var(--g2))}
+.pr-total{font-size:14px;font-weight:900;width:52px;text-align:center;flex-shrink:0}
+.top .pr-total{color:var(--g)}
+.pr-time{font-size:11px;color:var(--tx3);white-space:nowrap;width:40px;text-align:center;flex-shrink:0}
+.pr-badge{font-size:9px;padding:2px 7px;background:var(--g);color:#fff;border-radius:6px;font-weight:700;flex-shrink:0}
+.rc-updated{text-align:center;font-size:11px;color:var(--tx3);margin-top:10px}
+
+/* ═══ EMPTY ═══ */
+.empty{text-align:center;padding:60px 24px}
+.empty .icon{font-size:56px;margin-bottom:16px}
+.empty h3{font-size:20px;font-weight:800;margin-bottom:8px}
+.empty p{color:var(--tx2);font-size:14px}
+
+/* ═══ BOTTOM NAV ═══ */
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:60;padding:0 16px calc(env(safe-area-inset-bottom,0) + 8px);pointer-events:none}
+.bnav-inner{background:var(--card);backdrop-filter:saturate(200%) blur(24px);-webkit-backdrop-filter:saturate(200%) blur(24px);border:1px solid var(--brd);border-radius:20px;display:flex;align-items:center;justify-content:space-around;padding:8px 0;box-shadow:0 -4px 24px rgba(0,0,0,.08);pointer-events:all}
+.bnav-btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 16px;border-radius:14px;font-size:10px;font-weight:700;color:var(--tx3);transition:all .2s}
+.bnav-btn.on{color:var(--g)}
+.bnav-btn.on .nb-icon{background:var(--g-l)}
+.nb-icon{font-size:22px;width:40px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:12px;transition:background .2s}
+.bnav-btn:active{transform:scale(.9)}
+.fav-count{position:absolute;top:-4px;right:-4px;width:18px;height:18px;background:var(--r);color:#fff;font-size:9px;font-weight:800;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg)}
+
+/* ═══ TOAST ═══ */
+.toast{position:fixed;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0) + 16px);left:50%;transform:translateX(-50%);z-index:200;padding:12px 24px;background:var(--tx);color:var(--bg);border-radius:14px;font-size:14px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.2);animation:toastIn .3s ease;white-space:nowrap}
+.toast.out{animation:toastOut .3s ease forwards}
+
+/* ═══ FAV PAGE ═══ */
+.page{display:none;padding:80px 16px calc(var(--nav-h) + 24px)}
+.page.on{display:block}
+.page h2{font-size:24px;font-weight:900;margin-bottom:16px}
+.fav-empty{text-align:center;padding:40px 20px;color:var(--tx2)}
+.fav-empty .icon{font-size:48px;margin-bottom:12px}
+
+/* ═══ FOOTER ═══ */
+.footer{text-align:center;padding:20px 16px 8px;font-size:11px;color:var(--tx3);line-height:2}
+.footer a{color:var(--g);text-decoration:none;font-weight:700}
 </style>
 </head>
 <body>
 
-<!-- City Picker Modal -->
-<style>
-.modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);z-index:100;display:flex;-webkit-display:flex;align-items:flex-end;-webkit-align-items:flex-end;justify-content:center;-webkit-justify-content:center;opacity:0;pointer-events:none;-webkit-transition:opacity .3s;transition:opacity .3s}
-.modal-overlay.active{opacity:1;pointer-events:all}
-.modal{background:var(--card);border-radius:24px 24px 0 0;width:100%;max-width:500px;max-height:85vh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0));-webkit-transform:translateY(100%);transform:translateY(100%);-webkit-transition:-webkit-transform .35s cubic-bezier(.32,.72,0,1);transition:transform .35s cubic-bezier(.32,.72,0,1)}
-.modal-overlay.active .modal{-webkit-transform:translateY(0);transform:translateY(0)}
-.modal-handle{width:40px;height:4px;background:var(--brd);border-radius:2px;margin:0 auto 20px}
-.modal h2{font-size:22px;font-weight:800;text-align:center;margin-bottom:4px}
-.modal p{text-align:center;color:var(--tx2);font-size:14px;margin-bottom:20px}
-.geo-btn{display:flex;-webkit-display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;background:var(--g);color:#fff;border:none;border-radius:12px;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;margin-bottom:16px;-webkit-transition:-webkit-transform .15s;transition:transform .15s}
-.geo-btn:active{-webkit-transform:scale(.97);transform:scale(.97)}
-.geo-btn.loading{opacity:.7;pointer-events:none}
-.divider{display:flex;align-items:center;gap:12px;margin-bottom:16px;color:var(--tx3);font-size:13px}
-.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--brd)}
-.city-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.city-card{display:flex;-webkit-display:flex;align-items:center;gap:10px;padding:14px;background:var(--bg);border:2px solid var(--brd);border-radius:12px;cursor:pointer;font-family:inherit;font-size:15px;font-weight:600;-webkit-transition:border-color .15s,-webkit-transform .15s;transition:border-color .15s,transform .15s}
-.city-card:active{-webkit-transform:scale(.97);transform:scale(.97)}
-.city-card:hover{border-color:var(--g)}
-.city-card .icon{font-size:24px}
-</style>
+<!-- SPLASH -->
+<div id="splash">
+<div class="logo-icon">🔍</div>
+<h1>الكاشف</h1>
+<p>قارن أسعار التوصيل في ثانية</p>
+<div class="loader"><div class="loader-bar"></div></div>
+</div>
 
-<div class="modal-overlay" id="cityModal">
-<div class="modal">
+<!-- CITY MODAL -->
+<div class="modal-bg" id="cityBg" onclick="if(event.target===this)closeCM()"></div>
+<div class="modal-sheet" id="citySheet">
 <div class="modal-handle"></div>
-<div style="text-align:center;margin-bottom:12px"><span style="font-size:48px">📍</span></div>
+<div class="modal-hero">
+<div class="icon">📍</div>
 <h2>وين أنت؟</h2>
-<p>عشان نعرض لك المطاعم والأسعار القريبة منك</p>
-<button class="geo-btn" id="geoBtn" onclick="detectLocation()">
-<span>📍</span> <span id="geoBtnText">حدد موقعي تلقائياً</span>
-</button>
-<div class="divider">أو اختر مدينتك</div>
-<div class="city-grid" id="cityGrid"></div>
+<p>نبي نعرض لك المطاعم والأسعار القريبة</p>
 </div>
+<button class="geo-btn" id="geoBtn" onclick="detectLoc()">
+<span>📍</span><span id="geoTxt">حدد موقعي تلقائياً</span>
+</button>
+<div class="sep">أو اختر مدينتك</div>
+<div class="city-grid" id="cGrid"></div>
 </div>
 
+<!-- APP -->
+<div id="app" style="display:none">
 <!-- Header -->
-<style>
-.header{position:-webkit-sticky;position:sticky;top:0;z-index:50;background:var(--g);padding:calc(env(safe-area-inset-top,12px) + 8px) 16px 12px;color:#fff}
-.header-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.logo{font-size:20px;font-weight:900;display:flex;align-items:center;gap:6px}
-.logo span{font-size:22px}
-.city-select{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.18);padding:6px 12px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;border:none;color:#fff;font-family:inherit;transition:background .15s}
-.city-select:active{background:rgba(255,255,255,.3)}
-.search-box{position:relative}
-.search-box input{width:100%;padding:10px 16px 10px 40px;border:none;border-radius:12px;font-family:inherit;font-size:16px;background:rgba(255,255,255,.95);color:#0f172a;outline:none;-webkit-appearance:none}
-.search-box input::placeholder{color:#94a3b8}
-.search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:18px;color:#94a3b8}
-</style>
-
-<header class="header" id="appHeader" style="display:none">
-<div class="header-row">
-<div class="logo"><span>🔍</span> الكاشف</div>
-<button class="city-select" onclick="openCityModal()">
-<span id="cityName">الرياض</span> <span>▾</span>
-</button>
+<header class="hdr">
+<div class="hdr-top">
+<div class="hdr-logo"><span>🔍</span>الكاشف</div>
+<button class="hdr-city" onclick="openCM()"><span id="cName">الرياض</span> ▾</button>
 </div>
-<div class="search-box">
-<input type="text" id="searchInput" placeholder="ابحث عن مطعم أو طبق..." oninput="handleSearch(this.value)">
-<span class="search-icon">🔍</span>
+<div class="search-wrap">
+<input type="text" id="sInput" placeholder="ابحث عن مطعم أو طبق..." oninput="doSearch(this.value)">
+<span class="si">🔍</span>
 </div>
 </header>
-
-<!-- Categories -->
-<style>
-.cats{display:flex;-webkit-display:flex;gap:8px;padding:12px 16px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;background:var(--bg);position:-webkit-sticky;position:sticky;top:0;z-index:40}
-.chip{flex-shrink:0;padding:8px 16px;border-radius:20px;border:1.5px solid var(--brd);background:var(--card);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;color:var(--tx2);-webkit-transition:all .15s;transition:all .15s;white-space:nowrap}
-.chip.active{background:var(--g);color:#fff;border-color:var(--g)}
-.chip:active{-webkit-transform:scale(.95);transform:scale(.95)}
-</style>
-
-<div class="cats" id="catsBar" style="display:none"></div>
-
-<!-- Stats Bar -->
-<style>
-.stats{display:flex;-webkit-display:flex;gap:8px;padding:4px 16px 12px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.stat-pill{flex-shrink:0;display:flex;align-items:center;gap:6px;padding:8px 14px;background:var(--card);border-radius:12px;font-size:12px;font-weight:600;color:var(--tx2);box-shadow:var(--sh)}
-.stat-pill .num{color:var(--g);font-weight:800;font-size:14px}
-</style>
-
-<div class="stats" id="statsBar" style="display:none"></div>
-
-<!-- Restaurant List -->
-<style>
-.list{padding:0 16px 100px;display:flex;flex-direction:column;gap:12px}
-.r-card{background:var(--card);border-radius:var(--rad);-webkit-box-shadow:var(--sh);box-shadow:var(--sh);overflow:hidden;-webkit-transition:box-shadow .2s;transition:box-shadow .2s}
-.r-card.expanded{box-shadow:var(--sh2)}
-.r-top{padding:16px;cursor:pointer;display:flex;flex-direction:column;gap:8px}
-.r-head{display:flex;align-items:center;gap:10px}
-.r-emoji{font-size:32px;width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:var(--bg);border-radius:12px;flex-shrink:0}
-.r-info{flex:1;min-width:0}
-.r-name{font-size:16px;font-weight:800;line-height:1.3}
-.r-dish{font-size:13px;color:var(--tx2);margin-top:2px}
-.r-best{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--g-l);border-radius:10px}
-.r-best-icon{font-size:18px}
-.r-best-info{flex:1}
-.r-best-label{font-size:11px;color:var(--g-d);font-weight:600}
-.r-best-row{display:flex;align-items:baseline;gap:6px;margin-top:2px}
-.r-best-app{font-size:13px;font-weight:700;color:var(--g-d)}
-.r-best-price{font-size:20px;font-weight:900;color:var(--g-d)}
-.r-best-unit{font-size:12px;color:var(--g-d)}
-.r-save{padding:4px 10px;background:var(--a);color:#fff;border-radius:8px;font-size:12px;font-weight:800;white-space:nowrap;flex-shrink:0}
-.r-toggle{text-align:center;font-size:13px;color:var(--g);font-weight:600;padding-top:4px}
-.r-detail{max-height:0;overflow:hidden;-webkit-transition:max-height .35s cubic-bezier(.32,.72,0,1);transition:max-height .35s cubic-bezier(.32,.72,0,1)}
-.r-card.expanded .r-detail{max-height:600px}
-.r-detail-inner{padding:0 16px 16px}
-.price-row{display:flex;-webkit-display:flex;align-items:center;gap:10px;padding:12px;border-radius:10px;margin-bottom:6px;background:var(--bg);-webkit-transition:background .15s;transition:background .15s}
-.price-row.cheapest{background:var(--g-l);outline:2px solid var(--g)}
-.price-row.expensive{opacity:.6}
-.app-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
-.app-name{font-size:13px;font-weight:700;width:80px;flex-shrink:0}
-.price-breakdown{flex:1;display:flex;align-items:baseline;gap:4px;font-size:12px;color:var(--tx2)}
-.price-breakdown .total{font-size:16px;font-weight:800;color:var(--tx)}
-.cheapest .price-breakdown .total{color:var(--g-d)}
-.price-time{font-size:12px;color:var(--tx3);white-space:nowrap}
-.cheapest-badge{font-size:10px;padding:2px 8px;background:var(--g);color:#fff;border-radius:6px;font-weight:700;margin-right:4px}
-.r-updated{text-align:center;font-size:11px;color:var(--tx3);margin-top:8px}
-.empty-state{text-align:center;padding:60px 20px;color:var(--tx2)}
-.empty-state .icon{font-size:48px;margin-bottom:12px}
-.empty-state h3{font-size:18px;font-weight:700;margin-bottom:8px;color:var(--tx)}
-</style>
-
-<div class="list" id="restaurantList"></div>
-
-<!-- Footer -->
-<style>
-.footer{text-align:center;padding:20px;font-size:11px;color:var(--tx3);line-height:1.8}
-.footer a{color:var(--g);text-decoration:none;font-weight:600}
-</style>
-
-<footer class="footer" id="appFooter" style="display:none">
+<!-- Cats -->
+<div class="cats" id="catsBar"></div>
+<!-- Stats -->
+<div class="stats" id="statsBar"></div>
+<!-- Main page -->
+<div id="pgHome" class="page on">
+<div class="list" id="rList"></div>
+<footer class="footer">
 الأسعار تقريبية وقد تختلف حسب الموقع والوقت والعروض<br>
 آخر تحديث: ١٤ ديسمبر ٢٠٢٦<br>
-<a href="https://t.me/ksa_deals_kroom" target="_blank">📢 تابعنا على تيليجرام للعروض اليومية</a><br>
-<span style="margin-top:8px;display:inline-block">🔍 الكاشف © ٢٠٢٦</span>
+<a href="https://t.me/ksa_deals_kroom" target="_blank">📢 تابعنا على تيليجرام للعروض</a><br>
+🔍 الكاشف © ٢٠٢٦
 </footer>
+</div>
+<!-- Fav page -->
+<div id="pgFav" class="page">
+<h2>❤️ المفضلة</h2>
+<div id="favList"></div>
+</div>
+<!-- Bottom Nav -->
+<nav class="bnav"><div class="bnav-inner">
+<button class="bnav-btn on" onclick="goPage('home')" id="navHome"><div class="nb-icon">🏠</div>الرئيسية</button>
+<button class="bnav-btn" onclick="goPage('fav')" id="navFav"><div class="nb-icon" style="position:relative">❤️<span class="fav-count" id="favBadge" style="display:none">0</span></div>المفضلة</button>
+<button class="bnav-btn" onclick="sharePage()" id="navShare"><div class="nb-icon">📤</div>شارك</button>
+</div></nav>
+</div>
 
 <script>
-const CITIES=[
-{id:"riyadh",name:"الرياض",icon:"🏙️",lat:24.7136,lng:46.6753,apps:["jahez","hunger","marsool","keeta","toyou"]},
-{id:"jeddah",name:"جدة",icon:"🌊",lat:21.4858,lng:39.1925,apps:["jahez","hunger","marsool","keeta","toyou"]},
-{id:"dammam",name:"الدمام",icon:"🛢️",lat:26.3927,lng:49.9777,apps:["jahez","hunger","marsool","toyou"]},
-{id:"qassim",name:"القصيم",icon:"🌴",lat:26.326,lng:43.975,apps:["jahez","hunger","marsool"]},
-{id:"makkah",name:"مكة",icon:"🕋",lat:21.3891,lng:39.8579,apps:["jahez","hunger","marsool","toyou"]},
-{id:"madinah",name:"المدينة",icon:"🕌",lat:24.5247,lng:39.5692,apps:["jahez","hunger","marsool"]},
-{id:"abha",name:"أبها",icon:"⛰️",lat:18.2164,lng:42.5053,apps:["jahez","hunger","marsool"]},
-{id:"tabuk",name:"تبوك",icon:"🏜️",lat:28.3838,lng:36.555,apps:["jahez","marsool"]}
+const C=[
+{id:'riyadh',n:'الرياض',i:'🏙️',lat:24.7136,lng:46.6753,apps:['jahez','hunger','marsool','keeta','toyou']},
+{id:'jeddah',n:'جدة',i:'🌊',lat:21.4858,lng:39.1925,apps:['jahez','hunger','marsool','keeta','toyou']},
+{id:'dammam',n:'الدمام',i:'🛢️',lat:26.3927,lng:49.9777,apps:['jahez','hunger','marsool','toyou']},
+{id:'qassim',n:'القصيم',i:'🌴',lat:26.326,lng:43.975,apps:['jahez','hunger','marsool']},
+{id:'makkah',n:'مكة',i:'🕋',lat:21.3891,lng:39.8579,apps:['jahez','hunger','marsool','toyou']},
+{id:'madinah',n:'المدينة',i:'🕌',lat:24.5247,lng:39.5692,apps:['jahez','hunger','marsool']},
+{id:'abha',n:'أبها',i:'⛰️',lat:18.2164,lng:42.5053,apps:['jahez','hunger','marsool']},
+{id:'tabuk',n:'تبوك',i:'🏜️',lat:28.3838,lng:36.555,apps:['jahez','marsool']}
 ];
-const APPS={jahez:{name:"جاهز",color:"#FF6B35"},hunger:{name:"هنقرستيشن",color:"#E6007E"},marsool:{name:"مرسول",color:"#0066FF"},keeta:{name:"كيتا",color:"#FFBE00"},toyou:{name:"تو يو",color:"#00C853"}};
-const CATEGORIES=[
-{id:"all",name:"الكل",emoji:"🔥"},{id:"burger",name:"برجر",emoji:"🍔"},{id:"chicken",name:"دجاج",emoji:"🍗"},
-{id:"shawarma",name:"شاورما",emoji:"🌯"},{id:"pizza",name:"بيتزا",emoji:"🍕"},{id:"cafe",name:"كافيه",emoji:"☕"},
-{id:"rice",name:"أرز ومندي",emoji:"🍚"},{id:"breakfast",name:"فطور",emoji:"🥚"},{id:"dessert",name:"حلويات",emoji:"🍰"}
+const A={jahez:{n:'جاهز',c:'#FF6B35'},hunger:{n:'هنقرستيشن',c:'#E6007E'},marsool:{n:'مرسول',c:'#0066FF'},keeta:{n:'كيتا',c:'#FFBE00'},toyou:{n:'تو يو',c:'#00C853'}};
+const CAT=[
+{id:'all',n:'الكل',e:'🔥'},{id:'burger',n:'برجر',e:'🍔'},{id:'chicken',n:'دجاج',e:'🍗'},
+{id:'shawarma',n:'شاورما',e:'🌯'},{id:'pizza',n:'بيتزا',e:'🍕'},{id:'cafe',n:'كافيه',e:'☕'},
+{id:'rice',n:'أرز ومندي',e:'🍚'},{id:'breakfast',n:'فطور',e:'🥚'},{id:'dessert',n:'حلويات',e:'🍰'}
 ];
-const RESTAURANTS=[
-{id:1,name:"البيك",cat:"chicken",emoji:"🍗",dish:"وجبة بروستد ٥ قطع",cities:["riyadh","jeddah","makkah","madinah","dammam"],prices:{jahez:[29,9,35],hunger:[27,5,30],marsool:[32,18,25],keeta:[29,7,30],toyou:[30,12,35]}},
-{id:2,name:"ماكدونالدز",cat:"burger",emoji:"🍔",dish:"بيق ماك ميل",cities:["riyadh","jeddah","dammam","qassim","makkah","madinah","abha","tabuk"],prices:{jahez:[30,0,30],hunger:[32,9,35],marsool:[35,15,25],keeta:[33,7,30],toyou:[31,10,40]}},
-{id:3,name:"شاورمر",cat:"shawarma",emoji:"🌯",dish:"شاورما عربي",cities:["riyadh","jeddah","dammam","qassim","makkah"],prices:{jahez:[18,12,30],hunger:[19,9,28],marsool:[17,8,22],keeta:[20,5,25],toyou:[18,10,32]}},
-{id:4,name:"هرفي",cat:"burger",emoji:"🍔",dish:"وجبة هرفي سوبر",cities:["riyadh","jeddah","dammam","qassim","makkah","madinah","abha","tabuk"],prices:{jahez:[25,9,32],hunger:[24,7,28],marsool:[28,15,22],keeta:[23,0,30],toyou:[25,10,35]}},
-{id:5,name:"كودو",cat:"burger",emoji:"🍔",dish:"ساندويتش دجاج كلاسيك",cities:["riyadh","jeddah","dammam","qassim","makkah","madinah"],prices:{jahez:[22,8,30],hunger:[20,5,28],marsool:[25,15,20],keeta:[24,7,30],toyou:[22,9,35]}},
-{id:6,name:"بيتزا هت",cat:"pizza",emoji:"🍕",dish:"بيتزا بيبروني لارج",cities:["riyadh","jeddah","dammam","qassim","makkah","madinah","abha"],prices:{jahez:[45,5,35],hunger:[48,9,40],marsool:[50,15,30],keeta:[44,7,35],toyou:[42,0,38]}},
-{id:7,name:"دومينوز",cat:"pizza",emoji:"🍕",dish:"بيتزا مارغريتا ميديم",cities:["riyadh","jeddah","dammam","makkah"],prices:{jahez:[35,9,38],hunger:[33,5,32],marsool:[38,15,25],keeta:[36,7,35],toyou:[35,10,40]}},
-{id:8,name:"الطازج",cat:"chicken",emoji:"🍗",dish:"نص دجاجة مشوية مع أرز",cities:["riyadh","jeddah","dammam","qassim","makkah","madinah","abha","tabuk"],prices:{jahez:[20,5,28],hunger:[22,9,32],marsool:[23,12,22],keeta:[21,7,30],toyou:[22,8,35]}},
-{id:9,name:"كنتاكي",cat:"chicken",emoji:"🍗",dish:"وجبة عائلية ٩ قطع",cities:["riyadh","jeddah","dammam","qassim","makkah","madinah","abha"],prices:{jahez:[55,9,35],hunger:[52,5,30],marsool:[58,15,25],keeta:[50,0,32],toyou:[54,10,38]}},
-{id:10,name:"برجر كنج",cat:"burger",emoji:"🍔",dish:"وابر ميل",cities:["riyadh","jeddah","dammam","makkah","madinah"],prices:{jahez:[28,9,32],hunger:[30,5,28],marsool:[32,15,22],keeta:[29,7,30],toyou:[27,5,35]}},
-{id:11,name:"ستاربكس",cat:"cafe",emoji:"☕",dish:"كافيه لاتيه + كرواسون",cities:["riyadh","jeddah","dammam","qassim","makkah","madinah","abha","tabuk"],prices:{jahez:[32,9,30],hunger:[35,5,28],marsool:[30,5,20],keeta:[33,7,25],toyou:[34,10,32]}},
-{id:12,name:"بارن كافيه",cat:"cafe",emoji:"☕",dish:"سبانش لاتيه",cities:["riyadh","jeddah","dammam","qassim","makkah","madinah","abha"],prices:{jahez:[22,5,25],hunger:[25,9,30],marsool:[24,8,20],keeta:[23,7,28],toyou:[24,10,32]}},
-{id:13,name:"الركن الذهبي",cat:"rice",emoji:"🍚",dish:"كبسة لحم",cities:["riyadh","jeddah","dammam","qassim"],prices:{jahez:[35,9,38],hunger:[33,5,32],marsool:[30,5,25],keeta:[36,7,35],toyou:[34,10,40]}},
-{id:14,name:"فطور فارس",cat:"breakfast",emoji:"🥚",dish:"فول + تميس + بيض",cities:["riyadh","jeddah","makkah","madinah"],prices:{jahez:[15,5,22],hunger:[18,9,28],marsool:[16,8,18],keeta:[17,5,25],toyou:[16,7,30]}},
-{id:15,name:"شاورما الريم",cat:"shawarma",emoji:"🌯",dish:"شاورما لحم بلدي",cities:["riyadh","qassim","dammam"],prices:{jahez:[12,9,28],hunger:[13,5,25],marsool:[14,12,20],keeta:[15,5,28],toyou:[13,8,32]}},
-{id:16,name:"باسكن روبنز",cat:"dessert",emoji:"🍰",dish:"٣ سكوب آيسكريم",cities:["riyadh","jeddah","dammam","makkah","madinah"],prices:{jahez:[24,9,30],hunger:[26,5,25],marsool:[25,5,18],keeta:[27,7,28],toyou:[25,10,32]}}
+const R=[
+{id:1,n:'البيك',cat:'chicken',e:'🍗',d:'وجبة بروستد ٥ قطع',ct:['riyadh','jeddah','makkah','madinah','dammam'],p:{jahez:[29,9,35],hunger:[27,5,30],marsool:[32,18,25],keeta:[29,7,30],toyou:[30,12,35]},hot:1},
+{id:2,n:'ماكدونالدز',cat:'burger',e:'🍔',d:'بيق ماك ميل',ct:['riyadh','jeddah','dammam','qassim','makkah','madinah','abha','tabuk'],p:{jahez:[30,0,30],hunger:[32,9,35],marsool:[35,15,25],keeta:[33,7,30],toyou:[31,10,40]},hot:1},
+{id:3,n:'شاورمر',cat:'shawarma',e:'🌯',d:'شاورما عربي',ct:['riyadh','jeddah','dammam','qassim','makkah'],p:{jahez:[18,12,30],hunger:[19,9,28],marsool:[17,8,22],keeta:[20,5,25],toyou:[18,10,32]}},
+{id:4,n:'هرفي',cat:'burger',e:'🍔',d:'وجبة هرفي سوبر',ct:['riyadh','jeddah','dammam','qassim','makkah','madinah','abha','tabuk'],p:{jahez:[25,9,32],hunger:[24,7,28],marsool:[28,15,22],keeta:[23,0,30],toyou:[25,10,35]}},
+{id:5,n:'كودو',cat:'burger',e:'🍔',d:'ساندويتش دجاج كلاسيك',ct:['riyadh','jeddah','dammam','qassim','makkah','madinah'],p:{jahez:[22,8,30],hunger:[20,5,28],marsool:[25,15,20],keeta:[24,7,30],toyou:[22,9,35]},isNew:1},
+{id:6,n:'بيتزا هت',cat:'pizza',e:'🍕',d:'بيتزا بيبروني لارج',ct:['riyadh','jeddah','dammam','qassim','makkah','madinah','abha'],p:{jahez:[45,5,35],hunger:[48,9,40],marsool:[50,15,30],keeta:[44,7,35],toyou:[42,0,38]}},
+{id:7,n:'دومينوز',cat:'pizza',e:'🍕',d:'بيتزا مارغريتا ميديم',ct:['riyadh','jeddah','dammam','makkah'],p:{jahez:[35,9,38],hunger:[33,5,32],marsool:[38,15,25],keeta:[36,7,35],toyou:[35,10,40]}},
+{id:8,n:'الطازج',cat:'chicken',e:'🍗',d:'نص دجاجة مشوية مع أرز',ct:['riyadh','jeddah','dammam','qassim','makkah','madinah','abha','tabuk'],p:{jahez:[20,5,28],hunger:[22,9,32],marsool:[23,12,22],keeta:[21,7,30],toyou:[22,8,35]}},
+{id:9,n:'كنتاكي',cat:'chicken',e:'🍗',d:'وجبة عائلية ٩ قطع',ct:['riyadh','jeddah','dammam','qassim','makkah','madinah','abha'],p:{jahez:[55,9,35],hunger:[52,5,30],marsool:[58,15,25],keeta:[50,0,32],toyou:[54,10,38]},hot:1},
+{id:10,n:'برجر كنج',cat:'burger',e:'🍔',d:'وابر ميل',ct:['riyadh','jeddah','dammam','makkah','madinah'],p:{jahez:[28,9,32],hunger:[30,5,28],marsool:[32,15,22],keeta:[29,7,30],toyou:[27,5,35]}},
+{id:11,n:'ستاربكس',cat:'cafe',e:'☕',d:'كافيه لاتيه + كرواسون',ct:['riyadh','jeddah','dammam','qassim','makkah','madinah','abha','tabuk'],p:{jahez:[32,9,30],hunger:[35,5,28],marsool:[30,5,20],keeta:[33,7,25],toyou:[34,10,32]}},
+{id:12,n:'بارن كافيه',cat:'cafe',e:'☕',d:'سبانش لاتيه',ct:['riyadh','jeddah','dammam','qassim','makkah','madinah','abha'],p:{jahez:[22,5,25],hunger:[25,9,30],marsool:[24,8,20],keeta:[23,7,28],toyou:[24,10,32]},isNew:1},
+{id:13,n:'الركن الذهبي',cat:'rice',e:'🍚',d:'كبسة لحم',ct:['riyadh','jeddah','dammam','qassim'],p:{jahez:[35,9,38],hunger:[33,5,32],marsool:[30,5,25],keeta:[36,7,35],toyou:[34,10,40]}},
+{id:14,n:'فطور فارس',cat:'breakfast',e:'🥚',d:'فول + تميس + بيض',ct:['riyadh','jeddah','makkah','madinah'],p:{jahez:[15,5,22],hunger:[18,9,28],marsool:[16,8,18],keeta:[17,5,25],toyou:[16,7,30]}},
+{id:15,n:'شاورما الريم',cat:'shawarma',e:'🌯',d:'شاورما لحم بلدي',ct:['riyadh','qassim','dammam'],p:{jahez:[12,9,28],hunger:[13,5,25],marsool:[14,12,20],keeta:[15,5,28],toyou:[13,8,32]}},
+{id:16,n:'باسكن روبنز',cat:'dessert',e:'🍰',d:'٣ سكوب آيسكريم',ct:['riyadh','jeddah','dammam','makkah','madinah'],p:{jahez:[24,9,30],hunger:[26,5,25],marsool:[25,5,18],keeta:[27,7,28],toyou:[25,10,32]}}
 ];
 
-let state={city:null,search:'',category:'all',expanded:null};
-function getTotal(p){return p[0]+p[1]}
-function findCheapest(prices,cityApps){let best=null,bestTotal=Infinity;for(const[app,p]of Object.entries(prices)){if(!cityApps.includes(app))continue;const t=getTotal(p);if(t<bestTotal){bestTotal=t;best=app}}return{app:best,total:bestTotal}}
-function findExpensive(prices,cityApps){let worst=null,worstTotal=0;for(const[app,p]of Object.entries(prices)){if(!cityApps.includes(app))continue;const t=getTotal(p);if(t>worstTotal){worstTotal=t;worst=app}}return{app:worst,total:worstTotal}}
-function saveCity(id){try{localStorage.setItem('alkashif_city',id)}catch(e){}}
-function loadCity(){try{return localStorage.getItem('alkashif_city')}catch(e){return null}}
+let S={city:null,q:'',cat:'all',exp:null,pg:'home'};
+let favs=JSON.parse(localStorage.getItem('kf_fav')||'[]');
 
-function detectLocation(){
-const btn=document.getElementById('geoBtn'),txt=document.getElementById('geoBtnText');
+const gt=(p)=>p[0]+p[1];
+function best(p,ap){let b=null,bt=1e9;for(const[a,v]of Object.entries(p)){if(!ap.includes(a))continue;const t=gt(v);if(t<bt){bt=t;b=a}}return{a:b,t:bt}}
+function worst(p,ap){let w=null,wt=0;for(const[a,v]of Object.entries(p)){if(!ap.includes(a))continue;const t=gt(v);if(t>wt){wt=t;w=a}}return{a:w,t:wt}}
+
+function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),300)},2000)}
+
+function toggleFav(id,ev){
+ev&&ev.stopPropagation();
+const i=favs.indexOf(id);
+if(i>-1){favs.splice(i,1);toast('تم الإزالة من المفضلة')}
+else{favs.push(id);toast('❤️ تمت الإضافة للمفضلة')}
+localStorage.setItem('kf_fav',JSON.stringify(favs));
+updFavBadge();render()
+}
+function updFavBadge(){const b=document.getElementById('favBadge');if(favs.length){b.style.display='flex';b.textContent=favs.length}else{b.style.display='none'}}
+
+function sharePage(){
+const city=C.find(c=>c.id===S.city);
+if(navigator.share){navigator.share({title:'الكاشف — قارن أسعار التوصيل',text:'شوف وين الطبخة أرخص في '+city.n+' 🔍',url:location.href}).catch(()=>{})}
+else{navigator.clipboard.writeText(location.href);toast('تم نسخ الرابط 📋')}
+}
+function shareItem(r,ev){
+ev&&ev.stopPropagation();
+const city=C.find(c=>c.id===S.city);const b=best(r.p,city.apps);
+const txt=r.n+' — '+r.d+'\nالأرخص: '+A[b.a].n+' بـ '+b.t+' ر.س\n\nجربه على الكاشف 🔍';
+if(navigator.share){navigator.share({title:r.n+' على الكاشف',text:txt,url:location.href}).catch(()=>{})}
+else{navigator.clipboard.writeText(txt);toast('تم نسخ المقارنة 📋')}
+}
+
+function goPage(pg){
+S.pg=pg;S.exp=null;
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+document.querySelectorAll('.bnav-btn').forEach(b=>b.classList.remove('on'));
+if(pg==='home'){
+document.getElementById('pgHome').classList.add('on');
+document.getElementById('navHome').classList.add('on');
+document.getElementById('catsBar').style.display='';
+document.getElementById('statsBar').style.display='';
+render()
+}else{
+document.getElementById('pgFav').classList.add('on');
+document.getElementById('navFav').classList.add('on');
+document.getElementById('catsBar').style.display='none';
+document.getElementById('statsBar').style.display='none';
+renderFavs()
+}
+}
+function renderFavs(){
+const city=C.find(c=>c.id===S.city);if(!city)return;
+const fl=document.getElementById('favList');
+if(!favs.length){fl.innerHTML='<div class="fav-empty"><div class="icon">💔</div><h3>ما عندك مفضلات</h3><p>اضغط ❤️ على أي مطعم عشان تحفظه هنا</p></div>';return}
+const rs=R.filter(r=>favs.includes(r.id)&&r.ct.includes(city.id));
+if(!rs.length){fl.innerHTML='<div class="fav-empty"><div class="icon">📍</div><h3>مفضلاتك مب متوفرة في '+city.n+'</h3></div>';return}
+fl.innerHTML='<div class="list">'+rs.map(r=>buildCard(r,city)).join('')+'</div>'
+}
+
+function detectLoc(){
+const btn=document.getElementById('geoBtn'),txt=document.getElementById('geoTxt');
 btn.classList.add('loading');txt.textContent='جاري تحديد الموقع...';
-if(!navigator.geolocation){txt.textContent='الموقع غير مدعوم — اختر مدينتك';btn.classList.remove('loading');return}
-navigator.geolocation.getCurrentPosition(pos=>{
-const{latitude,longitude}=pos.coords;let nearest=CITIES[0],minDist=Infinity;
-for(const c of CITIES){const d=Math.sqrt(Math.pow(c.lat-latitude,2)+Math.pow(c.lng-longitude,2));if(d<minDist){minDist=d;nearest=c}}
-selectCity(nearest.id)},()=>{txt.textContent='ما قدرنا نحدد — اختر مدينتك يدوياً';btn.classList.remove('loading')},{timeout:8000})}
+if(!navigator.geolocation){txt.textContent='الموقع غير مدعوم';btn.classList.remove('loading');return}
+navigator.geolocation.getCurrentPosition(p=>{
+let nr=C[0],md=1e9;
+for(const c of C){const d=Math.hypot(c.lat-p.coords.latitude,c.lng-p.coords.longitude);if(d<md){md=d;nr=c}}
+selCity(nr.id)
+},()=>{txt.textContent='ما قدرنا — اختر يدوياً';btn.classList.remove('loading')},{timeout:8000})
+}
+function selCity(id){S.city=id;S.exp=null;try{localStorage.setItem('kf_c',id)}catch(e){}closeCM();startApp()}
+function openCM(){document.getElementById('cityBg').classList.add('active')}
+function closeCM(){document.getElementById('cityBg').classList.remove('active')}
+function buildCityGrid(){document.getElementById('cGrid').innerHTML=C.map(c=>'<button class="city-card" onclick="selCity(\''+c.id+'\')"><span class="ci">'+c.i+'</span><span>'+c.n+'</span></button>').join('')}
 
-function selectCity(id){state.city=id;state.expanded=null;saveCity(id);closeCityModal();renderApp()}
-function openCityModal(){document.getElementById('cityModal').classList.add('active')}
-function closeCityModal(){document.getElementById('cityModal').classList.remove('active')}
-function renderCityGrid(){document.getElementById('cityGrid').innerHTML=CITIES.map(c=>`<button class="city-card" onclick="selectCity('${c.id}')"><span class="icon">${c.icon}</span><span>${c.name}</span></button>`).join('')}
+function renderCats(){document.getElementById('catsBar').innerHTML=CAT.map(c=>'<button class="chip'+(c.id===S.cat?' on':'')+'" onclick="filterCat(\''+c.id+'\')">'+c.e+' '+c.n+'</button>').join('')}
+function filterCat(id){S.cat=id;S.exp=null;renderCats();render()}
+function doSearch(v){S.q=v.trim();S.exp=null;render()}
+function toggle(id){S.exp=S.exp===id?null:id;render()}
 
-function renderCategories(){document.getElementById('catsBar').innerHTML=CATEGORIES.map(c=>`<button class="chip ${c.id===state.category?'active':''}" onclick="filterCategory('${c.id}')">${c.emoji} ${c.name}</button>`).join('')}
-function filterCategory(id){state.category=id;state.expanded=null;renderCategories();renderList()}
-function handleSearch(val){state.search=val.trim();state.expanded=null;renderList()}
+function getFiltered(){
+const city=C.find(c=>c.id===S.city);if(!city)return[];
+return R.filter(r=>{
+if(!r.ct.includes(city.id))return false;
+if(S.cat!=='all'&&r.cat!==S.cat)return false;
+if(S.q&&!r.n.includes(S.q)&&!r.d.includes(S.q))return false;
+return true
+})
+}
 
-function getFilteredRestaurants(){const city=CITIES.find(c=>c.id===state.city);if(!city)return[];return RESTAURANTS.filter(r=>{if(!r.cities.includes(city.id))return false;if(state.category!=='all'&&r.cat!==state.category)return false;if(state.search){const q=state.search;if(!r.name.includes(q)&&!r.dish.includes(q))return false}return true})}
+function buildCard(r,city){
+const b=best(r.p,city.apps),w=worst(r.p,city.apps),sv=w.t-b.t,isE=S.exp===r.id,isFav=favs.includes(r.id);
+let badges='';
+if(r.hot)badges+='<span class="rc-badge trend">🔥 رائج</span>';
+if(r.isNew)badges+='<span class="rc-badge new">✨ جديد</span>';
 
-function toggleCard(id){state.expanded=state.expanded===id?null:id;renderList()}
-
-function renderList(){
-const list=document.getElementById('restaurantList'),city=CITIES.find(c=>c.id===state.city);if(!city)return;
-const restaurants=getFilteredRestaurants();renderStats(restaurants,city);
-if(restaurants.length===0){list.innerHTML=`<div class="empty-state"><div class="icon">🔍</div><h3>ما لقينا نتايج</h3><p>جرب تغير المدينة أو التصنيف</p></div>`;return}
-list.innerHTML=restaurants.map(r=>{
-const best=findCheapest(r.prices,city.apps),worst=findExpensive(r.prices,city.apps),saving=worst.total-best.total,isExp=state.expanded===r.id;
 let detail='';
-if(isExp){const rows=Object.entries(r.prices).filter(([a])=>city.apps.includes(a)).map(([app,p])=>({app,p,total:getTotal(p),isCheapest:app===best.app,isWorst:app===worst.app&&saving>0})).sort((a,b)=>a.total-b.total);
-detail=`<div class="r-detail-inner">${rows.map(({app,p,total,isCheapest,isWorst})=>`<div class="price-row ${isCheapest?'cheapest':''} ${isWorst?'expensive':''}"><span class="app-dot" style="background:${APPS[app].color}"></span><span class="app-name">${APPS[app].name}</span>${isCheapest?'<span class="cheapest-badge">الأرخص ✓</span>':''}<span class="price-breakdown"><span>${p[0]}</span>+<span>${p[1]}</span>=<span class="total">${total}</span><span>ر.س</span></span><span class="price-time">🕐 ${p[2]}د</span></div>`).join('')}<div class="r-updated">الأسعار تقريبية · آخر تحديث ١٤ ديسمبر</div></div>`}
-return`<div class="r-card ${isExp?'expanded':''}" data-id="${r.id}"><div class="r-top" onclick="toggleCard(${r.id})"><div class="r-head"><div class="r-emoji">${r.emoji}</div><div class="r-info"><div class="r-name">${r.name}</div><div class="r-dish">${r.dish}</div></div></div><div class="r-best"><div class="r-best-icon">✅</div><div class="r-best-info"><div class="r-best-label">الأرخص عبر</div><div class="r-best-row"><span class="r-best-app">${APPS[best.app].name}</span><span class="r-best-price">${best.total}</span><span class="r-best-unit">ر.س شامل التوصيل</span></div></div>${saving>0?`<div class="r-save">وفّر ${saving} ر.س</div>`:''}</div><div class="r-toggle">${isExp?'▲ إخفاء التفاصيل':'▼ قارن كل الأسعار'}</div></div><div class="r-detail">${detail}</div></div>`}).join('')}
+if(isE){
+const rows=Object.entries(r.p).filter(([a])=>city.apps.includes(a)).map(([a,p])=>({a,p,t:gt(p),top:a===b.a,last:a===w.a&&sv>0})).sort((x,y)=>x.t-y.t);
+const maxT=Math.max(...rows.map(x=>x.t));
+detail='<div class="rc-detail-in">'+rows.map(x=>{
+const pct=Math.round((x.t/maxT)*100);
+const barColor=x.top?'':('background:'+A[x.a].c);
+return '<div class="pr'+(x.top?' top':'')+(x.last?' last':'')+'">'+
+'<span class="pr-dot" style="background:'+A[x.a].c+'"></span>'+
+'<span class="pr-app">'+A[x.a].n+'</span>'+
+(x.top?'<span class="pr-badge">الأرخص</span>':'')+
+'<div class="pr-bar-wrap"><div class="pr-bar" style="--w:'+pct+'%;'+barColor+'">'+x.p[0]+'+'+x.p[1]+'</div></div>'+
+'<span class="pr-total">'+x.t+'</span>'+
+'<span class="pr-time">'+x.p[2]+'د 🕐</span>'+
+'</div>'
+}).join('')+'<div class="rc-updated">الأسعار تقريبية · آخر تحديث ١٤ ديسمبر</div></div>'
+}
 
-function renderStats(restaurants,city){
-const bar=document.getElementById('statsBar');if(restaurants.length===0){bar.innerHTML='';return}
-let totalSavings=0,count=0;const appWins={};
-for(const r of restaurants){const best=findCheapest(r.prices,city.apps),worst=findExpensive(r.prices,city.apps);totalSavings+=worst.total-best.total;count++;appWins[best.app]=(appWins[best.app]||0)+1}
-const avgSave=count>0?Math.round(totalSavings/count):0;
-let topApp='',topCount=0;for(const[app,wins]of Object.entries(appWins)){if(wins>topCount){topCount=wins;topApp=app}}
-bar.innerHTML=`<div class="stat-pill"><span>🏪</span> <span class="num">${count}</span> مطعم</div><div class="stat-pill"><span>💰</span> وفّر بالمعدل <span class="num">${avgSave}</span> ر.س</div>${topApp?`<div class="stat-pill"><span>🏆</span> الأرخص غالباً <span class="num">${APPS[topApp].name}</span></div>`:''}`}
+return '<div class="rc anim-item'+(isE?' exp':'')+'" data-id="'+r.id+'">'+
+'<div class="rc-top" onclick="toggle('+r.id+')">'+
+'<div class="rc-head">'+
+'<div class="rc-emo">'+r.e+'</div>'+
+'<div class="rc-info"><div class="rc-row1"><span class="rc-name">'+r.n+'</span><div class="rc-badges">'+badges+'</div></div><div class="rc-dish">'+r.d+'</div></div>'+
+'<button class="rc-fav'+(isFav?' loved':'')+'" onclick="toggleFav('+r.id+',event)">'+(isFav?'❤️':'🤍')+'</button>'+
+'</div>'+
+'<div class="rc-best">'+
+'<div class="rc-best-i">✅</div>'+
+'<div class="rc-best-m"><div class="rc-best-l">الأرخص عبر</div><div class="rc-best-r"><span class="rc-best-app">'+A[b.a].n+'</span><span class="rc-best-p">'+b.t+'</span><span class="rc-best-u">ر.س شامل التوصيل</span></div></div>'+
+(sv>0?'<div class="rc-save">وفّر '+sv+' ر.س</div>':'')+
+'</div>'+
+'<div class="rc-actions"><span class="rc-toggle">'+(isE?'▲ إخفاء':'▼ قارن الأسعار')+'</span><button class="rc-share" onclick="shareItem(R.find(x=>x.id==='+r.id+'),event)">📤</button></div>'+
+'</div>'+
+'<div class="rc-detail">'+detail+'</div></div>'
+}
 
-function renderApp(){const city=CITIES.find(c=>c.id===state.city);if(!city){openCityModal();return}
-document.getElementById('cityName').textContent=city.name;
-['appHeader','catsBar','statsBar','appFooter'].forEach(id=>document.getElementById(id).style.display='');
-renderCategories();renderList()}
+function render(){
+const city=C.find(c=>c.id===S.city);if(!city)return;
+const rs=getFiltered();renderStats(rs,city);
+const list=document.getElementById('rList');
+if(!rs.length){list.innerHTML='<div class="empty"><div class="icon">🔍</div><h3>ما لقينا نتايج</h3><p>جرب تغير المدينة أو التصنيف</p></div>';return}
+list.innerHTML=rs.map(r=>buildCard(r,city)).join('')
+}
+function renderStats(rs,city){
+const bar=document.getElementById('statsBar');if(!rs.length){bar.innerHTML='';return}
+let ts=0,c=0;const aw={};
+for(const r of rs){const b=best(r.p,city.apps),w=worst(r.p,city.apps);ts+=w.t-b.t;c++;aw[b.a]=(aw[b.a]||0)+1}
+const avg=c?Math.round(ts/c):0;
+let top='',tc=0;for(const[a,w]of Object.entries(aw)){if(w>tc){tc=w;top=a}}
+bar.innerHTML='<div class="st"><span>🏪</span> <span class="n">'+c+'</span> مطعم</div>'+
+'<div class="st"><span>💰</span> وفّر بالمعدل <span class="n">'+avg+'</span> ر.س</div>'+
+(top?'<div class="st"><span>🏆</span> الأرخص غالباً <span class="n">'+A[top].n+'</span></div>':'')
+}
 
-(function init(){renderCityGrid();const saved=loadCity();if(saved&&CITIES.find(c=>c.id===saved)){state.city=saved;renderApp()}else{openCityModal()}
-document.getElementById('cityModal').addEventListener('click',function(e){if(e.target===this)closeCityModal()})})();
+function startApp(){
+const city=C.find(c=>c.id===S.city);if(!city){openCM();return}
+document.getElementById('cName').textContent=city.n;
+document.getElementById('app').style.display='';
+renderCats();render();updFavBadge()
+}
+
+(function init(){
+buildCityGrid();
+setTimeout(()=>{
+document.getElementById('splash').classList.add('hide');
+const sv=localStorage.getItem('kf_c');
+if(sv&&C.find(c=>c.id===sv)){S.city=sv;startApp()}
+else{openCM()}
+},2200)
+})()
 </script>
 </body>
 </html>
