@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://axa055978-sudo.github.io/Ksa/alkashif/sitemap.xml
