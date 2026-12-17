@@ -216,6 +216,13 @@ button{cursor:pointer;background:none}
 .sort-btn{flex-shrink:0;display:flex;align-items:center;gap:4px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--brd);background:var(--card);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);font-size:12px;font-weight:700;color:var(--tx2);transition:all .2s;white-space:nowrap}
 .sort-btn.on{background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;border-color:transparent;box-shadow:0 2px 8px rgba(5,150,105,.2)}
 .sort-btn:active{transform:scale(.95)}
+
+/* ═══ SKELETON ═══ */
+.skel{background:var(--card);border-radius:var(--rad);border:1px solid var(--brd);padding:16px;margin-bottom:14px}
+.skel-line{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--brd) 25%,transparent 50%,var(--brd) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite}
+.skel-circle{width:56px;height:56px;border-radius:16px;background:var(--brd)}
+.skel-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.skel-bar{height:40px;border-radius:14px;background:linear-gradient(90deg,var(--brd) 25%,transparent 50%,var(--brd) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;margin-top:10px}
 </style>
 </head>
 <body>
@@ -577,12 +584,20 @@ document.getElementById('app').style.display='';
 renderCats();render();updFavBadge()
 }
 
+function showSkeleton(){
+const list=document.getElementById('rList');
+let sk='';for(let i=0;i<4;i++){
+sk+='<div class="skel"><div class="skel-row"><div class="skel-circle"></div><div style="flex:1"><div class="skel-line" style="width:60%;margin-bottom:8px"></div><div class="skel-line" style="width:40%"></div></div></div><div class="skel-bar"></div><div class="skel-bar" style="width:75%;margin-top:8px"></div></div>'
+}list.innerHTML=sk
+}
+
 (function init(){
 buildCityGrid();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 setTimeout(()=>{
 document.getElementById('splash').classList.add('hide');
 const sv=localStorage.getItem('kf_c');
-if(sv&&C.find(c=>c.id===sv)){S.city=sv;startApp()}
+if(sv&&C.find(c=>c.id===sv)){S.city=sv;showSkeleton();setTimeout(()=>startApp(),400)}
 else{openCM()}
 },2200)
 })()
