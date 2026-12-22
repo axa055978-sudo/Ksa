@@ -416,6 +416,12 @@ body {
   font-variant-numeric:tabular-nums;
   min-width:32px; text-align:left;
 }
+.searching {
+  grid-column:1 / -1; text-align:center; padding:48px 20px;
+  color:var(--gold); font-size:1.05rem; font-weight:600;
+  animation:pulse 1.2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.45} }
 </style>
 
 <div class="grain"></div>
@@ -1184,6 +1190,44 @@ function search(query) {
 }
 
 // =====================================================
+// BACKEND API  (AI identifies the movie + TMDB enriches it)
+// Fill API_URL with your Cloudflare Worker URL after deploying it.
+// Leave it "" and the site keeps working on the local database.
+// =====================================================
+const API_URL = ""; // e.g. "https://taraf-alfilm.yourname.workers.dev"
+
+function mapApiResult(r) {
+  return {
+    movie: {
+      t: r.titleEn || r.titleAr || '',
+      a: r.titleAr || r.titleEn || '',
+      y: r.year || '',
+      r: (r.rating != null ? r.rating : '—'),
+      g: (r.genres && r.genres.length) ? r.genres : [r.type === 'series' ? 'مسلسل' : 'فيلم'],
+      p: r.platforms || [],
+      i: r.posterPath || null,
+      o: r.overview || '',
+      type: r.type || 'movie'
+    },
+    score: (r.confidence != null ? r.confidence : 50),
+    conf:  (r.confidence != null ? Math.round(r.confidence) : null)
+  };
+}
+
+// Try the AI backend first; fall back to the local database on any failure.
+async function doSearch(query) {
+  if (!query.trim()) return [];
+  if (API_URL) {
+    try {
+      const res = await fetch(API_URL + '/?q=' + encodeURIComponent(query));
+      const data = await res.json();
+      if (data.results && data.results.length) return data.results.map(mapApiResult);
+    } catch (e) { /* network/API down — use local */ }
+  }
+  return search(query);
+}
+
+// =====================================================
 // UI
 // =====================================================
 const qInput = document.getElementById('q');
@@ -1200,7 +1244,10 @@ function getGradient(genres) {
   return ['#2c3e50','#34495e'];
 }
 
+let lastResults = [];
+
 function renderResults(results) {
+  lastResults = results;
   resGrid.innerHTML = '';
 
   if (results.length === 0 && qInput.value.trim()) {
@@ -1232,7 +1279,7 @@ function renderResults(results) {
   results.forEach((r, i) => {
     const m = r.movie;
     const [c1, c2] = getGradient(m.g);
-    const confidence = Math.min(Math.round((r.score / maxScore) * 100), 100);
+    const confidence = (r.conf != null) ? r.conf : Math.min(Math.round((r.score / maxScore) * 100), 100);
     const platforms = (m.p || []).map(p => {
       const pi = PLATFORM_INFO[p];
       if (!pi) return '';
@@ -1274,23 +1321,42 @@ function renderResults(results) {
   });
 }
 
-// debounced search
+// loading state while the AI backend is thinking
+function showLoading() {
+  defaultState.style.display = 'none';
+  noRes.classList.remove('show');
+  resHeader.classList.remove('show');
+  resGrid.innerHTML = '<div class="searching">🔎 نبحث لك في كل الأفلام والمسلسلات...</div>';
+}
+
+// run a search (async: AI backend first, local fallback) with stale-guard
+let searchSeq = 0;
+async function runSearch() {
+  const q = qInput.value;
+  const mySeq = ++searchSeq;
+  if (!q.trim()) { renderResults([]); return; }
+  showLoading();
+  const results = await doSearch(q);
+  if (mySeq !== searchSeq) return;   // a newer search started — drop stale result
+  renderResults(results);
+}
+
+// debounced typing (400ms — API calls are not free, don't fire every keystroke)
 let timer;
 qInput.addEventListener('input', () => {
   clearTimeout(timer);
-  timer = setTimeout(() => {
-    renderResults(search(qInput.value));
-  }, 250);
+  timer = setTimeout(runSearch, 400);
 });
 
 document.getElementById('searchBtn').addEventListener('click', () => {
-  renderResults(search(qInput.value));
+  clearTimeout(timer);
+  runSearch();
 });
 
 qInput.addEventListener('keydown', e => {
   if (e.key === 'Enter') {
     clearTimeout(timer);
-    renderResults(search(qInput.value));
+    runSearch();
   }
 });
 
@@ -1298,7 +1364,8 @@ qInput.addEventListener('keydown', e => {
 document.querySelectorAll('.chip').forEach(chip => {
   chip.addEventListener('click', () => {
     qInput.value = chip.dataset.q;
-    renderResults(search(qInput.value));
+    clearTimeout(timer);
+    runSearch();
     qInput.focus();
   });
 });
@@ -1343,9 +1410,9 @@ setInterval(() => {
   }
 }, 4000);
 
-// export support
+// export support (exports whatever is currently shown)
 addEventListener('claude:export', e => {
-  const rows = search(qInput.value).map(r => ({
+  const rows = lastResults.map(r => ({
     'الفيلم': r.movie.a,
     'Movie': r.movie.t,
     'السنة': String(r.movie.y),
