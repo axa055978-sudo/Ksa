@@ -1115,11 +1115,21 @@ const STOP = new Set(['في','من','على','هو','هي','كان','كانت','
   'او','بس','يعني','شي','واحد','وحده','فيه','كل','مثل','زي','the','a','an','is',
   'was','are','were','of','in','on','at','to','and','or','it','he','she','they',
   'with','for','from','by','that','this','there','who','which','has','have',
-  'فيلم','movie','film','scene','مشهد','اللي','عن','بعد']);
+  'فيلم','movie','film','scene','مشهد','بعد','تعرض','يستكشف']);
+
+// strip common Arabic prefixes so "بالثلج" matches "ثلج", "الدببة" matches "دب"
+function stripPrefix(w) {
+  let o = w.replace(/^(وال|فال|بال|كال|لل)/, '');
+  if (o === w) o = w.replace(/^ال/, '');
+  if (o.length < 3) return w;
+  return o;
+}
 
 function tokenize(text) {
   const n = normalize(text);
-  return n.split(/[\s,،.؟?!]+/).filter(w => w.length > 1 && !STOP.has(w));
+  return n.split(/[\s,،.؟?!]+/)
+    .filter(w => w.length > 1 && !STOP.has(w))
+    .map(w => { const s = stripPrefix(w); return (s.length >= 2 && !STOP.has(s)) ? s : w; });
 }
 
 function search(query) {
@@ -1166,17 +1176,17 @@ function search(query) {
       score += tokScore;
     }
 
-    // bonus: more scene keywords matched = more relevant
+    // bonus: more meaningful keywords matched (scene + overview) = more relevant
     if (totalTokens > 1) {
-      const sceneRatio = sceneMatches / totalTokens;
-      if (sceneRatio >= 0.7) score *= 1.6;
-      else if (sceneRatio >= 0.5) score *= 1.3;
-      else if (sceneRatio < 0.2 && !titleMatch) score *= 0.4;
+      const contentRatio = (sceneMatches + overviewMatches) / totalTokens;
+      if (contentRatio >= 0.7) score *= 1.6;
+      else if (contentRatio >= 0.5) score *= 1.3;
+      else if (contentRatio < 0.2 && !titleMatch) score *= 0.5;
     }
 
-    // penalty: if only overview matched with common words, reduce
+    // penalty: only overview matched (weaker signal than a real scene match)
     if (sceneMatches === 0 && !titleMatch && overviewMatches > 0) {
-      score *= 0.3;
+      score *= 0.4;
     }
 
     return { movie: m, score, sceneMatches };
