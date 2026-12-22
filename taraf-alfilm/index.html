@@ -1214,16 +1214,87 @@ function mapApiResult(r) {
   };
 }
 
-// Try the AI backend first; fall back to the local database on any failure.
+// fetch with a timeout so a hung endpoint never freezes the spinner
+function fetchTimeout(url, opts = {}, ms = 13000) {
+  const ctrl = new AbortController();
+  const id = setTimeout(() => ctrl.abort(), ms);
+  return fetch(url, { ...opts, signal: ctrl.signal }).finally(() => clearTimeout(id));
+}
+
+// --- Keyless AI (free, no sign-up) -------------------------------
+// Asks a free public LLM to name the movie/series from the description.
+async function aiIdentify(description) {
+  const prompt =
+`المستخدم يصف مشهد أو تفاصيل من فيلم أو مسلسل باللهجة العامية (سعودية، مصرية، خليجية) أو بالإنجليزية. خمّن العمل.
+الوصف: "${description}"
+أرجع فقط JSON array لأفضل 5 احتمالات مرتبة من الأعلى ثقة للأقل، بالضبط:
+[{"title":"English Title","titleAr":"الاسم بالعربي","year":2020,"type":"movie","genres":["دراما"],"confidence":90,"why":"سبب قصير بالعامي"}]
+type: "movie" أو "series". confidence رقم 0-100. إذا ما عرفت نهائياً أرجع [].`;
+
+  const res = await fetchTimeout('https://text.pollinations.ai/openai', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ model: 'openai', messages: [{ role: 'user', content: prompt }] })
+  });
+  const data = await res.json();
+  let text = data?.choices?.[0]?.message?.content || '[]';
+  let arr;
+  try { arr = JSON.parse(text); }
+  catch { const m = text.match(/\[[\s\S]*\]/); arr = m ? JSON.parse(m[0]) : []; }
+  if (!Array.isArray(arr)) arr = arr.results || arr.movies || [];
+  return arr;
+}
+
+// match an AI guess to our local DB (so known titles get real posters)
+function findInLocalDB(cand) {
+  const nt = normalize(cand.title || '');
+  const na = normalize(cand.titleAr || '');
+  const ALL = DB.map(m => ({ ...m, type: 'movie' })).concat(SERIES_DB);
+  return ALL.find(m => {
+    const mt = normalize(m.t), ma = normalize(m.a);
+    return (nt && (mt.includes(nt) || nt.includes(mt))) ||
+           (na && (ma.includes(na) || na.includes(ma)));
+  });
+}
+
+function mapAiCandidate(cand) {
+  const local = findInLocalDB(cand);
+  const conf = Math.round(cand.confidence != null ? cand.confidence : 60);
+  if (local) return { movie: local, score: conf, conf };
+  return {
+    movie: {
+      t: cand.title || '', a: cand.titleAr || cand.title || '',
+      y: cand.year || '', r: '—',
+      g: (cand.genres && cand.genres.length) ? cand.genres : [cand.type === 'series' ? 'مسلسل' : 'فيلم'],
+      p: [], i: null, o: cand.why || '', type: cand.type === 'series' ? 'series' : 'movie'
+    },
+    score: conf, conf
+  };
+}
+
+// Search order: your own backend (if set) → free AI → local database.
 async function doSearch(query) {
   if (!query.trim()) return [];
+
+  // 1) your Cloudflare Worker (best — your TMDB+AI keys), if configured
   if (API_URL) {
     try {
-      const res = await fetch(API_URL + '/?q=' + encodeURIComponent(query));
+      const res = await fetchTimeout(API_URL + '/?q=' + encodeURIComponent(query));
       const data = await res.json();
       if (data.results && data.results.length) return data.results.map(mapApiResult);
-    } catch (e) { /* network/API down — use local */ }
+    } catch (e) { /* fall through */ }
   }
+
+  // 2) free keyless AI — identifies any movie in the world
+  try {
+    const cands = await aiIdentify(query);
+    if (cands && cands.length) {
+      const mapped = cands.slice(0, 6).map(mapAiCandidate).filter(x => x.movie.a || x.movie.t);
+      if (mapped.length) return mapped;
+    }
+  } catch (e) { /* fall through */ }
+
+  // 3) local keyword database (always works, instant)
   return search(query);
 }
 
