@@ -1236,7 +1236,17 @@ function fetchTimeout(url, opts = {}, ms = 13000) {
 }
 
 // --- Keyless AI (free, no sign-up) -------------------------------
-// Asks a free public LLM to name the movie/series from the description.
+// Multi-provider chain: LLM7.io → Kilo AI → Pollinations
+// All free, no account needed, no API key from the user.
+const AI_PROVIDERS = [
+  { name:'LLM7',  url:'https://api.llm7.io/v1/chat/completions',
+    key:'unused', model:'gpt-4o-mini', ms:15000 },
+  { name:'Kilo',  url:'https://ai-gateway.kilo.ai/api/v1/chat/completions',
+    key:'anonymous', model:'kilo-auto/free', ms:15000 },
+  { name:'Pollinations', url:'https://text.pollinations.ai/openai',
+    key:null, model:'openai', ms:13000 }
+];
+
 async function aiIdentify(description) {
   const prompt =
 `المستخدم يصف مشهد أو تفاصيل من فيلم أو مسلسل باللهجة العامية (سعودية، مصرية، خليجية) أو بالإنجليزية. خمّن العمل.
@@ -1245,18 +1255,25 @@ async function aiIdentify(description) {
 [{"title":"English Title","titleAr":"الاسم بالعربي","year":2020,"type":"movie","genres":["دراما"],"confidence":90,"why":"سبب قصير بالعامي"}]
 type: "movie" أو "series". confidence رقم 0-100. إذا ما عرفت نهائياً أرجع [].`;
 
-  const res = await fetchTimeout('https://text.pollinations.ai/openai', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ model: 'openai', messages: [{ role: 'user', content: prompt }] })
-  });
-  const data = await res.json();
-  let text = data?.choices?.[0]?.message?.content || '[]';
-  let arr;
-  try { arr = JSON.parse(text); }
-  catch { const m = text.match(/\[[\s\S]*\]/); arr = m ? JSON.parse(m[0]) : []; }
-  if (!Array.isArray(arr)) arr = arr.results || arr.movies || [];
-  return arr;
+  for (const p of AI_PROVIDERS) {
+    try {
+      const headers = { 'Content-Type': 'application/json' };
+      if (p.key) headers['Authorization'] = 'Bearer ' + p.key;
+      const res = await fetchTimeout(p.url, {
+        method: 'POST', headers,
+        body: JSON.stringify({ model: p.model, messages: [{ role:'user', content: prompt }], max_tokens: 1500 })
+      }, p.ms);
+      if (!res.ok) continue;
+      const data = await res.json();
+      let text = data?.choices?.[0]?.message?.content || '[]';
+      let arr;
+      try { arr = JSON.parse(text); }
+      catch { const m = text.match(/\[[\s\S]*\]/); arr = m ? JSON.parse(m[0]) : []; }
+      if (!Array.isArray(arr)) arr = arr.results || arr.movies || [];
+      if (arr.length) return arr;
+    } catch (e) { continue; }
+  }
+  return [];
 }
 
 // match an AI guess to our local DB (so known titles get real posters)
@@ -1286,11 +1303,15 @@ function mapAiCandidate(cand) {
   };
 }
 
-// Search order: your own backend (if set) → free AI → local database.
+// Search order: local DB (if strong) → Cloudflare Worker → free AI → local fallback.
 async function doSearch(query) {
   if (!query.trim()) return [];
 
-  // 1) your Cloudflare Worker (best — your TMDB+AI keys), if configured
+  // 1) check local DB first — strong matches are instant, skip AI
+  const localResults = search(query);
+  if (localResults.length && localResults[0].score >= 35) return localResults;
+
+  // 2) your Cloudflare Worker (best — your TMDB+AI keys), if configured
   if (API_URL) {
     try {
       const res = await fetchTimeout(API_URL + '/?q=' + encodeURIComponent(query));
@@ -1299,7 +1320,7 @@ async function doSearch(query) {
     } catch (e) { /* fall through */ }
   }
 
-  // 2) free keyless AI — identifies any movie in the world
+  // 3) free keyless AI — identifies any movie in the world
   try {
     const cands = await aiIdentify(query);
     if (cands && cands.length) {
@@ -1308,8 +1329,8 @@ async function doSearch(query) {
     }
   } catch (e) { /* fall through */ }
 
-  // 3) local keyword database (always works, instant)
-  return search(query);
+  // 4) return whatever local DB had (even weak matches)
+  return localResults;
 }
 
 // =====================================================
