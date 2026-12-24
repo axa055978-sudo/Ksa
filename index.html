@@ -85,6 +85,8 @@ button{font-family:var(--font)}
 .stat{display:flex;align-items:center;gap:5px;color:var(--text2);font-size:11px;font-weight:600;padding:8px 18px;border-radius:28px;background:rgba(124,58,237,0.06);border:1px solid rgba(124,58,237,0.1);backdrop-filter:blur(8px);transition:all .3s var(--smooth)}
 .stat:hover{border-color:rgba(124,58,237,0.25);box-shadow:0 0 20px rgba(124,58,237,0.08)}
 .stat b{font-size:17px;font-weight:900;background:linear-gradient(135deg,var(--accent-bright),var(--cyan-bright));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.update-badge{text-align:center;margin-top:14px;font-size:11px;color:var(--emerald-bright);font-weight:600;padding:6px 16px;border-radius:20px;background:var(--emerald-dim);border:1px solid rgba(16,185,129,0.15);display:inline-block;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.7}}
 
 /* CATEGORY GRID */
 .cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 18px;margin-bottom:36px}
@@ -1110,21 +1112,39 @@ const SUGGESTIONS = {
 
 
 
-// ===== AUTO-UPDATE =====
+// ===== AUTO-UPDATE FROM SCRAPER =====
+let lastPriceUpdate='';
 (async function loadLatestPrices(){
   try{
     const res=await fetch('data/prices.json?t='+Date.now());
     if(!res.ok)return;
     const json=await res.json();
+    if(json.metadata&&json.metadata.last_updated){
+      lastPriceUpdate=json.metadata.last_updated;
+    }
     if(!json.prices)return;
+    let updated=0;
     for(const[cat,items]of Object.entries(json.prices)){
-      if(!DATA[cat])continue;
+      if(!DATA[cat])DATA[cat]={};
       for(const[k,v]of Object.entries(items)){
-        if(DATA[cat][k]&&v.prices&&v.prices.length>0)DATA[cat][k].prices=v.prices;
-        else if(!DATA[cat][k]&&v.prices&&v.prices.length>0)DATA[cat][k]=v;
+        if(v.prices&&v.prices.length>0){
+          if(DATA[cat][k]){
+            // Merge: scraped prices override, keep others
+            const scraped=new Set(v.prices.map(p=>p.app));
+            const kept=DATA[cat][k].prices.filter(p=>!scraped.has(p.app));
+            DATA[cat][k].prices=[...v.prices,...kept].sort((a,b)=>a.price-b.price);
+          }else{
+            DATA[cat][k]=v;
+          }
+          updated++;
+        }
       }
     }
-  }catch(e){}
+    if(updated>0){
+      console.log(`وفّر: تحديث ${updated} منتج من السيرفر`);
+      if(typeof render==='function')render();
+    }
+  }catch(e){console.log('Price update skipped:',e.message)}
 })();
 
 // ===== SEARCH URL DEEP LINKS =====
@@ -1142,6 +1162,11 @@ const SEARCH_URLS = {
   carrefour:  q => `https://www.carrefourksa.com/mafksa/ar/v4/search?keyword=${encodeURIComponent(q)}`,
   panda:      q => `https://www.bindawood.com/search?q=${encodeURIComponent(q)}`,
   tamimi:     q => `https://shop.tamimimarkets.com/search?q=${encodeURIComponent(q)}`,
+  jahez:      q => `https://www.jahez.net`,
+  hungerstation: q => `https://hungerstation.com/sa-ar`,
+  mrsool:     q => `https://www.mrsool.co`,
+  keeta:      q => `https://keeta.com`,
+  ninja:      q => `https://www.ninjapacks.com`,
 };
 function getAppUrl(appId, productName) {
   if (SEARCH_URLS[appId]) return SEARCH_URLS[appId](productName);
@@ -1356,6 +1381,7 @@ function renderHome(){
     <div class="app-logo">وفّر</div>
     <div class="app-sub">قارن الأسعار في أكثر من ١٨ تطبيق في السعودية</div>
     <div class="app-stats"><div class="stat"><b>${total}+</b> منتج</div><div class="stat"><b>18</b> تطبيق</div><div class="stat"><b>4</b> أقسام</div></div>
+    ${lastPriceUpdate?`<div class="update-badge">🔄 آخر تحديث: ${new Date(lastPriceUpdate).toLocaleDateString('ar-SA',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</div>`:''}
   </div>`;
 
   h+=`<div class="cat-grid">`;
