@@ -46,6 +46,7 @@ body{background:var(--bg);color:var(--text1);font-family:'Tajawal',-apple-system
 body::before{content:'';position:fixed;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(ellipse at 30% 20%,rgba(0,229,160,0.03) 0%,transparent 50%),radial-gradient(ellipse at 70% 80%,rgba(0,180,216,0.02) 0%,transparent 50%);pointer-events:none;z-index:0}
 img{max-width:100%}
 button{font-family:inherit}
+#particles{position:fixed;inset:0;z-index:0;pointer-events:none}
 
 /* TOPBAR */
 #topbar{position:sticky;top:0;z-index:90;display:flex;align-items:center;gap:12px;padding:14px 16px;background:rgba(6,6,14,0.85);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);border-bottom:1px solid var(--border)}
@@ -227,6 +228,12 @@ button{font-family:inherit}
 .fade-in{animation:fadeUp .35s ease both}
 @keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.7}}
+@keyframes orbDrift{0%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(30px,-20px) scale(1.06)}50%{transform:translate(-20px,35px) scale(.94)}75%{transform:translate(25px,15px) scale(1.03)}}
+.ambient{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.ambient .orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.4}
+.ambient .orb:nth-child(1){width:350px;height:350px;background:radial-gradient(circle,rgba(0,229,160,0.12),transparent 70%);top:-8%;right:-5%;animation:orbDrift 20s ease-in-out infinite}
+.ambient .orb:nth-child(2){width:280px;height:280px;background:radial-gradient(circle,rgba(0,180,216,0.08),transparent 70%);bottom:5%;left:-10%;animation:orbDrift 25s ease-in-out infinite reverse}
+.ambient .orb:nth-child(3){width:220px;height:220px;background:radial-gradient(circle,rgba(168,85,247,0.06),transparent 70%);top:40%;right:30%;animation:orbDrift 18s ease-in-out infinite 3s}
 
 /* PWA BANNER */
 .pwa-banner{position:fixed;bottom:calc(var(--nav-h) + 10px);left:12px;right:12px;background:var(--surface);border:1px solid var(--border-glow);border-radius:var(--radius);padding:14px 16px;display:flex;align-items:center;gap:12px;z-index:99;animation:fadeUp .35s ease;box-shadow:0 8px 32px rgba(0,0,0,0.4)}
@@ -241,33 +248,37 @@ button{font-family:inherit}
 .spinner{width:32px;height:32px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .6s linear infinite;margin:0 auto 12px}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* LOGIN */
-#login-screen{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;background:var(--bg);transition:opacity .6s,visibility .6s}
-#login-screen.hidden{opacity:0;visibility:hidden;pointer-events:none}
-.login-bg{position:absolute;inset:0;overflow:hidden}
-.login-bg .orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.5}
-.login-bg .orb:nth-child(1){width:400px;height:400px;background:radial-gradient(circle,rgba(0,229,160,0.15),transparent 70%);top:-10%;right:-5%;animation:orbDrift 20s ease-in-out infinite}
-.login-bg .orb:nth-child(2){width:300px;height:300px;background:radial-gradient(circle,rgba(0,180,216,0.1),transparent 70%);bottom:5%;left:-10%;animation:orbDrift 25s ease-in-out infinite reverse}
-.login-bg .orb:nth-child(3){width:250px;height:250px;background:radial-gradient(circle,rgba(168,85,247,0.08),transparent 70%);top:40%;right:30%;animation:orbDrift 18s ease-in-out infinite 3s}
-@keyframes orbDrift{0%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(30px,-20px) scale(1.06)}50%{transform:translate(-20px,35px) scale(.94)}75%{transform:translate(25px,15px) scale(1.03)}}
-.login-card{position:relative;z-index:1;width:min(380px,90vw);padding:40px 28px;border-radius:24px;background:rgba(13,13,26,0.8);backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px);border:1px solid rgba(255,255,255,0.08);text-align:center;animation:fadeUp .6s ease}
-.login-logo{font-size:52px;font-weight:900;background:linear-gradient(135deg,var(--accent),var(--accent2),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px;animation:gradShift 4s ease infinite;background-size:200% 200%}
-.login-subtitle{font-size:14px;color:var(--text2);margin-bottom:28px}
-.login-input-wrap{margin-bottom:12px}
-.login-input{width:100%;padding:14px 18px;border-radius:14px;border:1px solid var(--border);background:rgba(255,255,255,0.04);color:var(--text1);font-size:15px;font-family:inherit;outline:none;transition:border-color .2s,box-shadow .2s;text-align:right}
-.login-input:focus{border-color:rgba(0,229,160,0.4);box-shadow:0 0 0 3px rgba(0,229,160,0.08)}
-.login-input::placeholder{color:var(--text3)}
-.login-btn{width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#000;font-size:16px;font-weight:800;cursor:pointer;transition:transform .15s,box-shadow .2s;font-family:inherit;margin-top:4px}
-.login-btn:hover{box-shadow:0 4px 20px rgba(0,229,160,0.25)}
-.login-btn:active{transform:scale(.97)}
-.login-divider{color:var(--text3);font-size:13px;margin:20px 0;position:relative;display:flex;align-items:center;gap:12px}
-.login-divider::before,.login-divider::after{content:'';flex:1;height:1px;background:var(--border)}
-.login-socials{display:flex;justify-content:center;gap:14px;margin-bottom:20px}
-.social-btn{width:52px;height:52px;border-radius:16px;border:1px solid var(--border);background:var(--glass);color:var(--text1);font-size:20px;cursor:pointer;transition:transform .15s,border-color .2s;display:flex;align-items:center;justify-content:center}
-.social-btn:hover{border-color:var(--accent)}
-.social-btn:active{transform:scale(.92)}
-.login-guest{background:none;border:none;color:var(--text2);font-size:13px;cursor:pointer;font-family:inherit;transition:color .2s;padding:8px}
-.login-guest:hover{color:var(--accent)}
+/* HERO SEARCH */
+.hero-search{padding:0 16px;margin:-8px 0 20px}
+.hero-search-box{position:relative}
+.hero-search-input{width:100%;padding:16px 20px 16px 50px;border-radius:22px;border:1px solid var(--border-glow);background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--text1);font-size:16px;font-family:inherit;outline:none;transition:all .3s;box-shadow:0 4px 20px rgba(0,229,160,0.06)}
+.hero-search-input:focus{border-color:rgba(0,229,160,0.4);box-shadow:0 4px 32px rgba(0,229,160,0.12)}
+.hero-search-input::placeholder{color:var(--text3)}
+.hero-search-icon{position:absolute;left:18px;top:50%;transform:translateY(-50%);font-size:20px;opacity:.5;pointer-events:none}
+
+/* QUICK APPS ROW */
+.quick-apps{display:flex;gap:14px;overflow-x:auto;padding:0 16px 4px;scrollbar-width:none;margin-bottom:20px}
+.quick-apps::-webkit-scrollbar{display:none}
+.quick-app{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;transition:transform .15s}
+.quick-app:active{transform:scale(.9)}
+.quick-app-icon{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;border:1px solid var(--border);transition:box-shadow .2s}
+.quick-app:hover .quick-app-icon{box-shadow:var(--glow)}
+.quick-app-name{font-size:10px;color:var(--text2);max-width:60px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* FEATURED PRODUCTS */
+.featured-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px;margin-bottom:24px}
+.featured-card{border-radius:var(--radius);background:var(--glass);border:1px solid var(--border);padding:14px;cursor:pointer;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+.featured-card:active{transform:scale(.96)}
+.featured-card:hover{box-shadow:var(--glow)}
+.featured-card-emoji{font-size:36px;margin-bottom:8px;text-align:center}
+.featured-card-emoji img{height:52px;width:52px;object-fit:contain;border-radius:12px}
+.featured-card-name{font-size:13px;font-weight:700;line-height:1.35;margin-bottom:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.featured-card-brand{font-size:10px;color:var(--text3);margin-bottom:8px}
+.featured-card-row{display:flex;align-items:center;justify-content:space-between}
+.featured-card-price{font-size:17px;font-weight:800;color:var(--accent)}
+.featured-card-price span{font-size:10px;font-weight:400;color:var(--text2)}
+.featured-card-apps{font-size:9px;color:var(--text3)}
+.featured-card-badge{position:absolute;top:10px;left:10px;font-size:9px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--red),#dc2626);padding:3px 8px;border-radius:8px}
 
 /* THEME TOGGLE */
 .topbar-actions{display:flex;align-items:center;gap:8px}
@@ -276,43 +287,12 @@ button{font-family:inherit}
 .theme-toggle:active{transform:scale(.88)}
 
 /* SCROLL REVEAL */
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .4s ease,transform .4s ease}
 .reveal.visible{opacity:1;transform:none}
+.no-reveal .reveal{opacity:1;transform:none}
 </style>
 </head>
 <body>
-
-<!-- LOGIN SCREEN -->
-<div id="login-screen">
-  <div class="login-bg">
-    <div class="orb"></div>
-    <div class="orb"></div>
-    <div class="orb"></div>
-  </div>
-  <div class="login-card">
-    <div class="login-logo">وفّر</div>
-    <div class="login-subtitle">قارن الأسعار في أكثر من ١٨ تطبيق</div>
-    <div class="login-form">
-      <div class="login-input-wrap">
-        <input class="login-input" type="email" placeholder="البريد الإلكتروني" id="login-email" autocomplete="email">
-      </div>
-      <div class="login-input-wrap">
-        <input class="login-input" type="password" placeholder="كلمة المرور" id="login-password" autocomplete="current-password">
-      </div>
-      <button class="login-btn" onclick="handleLogin()">تسجيل الدخول</button>
-    </div>
-    <div class="login-divider">أو</div>
-    <div class="login-socials">
-      <button class="social-btn" onclick="handleLogin()" title="Google">G</button>
-      <button class="social-btn" onclick="handleLogin()" title="Apple">🍎</button>
-      <button class="social-btn" onclick="handleLogin()" title="Twitter">𝕏</button>
-    </div>
-    <button class="login-guest" onclick="handleLogin()">تخطي — الدخول كزائر</button>
-  </div>
-</div>
-
-<!-- MAIN APP -->
-<div id="main-app" style="display:none">
 
 <canvas id="particles"></canvas>
 <div class="ambient">
@@ -339,23 +319,8 @@ button{font-family:inherit}
   <button class="nav-btn" data-page="favorites" onclick="switchNav('favorites')"><span class="ni">❤️</span>المفضلة</button>
 </nav>
 
-</div><!-- /main-app -->
 
 <script>
-// ===== LOGIN =====
-function handleLogin(){
-  localStorage.setItem('waffir_auth','1');
-  const ls=document.getElementById('login-screen');
-  ls.classList.add('hidden');
-  document.getElementById('main-app').style.display='';
-  setTimeout(()=>{ls.style.display='none';initParticles();render();setTimeout(applyReveal,100);},600);
-}
-(function checkAuth(){
-  if(localStorage.getItem('waffir_auth')){
-    document.getElementById('login-screen').style.display='none';
-    document.getElementById('main-app').style.display='';
-  }
-})();
 
 // ===== THEME =====
 function toggleTheme(){
@@ -1388,10 +1353,20 @@ const searchInput=document.getElementById('searchInput');
 
 // ===== SCROLL REVEAL =====
 function setupReveal(){
+  const els=document.querySelectorAll('.reveal:not(.visible)');
+  if(!els.length)return;
+  let delay=0;
+  els.forEach(el=>{
+    const rect=el.getBoundingClientRect();
+    if(rect.top<window.innerHeight+50){
+      setTimeout(()=>el.classList.add('visible'),delay);
+      delay+=60;
+    }
+  });
   const obs=new IntersectionObserver((entries)=>{
     entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
   },{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
-  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+  els.forEach(el=>{if(!el.classList.contains('visible'))obs.observe(el);});
 }
 
 // ===== NAVIGATION =====
@@ -1450,13 +1425,54 @@ function renderHome(){
   const counts={};for(const k of Object.keys(DATA))counts[k]=Object.keys(DATA[k]).length;
   const total=Object.values(counts).reduce((a,b)=>a+b,0);
 
+  // Collect ALL products for featured grid
+  const allItems=[];
+  for(const[tab,items]of Object.entries(DATA)){
+    for(const[name,info]of Object.entries(items)){
+      const pa=Array.isArray(info.prices)?info.prices:[];
+      const prices=pa.map(p=>p.price).filter(p=>p>0);
+      if(prices.length>0){
+        allItems.push({name,tab,emoji:info.emoji||'📦',img:info.img,brand:info.restaurant||info.brand||'',prices,min:Math.min(...prices),max:Math.max(...prices),apps:prices.length});
+      }
+    }
+  }
+  allItems.sort((a,b)=>b.apps-a.apps||(b.max-b.min)-(a.max-a.min));
+
   let h=`<div class="home-head reveal">
     <div class="app-logo">وفّر</div>
     <div class="app-sub">قارن الأسعار في أكثر من ١٨ تطبيق في السعودية</div>
     <div class="app-stats"><div class="stat"><b>${total}+</b> منتج</div><div class="stat"><b>18</b> تطبيق</div><div class="stat"><b>4</b> أقسام</div></div>
-    ${lastPriceUpdate?`<div class="update-badge">🔄 آخر تحديث: ${new Date(lastPriceUpdate).toLocaleDateString('ar-SA',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</div>`:''}
   </div>`;
 
+  // Hero search
+  h+=`<div class="hero-search reveal">
+    <div class="hero-search-box">
+      <input class="hero-search-input" type="search" placeholder="ابحث عن أي منتج..." onfocus="switchNav('search')" readonly>
+      <span class="hero-search-icon">🔍</span>
+    </div>
+  </div>`;
+
+  // Quick apps row
+  const quickApps=[
+    {name:'نون',emoji:'🟡',bg:'linear-gradient(135deg,#f7ca18,#e2a800)'},
+    {name:'أمازون',emoji:'📦',bg:'linear-gradient(135deg,#ff9900,#e68a00)'},
+    {name:'جرير',emoji:'📘',bg:'linear-gradient(135deg,#003c7e,#00529e)'},
+    {name:'اكسترا',emoji:'🔵',bg:'linear-gradient(135deg,#003399,#0044cc)'},
+    {name:'جاهز',emoji:'🚗',bg:'linear-gradient(135deg,#ff5a5f,#e04e53)'},
+    {name:'هنقرستيشن',emoji:'🍔',bg:'linear-gradient(135deg,#8b2252,#a62d6a)'},
+    {name:'كارفور',emoji:'🛒',bg:'linear-gradient(135deg,#004e9a,#0066cc)'},
+    {name:'الدانوب',emoji:'🏪',bg:'linear-gradient(135deg,#c41e3a,#e02050)'},
+  ];
+  h+=`<div class="quick-apps reveal">`;
+  quickApps.forEach(a=>{
+    h+=`<div class="quick-app" onclick="searchQuery='${a.name}';switchNav('search');">
+      <div class="quick-app-icon" style="background:${a.bg}">${a.emoji}</div>
+      <div class="quick-app-name">${a.name}</div>
+    </div>`;
+  });
+  h+=`</div>`;
+
+  // Category cards
   h+=`<div class="cat-grid reveal">`;
   const cats=[
     {id:'restaurants',emoji:'🍽️',name:'مطاعم',bg:CAT_GRADIENTS.restaurants,count:counts.restaurants},
@@ -1473,22 +1489,27 @@ function renderHome(){
   });
   h+=`</div>`;
 
-  h+=`<div class="section-divider"></div>`;
-  h+=`<div class="section-title reveal">المطاعم الشائعة <span class="section-more" onclick="showView('category','restaurants')">عرض الكل ←</span></div>`;
-  h+=`<div class="scroll-row reveal" style="margin-bottom:28px">`;
-  brandNames.forEach(b=>{
-    const brand=brands[b];
-    const color=BRAND_COLORS[b]||'#6c5ce7';
-    h+=`<div class="brand-card" style="background:linear-gradient(145deg,${color}15,${color}06);border-color:${color}20" onclick="showView('brand',{brandName:'${b.replace(/'/g,"\\'")}',cat:'restaurants'})">
-      <div class="brand-emoji">${brand.emoji}</div>
-      <div class="brand-name">${b}</div>
-      <div class="brand-count">${brand.items.length} صنف</div>
+  // Featured products — immediately visible
+  h+=`<div class="section-title reveal">منتجات مميزة ⭐</div>`;
+  h+=`<div class="featured-grid reveal">`;
+  allItems.slice(0,8).forEach(item=>{
+    const imgH=item.img?`<img src="${item.img}" onerror="this.style.display='none';this.parentElement.textContent='${item.emoji}'">`:`${item.emoji}`;
+    const pct=item.max>item.min?Math.round((1-item.min/item.max)*100):0;
+    h+=`<div class="featured-card" onclick="showView('item',{name:'${item.name.replace(/'/g,"\\'")}',tab:'${item.tab}'})">
+      ${pct>5?`<div class="featured-card-badge">وفّر ${pct}%</div>`:''}
+      <div class="featured-card-emoji">${imgH}</div>
+      <div class="featured-card-name">${item.name}</div>
+      <div class="featured-card-brand">${item.brand||CAT_LABELS[item.tab]||item.tab}</div>
+      <div class="featured-card-row">
+        <div class="featured-card-price">${fmt(item.min)} <span>ر.س</span></div>
+        <div class="featured-card-apps">${item.apps} تطبيق</div>
+      </div>
     </div>`;
   });
   h+=`</div>`;
 
+  // Deals scroll
   if(deals.length){
-    h+=`<div class="section-divider"></div>`;
     h+=`<div class="section-title reveal">أفضل العروض 🔥 <span class="section-more" onclick="switchNav('deals')">عرض الكل ←</span></div>`;
     h+=`<div class="scroll-row reveal">`;
     deals.forEach(d=>{
@@ -1504,6 +1525,42 @@ function renderHome(){
     });
     h+=`</div>`;
   }
+
+  // Restaurants scroll
+  h+=`<div class="section-title reveal">المطاعم الشائعة <span class="section-more" onclick="showView('category','restaurants')">عرض الكل ←</span></div>`;
+  h+=`<div class="scroll-row reveal" style="margin-bottom:28px">`;
+  brandNames.forEach(b=>{
+    const brand=brands[b];
+    const color=BRAND_COLORS[b]||'#6c5ce7';
+    h+=`<div class="brand-card" style="background:linear-gradient(145deg,${color}15,${color}06);border-color:${color}20" onclick="showView('brand',{brandName:'${b.replace(/'/g,"\\'")}',cat:'restaurants'})">
+      <div class="brand-emoji">${brand.emoji}</div>
+      <div class="brand-name">${b}</div>
+      <div class="brand-count">${brand.items.length} صنف</div>
+    </div>`;
+  });
+  h+=`</div>`;
+
+  // More products
+  if(allItems.length>8){
+    h+=`<div class="section-title reveal">المزيد من المنتجات</div>`;
+    h+=`<div class="featured-grid reveal">`;
+    allItems.slice(8,20).forEach(item=>{
+      const imgH=item.img?`<img src="${item.img}" onerror="this.style.display='none';this.parentElement.textContent='${item.emoji}'">`:`${item.emoji}`;
+      const pct=item.max>item.min?Math.round((1-item.min/item.max)*100):0;
+      h+=`<div class="featured-card" onclick="showView('item',{name:'${item.name.replace(/'/g,"\\'")}',tab:'${item.tab}'})">
+        ${pct>5?`<div class="featured-card-badge">وفّر ${pct}%</div>`:''}
+        <div class="featured-card-emoji">${imgH}</div>
+        <div class="featured-card-name">${item.name}</div>
+        <div class="featured-card-brand">${item.brand||CAT_LABELS[item.tab]||item.tab}</div>
+        <div class="featured-card-row">
+          <div class="featured-card-price">${fmt(item.min)} <span>ر.س</span></div>
+          <div class="featured-card-apps">${item.apps} تطبيق</div>
+        </div>
+      </div>`;
+    });
+    h+=`</div>`;
+  }
+
   return h;
 }
 
@@ -1780,13 +1837,9 @@ function applyReveal(){
 }
 
 // ===== INIT =====
-if(localStorage.getItem('waffir_auth')){
-  document.getElementById('login-screen').style.display='none';
-  document.getElementById('main-app').style.display='';
-  initParticles();
-  render();
-  setTimeout(applyReveal,100);
-}
+initParticles();
+render();
+setTimeout(applyReveal,100);
 </script>
 </body>
 </html>
