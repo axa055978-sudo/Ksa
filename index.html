@@ -1180,13 +1180,25 @@ let lastPriceUpdate='';
       for(const[k,v]of Object.entries(items)){
         if(v.prices&&v.prices.length>0){
           if(DATA[cat][k]){
-            const scraped=new Set(v.prices.map(p=>p.app));
-            const kept=DATA[cat][k].prices.filter(p=>!scraped.has(p.app));
-            DATA[cat][k].prices=[...v.prices,...kept].sort((a,b)=>a.price-b.price);
+            const existing=DATA[cat][k].prices.map(p=>p.price).filter(p=>p>0);
+            const existMin=existing.length?Math.min(...existing):0;
+            const existMax=existing.length?Math.max(...existing):Infinity;
+            const valid=v.prices.filter(p=>{
+              if(p.price<=0)return false;
+              if(existMin>0&&p.price<existMin*0.3)return false;
+              if(existMax>0&&existMax<Infinity&&p.price>existMax*3)return false;
+              return true;
+            });
+            if(valid.length){
+              const scraped=new Set(valid.map(p=>p.app));
+              const kept=DATA[cat][k].prices.filter(p=>!scraped.has(p.app));
+              DATA[cat][k].prices=[...valid,...kept].sort((a,b)=>a.price-b.price);
+              updated++;
+            }
           }else{
             DATA[cat][k]=v;
+            updated++;
           }
-          updated++;
         }
       }
     }
@@ -1309,14 +1321,16 @@ function getAllDeals(){
   const deals=[];
   for(const[tab,tabData]of Object.entries(DATA)){
     for(const[name,item]of Object.entries(tabData)){
-      const prices=item.prices.map(p=>p.price+(p.delivery||0));
+      const prices=item.prices.map(p=>p.price+(p.delivery||0)).filter(p=>p>0);
+      if(prices.length<2)continue;
       const mn=Math.min(...prices),mx=Math.max(...prices),saving=mx-mn;
-      if(saving>0){
-        deals.push({name,tab,saving,pct:Math.round(saving/mx*100),min:mn,max:mx,...item});
+      const pct=Math.round(saving/mx*100);
+      if(pct>=5&&pct<=85){
+        deals.push({name,tab,saving,pct,min:mn,max:mx,...item});
       }
     }
   }
-  deals.sort((a,b)=>b.pct-a.pct);
+  deals.sort((a,b)=>b.saving-a.saving);
   return deals;
 }
 
@@ -1678,7 +1692,8 @@ function renderItem(data){
   h+=`<div class="price-list">`;
   sorted.forEach((p,i)=>{
     const a=APPS[p.app],total=p.price+(p.delivery||0),isCheap=i===0;
-    const url=getAppUrl(p.app, name);
+    const searchTerm=(item.cat&&item.cat.length>name.length)?item.cat:name;
+    const url=getAppUrl(p.app, searchTerm);
     h+=`<div class="price-chip reveal ${isCheap?'cheapest':''}" onclick="window.open('${url}','_blank')">
       <div class="chip-logo" style="background:${a.color}">${a.letter}</div>
       <div class="chip-info"><div class="chip-app">${a.name}</div><div class="chip-detail">${p.detail}${(p.delivery||0)>0?' · توصيل '+fmt(p.delivery)+' ر.س':''}</div></div>

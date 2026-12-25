@@ -1,4 +1,4 @@
-const CACHE_NAME = 'waffir-v5';
+const CACHE_NAME = 'waffir-v6';
 const ASSETS = [
   '/Ksa/',
   '/Ksa/index.html',
